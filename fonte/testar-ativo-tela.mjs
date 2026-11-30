@@ -1,0 +1,315 @@
+/* A aba Ativo, num navegador de verdade, com um Firestore de mentira.
+ *
+ * O Ativo é um aplicativo pronto servido em /ativo/ e mostrado num quadro.
+ * O que se confere aqui é a costura, que é a única parte nossa:
+ *
+ *   1. Sem login: a aba abre, um atendimento vai até o fim, a nota aparece
+ *      e fica guardada no aparelho. Nada vai para a conta de ninguém.
+ *   2. O tema do Cadência manda no Ativo, e trocar o tema troca lá também.
+ *   3. O status pessoal das aulas no MedPlanner e os botões de IA não
+ *      aparecem no site.
+ *   4. Com login, no celular (390 px): o progresso vai para
+ *      usuarios/{uid}/ativo/progresso, e a tela não estoura para o lado.
+ *   5. Outro aparelho, mesma conta: o progresso vem.
+ *   6. O que está no aparelho sem dono sobe para a conta ao entrar; o que
+ *      era de OUTRA conta não sobe; e a nota maior ganha da menor.
+ *
+ *   node testar-ativo-tela.mjs
+ */
+import { chromium } from 'playwright';
+import http from 'node:http';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { servirSolto } from './servir-teste.mjs';
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const alvo = path.join(AQUI, 'teste.html');
+if (!fs.existsSync(alvo)) { console.error('não achei', alvo); process.exit(1); }
+const AULAS = JSON.parse(fs.readFileSync(path.join(AQUI, 'ativo', 'data.json'), 'utf-8'));
+const AULA = AULAS.find((a) => a.id === 'cm01');
+const passos = [];
+const erros = [];
+const ok = (m) => passos.push('ok   ' + m);
+const falha = (m) => { passos.push('FALHA ' + m); erros.push(m); };
+const confere = (cond, bom, ruim) => (cond ? ok(bom) : falha(ruim || bom));
+
+const UID = 'uid-ativo';
+const CAMINHO = `usuarios/${UID}/ativo/progresso`;
+const FB_APP = 'export function initializeApp(c) { return { c }; }';
+const fbAuth = (logado) => `
+const user = ${logado ? `{ uid: '${UID}', email: 'aluna@email.com', displayName: 'Teste', getIdToken: async () => 'token-teste' }` : 'null'};
+export function getAuth() { return { currentUser: user }; }
+export function onAuthStateChanged(a, cb) { setTimeout(() => cb(user), 30); return () => {}; }
+export async function setPersistence() {}
+export const browserLocalPersistence = {}; export const browserSessionPersistence = {};
+export async function signOut() {} export async function updateProfile() {}
+export async function signInWithEmailAndPassword() { return { user }; }
+export async function createUserWithEmailAndPassword() { return { user }; }
+export async function sendPasswordResetEmail() {}
+export class GoogleAuthProvider { addScope() {} setCustomParameters() {} }
+export async function signInWithPopup() { return { user }; }
+export async function signInWithRedirect() {} export async function getRedirectResult() { return null; }`;
+/* Só o documento do Ativo mora no Node (o "banco"). O documento principal
+   do Cadência não interessa a este teste: nasce vazio e aceita tudo. */
+const FB_STORE = `
+export function getFirestore() { return {}; }
+export function doc(db, ...p) { return { path: p.join('/') }; }
+export async function setDoc(ref, dados) {
+  if (/\\/ativo\\//.test(ref.path)) await window.__ativoSet(ref.path, JSON.stringify(dados));
+}
+export async function getDoc(ref) {
+  const s = /\\/ativo\\//.test(ref.path) ? await window.__ativoGet(ref.path) : null;
+  return { exists: () => !!s, data: () => (s ? JSON.parse(s) : undefined) };
+}
+export async function runTransaction(db, fn) {
+  return fn({ get: async () => ({ exists: () => false, data: () => ({}) }), set: () => {} });
+}
+export function onSnapshot(ref, a, b) {
+  const cb = typeof a === 'function' ? a : b;
+  setTimeout(() => cb({ exists: () => false, metadata: { fromCache: false }, data: () => ({}) }), 40);
+  return () => {};
+}`;
+
+const servidor = http.createServer((req, res) => {
+  if (servirSolto(req, res)) return;
+  const u = String(req.url || '').split('?')[0];
+  if (u === '/ativo/' || u === '/ativo/index.html') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(AQUI, 'ativo', 'index.html')));
+  }
+  if (u === '/ativo/data.json') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(AQUI, 'ativo', 'data.json')));
+  }
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  return res.end(fs.readFileSync(alvo));
+});
+await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+const ENDERECO = `http://127.0.0.1:${servidor.address().port}/`;
+const CHROME = process.env.CHROME_BIN || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const navegador = await chromium.launch({ args: ['--no-sandbox'], ...(fs.existsSync(CHROME) ? { executablePath: CHROME } : {}) });
+const RECURSOS = { assistente: true, cartoes: true, revisoes: true, provas: true, cronograma: true, rotina: true, amigos: true, metas: true, desempenho: true, simulados: true, progresso: true };
+
+/* O "banco": caminho → texto do documento. */
+const banco = new Map();
+const gravacoes = [];
+const naConta = () => (banco.has(CAMINHO) ? JSON.parse(banco.get(CAMINHO)) : null);
+const errosDaPagina = [];
+
+async function aparelho(nome, { largura = 1280, logado = false, tema = 'dark', guardado = null } = {}) {
+  const ctx = await navegador.newContext({ viewport: { width: largura, height: largura < 600 ? 844 : 900 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
+  await ctx.addInitScript(([temaInicial, antes]) => {
+    try {
+      localStorage.setItem('cm-sem-pergunta-faculdade', '1');
+      localStorage.setItem('cadencia:v3:convite-notificacoes-aparelho', 'teste');
+      if (!localStorage.getItem('cadencia:v3')) localStorage.setItem('cadencia:v3', JSON.stringify({ profile: { name: 'Teste', onboarded: true }, theme: temaInicial, tema: { visual: 'limpo', versaoVisual: 2 } }));
+      if (antes && !localStorage.getItem('teste:semeado')) {
+        localStorage.setItem('teste:semeado', '1');
+        Object.keys(antes).forEach((k) => localStorage.setItem(k, antes[k]));
+      }
+    } catch (e) { /* noop */ }
+  }, [tema, guardado]);
+  await ctx.exposeBinding('__ativoSet', async (fonte, caminho, texto) => { banco.set(caminho, texto); gravacoes.push({ nome, caminho }); });
+  await ctx.exposeBinding('__ativoGet', async (fonte, caminho) => (banco.has(caminho) ? banco.get(caminho) : null));
+  await ctx.route('https://www.gstatic.com/firebasejs/**', (rr) => {
+    const u = rr.request().url();
+    rr.fulfill({ status: 200, contentType: 'text/javascript', body: u.endsWith('firebase-app.js') ? FB_APP : u.endsWith('firebase-auth.js') ? fbAuth(logado) : FB_STORE });
+  });
+  await ctx.route('https://accounts.google.com/gsi/client', (rr) => rr.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await ctx.route('https://fonts.googleapis.com/**', (rr) => rr.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+  await ctx.route('**/api/**', (rr) => {
+    const u = rr.request().url();
+    const responder = (c) => rr.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(c) });
+    if (u.includes('/api/plano')) return responder({ ok: true, pro: true, plano: 'anual', validoAte: Date.now() + 86400000, recursos: RECURSOS });
+    return responder({ ok: true });
+  });
+  const pag = await ctx.newPage();
+  pag.on('pageerror', (e) => errosDaPagina.push(`${nome}: ${e.message}`));
+  /* "unsupported MIME type" é o sw.js: este servidor de teste devolve HTML para ele. */
+  pag.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource|unsupported MIME type/.test(m.text())) errosDaPagina.push(`${nome} (console): ${m.text()}`); });
+  await pag.goto(ENDERECO, { waitUntil: 'load' });
+  await pag.waitForFunction(() => typeof window.__cadenciaComando === 'function', null, { timeout: 15000 });
+  return { ctx, pag, nome };
+}
+
+const esperar = async (fn, ms = 9000) => {
+  const ate = Date.now() + ms;
+  while (Date.now() < ate) { if (await fn()) return true; await new Promise((r) => setTimeout(r, 120)); }
+  return false;
+};
+
+/* Abre a aba e devolve o quadro do Ativo, já com as aulas na tela. */
+async function abrirAtivo(pag) {
+  const r = await pag.evaluate(() => window.__cadenciaComando({ tipo: 'aba', aba: 'ativo' }));
+  if (!r || !r.ok) throw new Error('a aba Ativo não abriu: ' + JSON.stringify(r));
+  await pag.waitForSelector('[data-teste="aba-ativo"] iframe', { timeout: 8000 });
+  let quadro = null;
+  await esperar(async () => { quadro = pag.frames().find((f) => /\/ativo\//.test(f.url())); return !!quadro; });
+  if (!quadro) throw new Error('o quadro do Ativo não carregou');
+  await quadro.waitForSelector('.brand', { timeout: 10000 });
+  return quadro;
+}
+const mensagemDeConta = (q) => q.evaluate(() => (document.querySelector('.brand .small') || {}).textContent || '');
+const guardadoNoAparelho = (q) => q.evaluate(() => JSON.parse(localStorage.getItem('mpa1') || 'null'));
+
+/* Faz o atendimento da aula inteira, com as respostas certas, e devolve o
+   texto da nota. */
+async function atender(q) {
+  const m = AULA.sim;
+  await q.evaluate(() => { window.location.hash = '#aula-cm01'; });
+  await q.locator('[data-tab="atendimento"]').first().click();
+  await q.locator('[data-sim="start"]').click();
+  const perguntas = m.h.map((x, i) => (x[2] ? i : -1)).filter((i) => i >= 0).slice(0, 3);
+  for (let i = 0; perguntas.length < 3 && i < m.h.length; i += 1) if (!perguntas.includes(i)) perguntas.push(i);
+  for (const i of perguntas) await q.locator(`[data-hq="${i}"]`).click();
+  await q.locator('[data-sim="next"]').click();
+  if (m.ex) {
+    const chave = Object.keys(m.ex).filter((k) => m.ex[k][1]).slice(0, 3);
+    for (const k of chave) await q.locator(`.regs [data-ex="${k}"]`).click();
+    for (let i = chave.length; i < 3; i += 1) await q.locator('.regs [data-ex]:not([disabled])').first().click();
+    await q.locator('[data-sim="next"]').click();
+  }
+  for (const i of m.t.map((x, k) => (x[2] ? k : -1)).filter((k) => k >= 0)) await q.locator(`[data-tt="${i}"]`).click();
+  await q.locator('[data-sim="tests"]').click();
+  await q.locator('[data-sim="next"]').click();
+  await q.locator(`[data-sq="dx"][data-o="${m.dx[2]}"]`).click();
+  await q.locator('[data-sim="next"]').click();
+  await q.locator(`[data-sq="cd"][data-o="${m.cd[2]}"]`).click();
+  await q.locator('[data-sim="next"]').click();
+  await q.waitForSelector('.result', { timeout: 6000 });
+  return q.evaluate(() => document.querySelector('.result').textContent);
+}
+
+try {
+  /* ── 1, 2 e 3 · sem login, no computador, tema escuro ── */
+  {
+    const a = await aparelho('sem login', { largura: 1280, logado: false, tema: 'dark' });
+    confere(await a.pag.locator('nav button, aside button').filter({ hasText: /^Ativo$/ }).count() > 0
+      || await a.pag.getByRole('button', { name: 'Ativo', exact: true }).count() > 0,
+    'a aba Ativo aparece no menu');
+    const q = await abrirAtivo(a.pag);
+    confere(/neste aparelho/.test(await mensagemDeConta(q)), 'sem login, o Ativo abre e diz que guarda neste aparelho');
+    confere(await esperar(async () => (await q.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'dark'),
+      'o tema escuro do Cadência chega ao Ativo');
+
+    const inicio = await q.evaluate(() => document.getElementById('app').textContent);
+    confere(!/MedPlanner, \d+ já assistidas/.test(inicio) && !/Situação das aulas no MedPlanner/.test(inicio),
+      'a tela inicial não mostra o status pessoal das aulas', 'a tela inicial ainda mostra o status pessoal: ' + inicio.slice(0, 200));
+    await q.evaluate(() => { window.location.hash = '#area-cm'; });
+    await q.waitForSelector('.lesson');
+    const area = await q.evaluate(() => document.getElementById('app').textContent);
+    confere(!/assistida no MedPlanner|Já assisti|Ainda não assisti/i.test(area), 'a lista de aulas não mostra "assistida" nem o filtro por assistidas');
+
+    const nota = await atender(q);
+    confere(/\d+% do atendimento/.test(nota), 'o atendimento vai até o fim e a nota aparece: ' + nota.replace(/\s+/g, ' ').trim().slice(0, 60),
+      'a nota não apareceu: ' + nota);
+    confere(await q.locator('[data-chat], [data-ask]').count() === 0, 'fora do Claude, os botões de IA não aparecem');
+    const g = await guardadoNoAparelho(q);
+    confere(!!(g && g.P && g.P.cm01 && g.P.cm01.s > 0), 'a nota ficou guardada no aparelho', 'não guardou no aparelho: ' + JSON.stringify(g && g.P && g.P.cm01));
+    await a.pag.waitForTimeout(3200);
+    confere(gravacoes.length === 0 && banco.size === 0, 'sem login, nada é gravado no banco');
+
+    const aviso = await a.pag.locator('[data-teste="aviso-ativo"]').textContent();
+    confere(/Conteúdo de revisão escrito com IA e revisado\./.test(aviso), 'o aviso aparece no rodapé da aba');
+    const caixa = await a.pag.locator('[data-teste="aba-ativo"] iframe').boundingBox();
+    confere(!!caixa && caixa.height >= 560 && caixa.width >= 700, `o quadro ocupa a tela (${caixa && Math.round(caixa.width)}×${caixa && Math.round(caixa.height)})`);
+
+    /* trocar o tema no Cadência troca no Ativo */
+    const antes = await a.pag.evaluate(() => JSON.parse(localStorage.getItem('cadencia:v3')).theme);
+    await a.pag.locator('button[aria-label*="ema"], button[title*="ema"]').first().click();
+    const trocou = await esperar(async () => {
+      const t = await q.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      return t === (antes === 'dark' ? 'light' : 'dark');
+    }, 5000);
+    confere(trocou, 'trocar o tema no Cadência troca o tema do Ativo na hora');
+    await a.ctx.close();
+  }
+
+  /* ── 4 · com login, no celular ── */
+  let notaNaConta = 0;
+  {
+    const c = await aparelho('celular', { largura: 390, logado: true, tema: 'dark' });
+    const q = await abrirAtivo(c.pag);
+    confere(await esperar(async () => /na sua conta/.test(await mensagemDeConta(q))), 'com login, o Ativo diz que guarda na conta');
+    await atender(q);
+    const subiu = await esperar(async () => { const d = naConta(); return !!(d && d.P && d.P.cm01 && d.P.cm01.s > 0); }, 8000);
+    const d = naConta();
+    confere(subiu && d.v === 1, `o progresso foi para ${CAMINHO}`, 'o progresso não chegou ao banco: ' + JSON.stringify(d));
+    notaNaConta = (d && d.P && d.P.cm01 && d.P.cm01.s) || 0;
+    confere([...banco.keys()].every((k) => k === CAMINHO), 'só o documento da própria pessoa foi tocado');
+    const larguras = await q.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    confere(larguras[0] <= larguras[1] + 1, `em 390 px o Ativo não estoura para o lado (${larguras.join(' / ')})`);
+    const fora = await c.pag.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    confere(fora[0] <= fora[1] + 1, `em 390 px a página do Cadência também não (${fora.join(' / ')})`);
+    const caixa = await c.pag.locator('[data-teste="aba-ativo"] iframe').boundingBox();
+    confere(!!caixa && caixa.height >= 600, `no celular o quadro tem altura de uso (${caixa && Math.round(caixa.height)} px)`);
+    await c.ctx.close();
+  }
+
+  /* ── 5 · outro aparelho, mesma conta ── */
+  {
+    const o = await aparelho('outro navegador', { largura: 1280, logado: true, tema: 'light' });
+    const q = await abrirAtivo(o.pag);
+    await esperar(async () => /na sua conta/.test(await mensagemDeConta(q)));
+    await q.evaluate(() => { window.location.hash = '#aula-cm01'; });
+    await q.locator('[data-tab="atendimento"]').first().click();
+    const veio = await esperar(async () => /Melhor nota: \d+%/.test(await q.evaluate(() => document.getElementById('app').textContent)));
+    const g = await guardadoNoAparelho(q);
+    confere(veio && g && g.P.cm01 && g.P.cm01.s === notaNaConta, 'em outro navegador, com a mesma conta, o progresso veio',
+      'o progresso não veio: ' + JSON.stringify(g && g.P && g.P.cm01));
+    confere((await q.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'light', 'o tema claro também chega ao Ativo');
+    await o.ctx.close();
+  }
+
+  /* ── 6 · o que sobe e o que não sobe ao entrar ── */
+  const prog = (s) => ({ c: [1, 0, 0, 0, 0, 0], g: [0], q: [0, 0, 0], s });
+  {
+    /* progresso feito sem login neste aparelho: sobe; e a nota maior ganha */
+    const g0 = { P: { cm02: prog(0.5), cm01: prog(0.1) }, last: 'cm02', M: {} };
+    const s = await aparelho('aparelho com progresso sem dono', { logado: true, guardado: { mpa1: JSON.stringify(g0) } });
+    const q = await abrirAtivo(s.pag);
+    const subiu = await esperar(async () => { const d = naConta(); return !!(d && d.P && d.P.cm02 && d.P.cm02.s === 0.5); }, 8000);
+    confere(subiu, 'o que foi feito sem login neste aparelho sobe para a conta ao entrar', 'não subiu: ' + JSON.stringify(naConta() && naConta().P.cm02));
+    const d = naConta();
+    const g = await guardadoNoAparelho(q);
+    confere(d.P.cm01.s === notaNaConta && g.P.cm01.s === notaNaConta, 'a nota maior ganha: a menor do aparelho não rebaixa a da conta',
+      `nota na conta ${d.P.cm01.s}, no aparelho ${g.P.cm01.s}, esperado ${notaNaConta}`);
+    await s.ctx.close();
+  }
+  {
+    /* progresso que era de OUTRA conta neste aparelho: não sobe */
+    const g0 = { P: { cm03: prog(0.9) }, last: 'cm03', M: {} };
+    const t = await aparelho('aparelho de outra conta', { logado: true, guardado: { mpa1: JSON.stringify(g0), 'mpa1:conta': 'outra-conta' } });
+    const q = await abrirAtivo(t.pag);
+    await esperar(async () => /na sua conta/.test(await mensagemDeConta(q)));
+    await t.pag.waitForTimeout(3200);
+    const d = naConta();
+    const g = await guardadoNoAparelho(q);
+    confere(!(d.P.cm03 && d.P.cm03.s) && !(g.P.cm03 && g.P.cm03.s), 'o progresso de outra conta que estava no aparelho não entra na conta nova',
+      'vazou progresso de outra conta: ' + JSON.stringify(d.P.cm03));
+    confere(d.P.cm01.s === notaNaConta, 'e a conta nova segue com o progresso dela');
+    await t.ctx.close();
+  }
+
+  /* ── o que vai ao ar ── */
+  {
+    const sw = fs.readFileSync(path.join(AQUI, 'sw.js'), 'utf-8');
+    confere(sw.indexOf('startsWith("/ativo/")') > 0 && sw.indexOf('startsWith("/ativo/")') < sw.indexOf('if (ehNavegacao(req)) {'),
+      'o service worker trata /ativo/ antes da casca do app');
+    const regras = fs.readFileSync(path.join(AQUI, 'regras-firestore.txt'), 'utf-8');
+    confere(/match \/usuarios\/\{uid\}\/ativo\/\{doc\} \{\s*allow read, write: if request\.auth != null && request\.auth\.uid == uid;/.test(regras),
+      'a regra do banco deixa cada pessoa ler e gravar só o próprio progresso');
+  }
+
+  confere(errosDaPagina.length === 0, 'nenhum erro no console', 'erros no console: ' + errosDaPagina.slice(0, 4).join(' | '));
+} catch (e) {
+  falha('o teste parou: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : e));
+} finally {
+  await navegador.close();
+  servidor.close();
+}
+
+console.log(passos.join('\n'));
+if (erros.length) { console.error(`\n${erros.length} falha(s) na aba Ativo`); process.exit(1); }
+console.log(`\naba Ativo: ${passos.length} conferências, tudo certo`);

@@ -19,7 +19,7 @@
  * O que NUNCA entra em cache: /api/. São respostas por pessoa, com token,
  * e guardá-las seria mostrar dado de uma conta em outra.
  */
-const VERSAO = "cadencia-5e53f21361";
+const VERSAO = "cadencia-b266acbe78";
 const CASCA = "/";
 const PAGINAS_SOLTAS = /^\/(app|app\.html|privacidade\.html|termos\.html|recuperar\.html|comecar\.html)$/;
 
@@ -58,6 +58,27 @@ self.addEventListener("fetch", (e) => {
      site aberto sem internet; do cache, um ajudante velho do Firebase
      quebraria o login sem ninguém ver por quê. */
   if (url.pathname.startsWith("/__/")) return;
+
+  /* O Ativo (/ativo/) é outro aplicativo, aberto num quadro dentro da aba
+     Ativo. Ele NÃO pode virar casca: guardada no lugar do "/", a página
+     dele abriria no lugar do Cadência sem internet, e sem rede a casca do
+     Cadência apareceria dentro do quadro. Então ele tem a regra dele:
+     rede primeiro (a página e as aulas mudam juntas), e o que veio fica
+     guardado no endereço certo para abrir sem internet. */
+  if (url.pathname === "/ativo" || url.pathname.startsWith("/ativo/")) {
+    e.respondWith(
+      fetch(req)
+        .then((r) => {
+          if (r && r.ok) {
+            const copia = r.clone();
+            caches.open(VERSAO).then((c) => c.put(req, copia)).catch(() => undefined);
+          }
+          return r;
+        })
+        .catch(() => caches.match(req).then((r) => r || Response.error())),
+    );
+    return;
+  }
 
   if (ehNavegacao(req)) {
     /* Rede primeiro: publicar tem de aparecer na hora para quem está

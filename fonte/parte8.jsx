@@ -34,7 +34,7 @@
  */
 const GRUPOS_DE_ABAS = [
   { nome: "Todo dia", abas: ["foco", "meuplano", "cronograma", "cartoes", "assistente", "rotina", "amigos"] },
-  { nome: "Estudar", abas: ["hoje", "estudo", "materias", "clinico", "temas"] },
+  { nome: "Estudar", abas: ["hoje", "estudo", "ativo", "materias", "clinico", "temas"] },
   { nome: "Fixar", abas: ["revisoes", "erros", "banco", "provas"] },
   { nome: "Acompanhar", abas: ["desempenho", "progresso", "metas", "simulados"] },
   { nome: "Com outras pessoas", abas: ["mentor"] },
@@ -73,7 +73,7 @@ const ICONE_ABA = {
   rotina: CalendarClock, amigos: Users, mentor: User,
   metas: Flame, desempenho: BarChart3, treino: Dumbbell, financeiro: Wallet, simulados: Flag,
   provas: FileText, erros: NotebookPen, banco: ClipboardList, meuplano: ListTodo,
-  progresso: TrendingUp, planos: Zap, config: Settings2, estudo: Presentation, motivacao: Heart,
+  progresso: TrendingUp, planos: Zap, config: Settings2, estudo: Presentation, motivacao: Heart, ativo: Brain,
 };
 
 /* Diz se a tela é estreita. A escolha "forçar celular" no rodapé manda
@@ -846,6 +846,7 @@ export default function Cadencia() {
     erros: "o erro de hoje é o acerto da prova",
     treino: "academia, fora da conta do estudo", financeiro: "as suas contas, só para você", simulados: "acerto contra os amigos",
     progresso: "o caminho até aqui",
+    ativo: "cartões, dinâmicas, questões e atendimentos",
     planos: "assinatura", config: "tudo que dá para ajustar",
   };
 
@@ -897,6 +898,9 @@ export default function Cadencia() {
     { id: "hoje", label: "Hoje", acc: "var(--a-CL)" },
     { id: "foco", label: "Foco", acc: "var(--a-PR)" },
     { id: "estudo", label: "Estudo interativo", acc: "var(--neon)" },
+    /* O MedPlanner Ativo, servido como arquivo em /ativo/ (parte42). É de
+       todos: conteúdo estático não tem trava, então a aba não finge uma. */
+    { id: "ativo", label: "Ativo", acc: "var(--ok)" },
     { id: "materias", label: "Matérias", acc: "var(--a-GO)" },
     ...(subjectsClinico.length ? [{ id: "clinico", label: "Ciclo clínico", acc: "var(--ok)" }] : []),
     { id: "cronograma", label: "Cronograma", acc: "var(--a-PE)" },
@@ -1413,6 +1417,7 @@ export default function Cadencia() {
                 <h1 className="capa-t">{(TABS.find((t) => t.id === tab) || {}).label || ""}</h1>
               </div>
               {tab === "hoje" && <Hoje {...{ data, setData, today, minToday, minWeek, qWeek, streak, late, filaRevisao, revisadasHoje, done, bonusDone, addSession, delSession, notify, go: setTab, blocosHoje, projecao: pro ? projecao : null, pro, verPlanos: () => setTab("planos"), cartoesHoje, verMeuPlano: !!ver.meuplano, plano: assinatura.plano, emTeste: assinatura.emTeste, testeAcabou: assinatura.testeAcabou }} />}
+              {tab === "ativo" && <AbaAtivo nuvem={nuvem} tema={data.theme} estreita={estreita} />}
               {tab === "foco" && <Foco {...{ data, setData, today, P, subjectId: pomoSubject, setSubjectId: setPomoSubject }} />}
               {tab === "materias" && <Materias {...{ sessions: data.sessions, reviews: data.reviews, today, addSession, marcarDificuldade, subjects: subjectsResidencia, setMark, toggleBonus, minutes: minutesBySubject, done, bonusDone, anotacoes: data.anotacoes, folhas: data.folhas, salvarAnotacao, notify, setData, nuvem, pastas: data.pastas, vazioEm: subjectsClinico.length ? "clinico" : null, irPara: setTab }} />}
               {tab === "clinico" && <Materias {...{ sessions: data.sessions, reviews: data.reviews, today, addSession, marcarDificuldade, subjects: subjectsClinico, setMark, toggleBonus, minutes: minutesBySubject, done, bonusDone, anotacoes: data.anotacoes, folhas: data.folhas, salvarAnotacao, notify, setData, nuvem, pastas: data.pastas, irPara: setTab }} />}

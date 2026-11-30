@@ -7,6 +7,13 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
+    // O progresso do Ativo (aba Ativo), em usuarios/{uid}/ativo/progresso.
+    // A regra de cima não alcança subcoleção, então esta diz o mesmo para
+    // ela: cada pessoa lê e grava só o próprio documento.
+    match /usuarios/{uid}/ativo/{doc} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
     // Vínculo entre e-mail e conta, usado pela função de compra para
     // descobrir quem pagou. A pessoa só pode gravar o próprio e-mail.
     match /emails/{uid} {
