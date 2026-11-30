@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedPlanner Ativo</title>
+<title>Estudo ativo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 /* Plano: caderno de plantão. Fundo frio e calmo, tinta escura, e a cor de cada grande área
-   (as mesmas do MedPlanner no Notion) como único acento da tela em que se está. */
+   (as mesmas do planner de origem) como único acento da tela em que se está. */
 :root{
   --bg:#EDF1EF; --card:#FFFFFF; --sunk:#DFE6E3; --ink:#12201C; --muted:#566762; --line:#CFD9D5;
   --ok:#1B7A52; --ok-soft:#DDF1E6; --bad:#B23B2A; --bad-soft:#F8E1DC;
@@ -335,7 +335,7 @@ p{margin:0}
 var AREAS=[{k:"CM",n:"Clínica Médica"},{k:"CIR",n:"Cirurgia"},{k:"GO",n:"Ginecologia e Obstetrícia"},{k:"PED",n:"Pediatria"},{k:"PREV",n:"Preventiva"}];
 var AN={};AREAS.forEach(function(a){AN[a.k]=a.n});
 var LIDO="28/11/2026";
-/* No site (fora do Claude) o status das aulas no MedPlanner é de quem montou o conteúdo, não de quem está usando: não aparece nem pesa em nada. */
+/* No site (fora do Claude) o status das aulas no planner de origem é de quem montou o conteúdo, não de quem está usando: não aparece nem pesa em nada. */
 var PUB=!(window.claude&&window.claude.use);
 var DATA=[],BY={},P={},M={},ui={tab:{},g:{},cards:{},quiz:{},gi:{},sim:{},filter:"todas",q:"",last:null};
 var app=document.getElementById("app"),sheetEl=document.getElementById("sheet");
@@ -397,7 +397,7 @@ function initCloud(){var pai=null;
 /* ---------- peças ---------- */
 function ring(m,size,w,label){var r=(size-w)/2,c=2*Math.PI*r;
   return '<div class="ring" style="width:'+size+'px;height:'+size+'px"><svg width="'+size+'" height="'+size+'" aria-hidden="true"><circle class="tr" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke-width="'+w+'"/><circle class="fg" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke-width="'+w+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-m)).toFixed(1)+'"/></svg><span style="font-size:'+Math.round(size*.27)+'px">'+(label||pct(m))+'</span></div>'}
-function mpChips(a){if(PUB)return "";if(!a.mp[0])return '<span class="chip">Não assistida no MedPlanner</span>';
+function mpChips(a){if(PUB)return "";if(!a.mp[0])return '<span class="chip">Não assistida no planner</span>';
   var s='<span class="chip on"><span class="dot"></span>Assistida</span>';
   if(a.mp[1]&&a.mp[1]!=="Não iniciada")s+='<span class="chip">'+esc(a.mp[1])+'</span>';
   if(a.mp[2]&&a.mp[2]!=="Não classificada")s+='<span class="chip">Questões: '+esc(a.mp[2])+'</span>';return s}
@@ -413,13 +413,13 @@ function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 /* ---------- início ---------- */
 function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.id).on}).length,
   dom=DATA.filter(function(a){return mast(a.id)>=.8}).length,seen=DATA.filter(function(a){return a.mp[0]}).length;
-  var h='<div class="wrap"><div class="brand"><b>MedPlanner Ativo</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
+  var h='<div class="wrap"><div class="brand"><b>Estudo ativo</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
   h+=painelJogo()+salaDeEspera();
-  h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das 90 aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No MedPlanner, '+seen+' já assistidas.')+'</p></div></section>';
+  h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das 90 aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
   if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei</span><br><b>'+esc(L.t)+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
   h+='<input class="search" id="busca" type="search" placeholder="Buscar aula ou tema bônus" value="'+esc(ui.q)+'" aria-label="Buscar aula ou tema bônus">';
   h+='<div id="lista">'+listaInicio()+'</div>';
-  h+='<p class="foot">'+(PUB?'O conteúdo foi escrito para revisão ativa, com base no que cai nas provas de residência e nas diretrizes vigentes em '+LIDO+'.':'Situação das aulas no MedPlanner lida em '+LIDO+'. O conteúdo foi escrito para revisão ativa, com base no que cai nas provas de residência e nas diretrizes vigentes nessa data.')+' Ele não substitui as apostilas.</p></div>';
+  h+='<p class="foot">'+(PUB?'O conteúdo foi escrito para revisão ativa, com base no que cai nas provas de residência e nas diretrizes vigentes em '+LIDO+'.':'Situação das aulas no planner lida em '+LIDO+'. O conteúdo foi escrito para revisão ativa, com base no que cai nas provas de residência e nas diretrizes vigentes nessa data.')+' Ele não substitui as apostilas.</p></div>';
   return h}
 function listaInicio(){var q=norm(ui.q.trim());
   if(q){var res=DATA.filter(function(a){return norm(a.t+" "+a.esp+" "+a.bonus.map(function(b){return b[0]}).join(" ")).indexOf(q)>=0});
@@ -428,7 +428,7 @@ function listaInicio(){var q=norm(ui.q.trim());
   AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k});
     h+='<div class="lane a-'+A.k+'"><header><b>'+A.n+'</b><span class="small muted">'+pct(avg(ls))+'%</span></header><div class="cells">'+
       ls.map(function(a){return '<button class="cell'+(a.mp[0]?" seen":"")+'" style="--m:'+mast(a.id).toFixed(2)+'" data-go="aula-'+a.id+'" title="'+esc(a.t)+'" aria-label="'+esc(a.t)+", "+pct(mast(a.id))+'% de domínio"></button>'}).join("")+'</div></div>'});
-  h+='</div><div class="legend"><span><i></i>ainda não estudada</span><span><i style="background:var(--ink)"></i>quanto mais cheia, maior o domínio</span><span><i style="border:2px solid var(--ink)"></i>borda forte: assistida no MedPlanner</span></div></section>';
+  h+='</div><div class="legend"><span><i></i>ainda não estudada</span><span><i style="background:var(--ink)"></i>quanto mais cheia, maior o domínio</span>'+(PUB?'':'<span><i style="border:2px solid var(--ink)"></i>borda forte: assistida no planner</span>')+'</div></section>';
   h+='<section class="areas">';
   AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k}),es={};ls.forEach(function(a){es[a.esp]=1});
     h+='<button class="card area a-'+A.k+'" data-go="area-'+A.k.toLowerCase()+'"><span class="bar"></span><span><h3>'+A.n+'</h3><span class="small muted">'+ls.length+' aulas em '+Object.keys(es).length+' especialidades</span><span class="meter" style="--m:'+avg(ls).toFixed(3)+'"><i></i></span></span>'+ring(avg(ls),52,6)+'</button>'});
@@ -575,7 +575,7 @@ function pQuiz(a){var s=qs(a),h='<div class="col" style="gap:14px">';
   if(s.ans.filter(function(x){return x!==undefined}).length===3){var n=s.ans.filter(function(x,k){return x===a.quiz[k][2]}).length;
     h+='<section class="card prof"><h3>'+n+' de 3 questões</h3><p class="muted" style="margin-top:6px">Domínio da aula: '+pct(mast(a.id))+'%.</p></section><div class="two"><button class="btn" data-quiz-reset="1">Refazer as questões</button>'+(a.bonus.length?'<button class="btn pri" data-tab="bonus">Ver as aulas bônus</button>':'<button class="btn pri" data-go="area-'+a.area.toLowerCase()+'">Voltar para a área</button>')+'</div>'}
   return h+'</div>'}
-function pBonus(a){return '<div class="col" style="gap:12px"><p class="muted">O essencial de cada aula bônus ligada a este tema no MedPlanner.</p>'+a.bonus.map(function(b){return '<section class="card bonus"><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p></section>'}).join("")+'<button class="btn block" data-go="area-'+a.area.toLowerCase()+'">Voltar para '+AN[a.area]+'</button></div>'}
+function pBonus(a){return '<div class="col" style="gap:12px"><p class="muted">O essencial de cada aula bônus ligada a este tema.</p>'+a.bonus.map(function(b){return '<section class="card bonus"><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p></section>'}).join("")+'<button class="btn block" data-go="area-'+a.area.toLowerCase()+'">Voltar para '+AN[a.area]+'</button></div>'}
 
 /* professor por IA */
 function openAsk(a){sheetEl.innerHTML='<div class="sheet" data-close="1"><div class="box a-'+a.area+'" role="dialog" aria-label="Perguntar ao professor"><div class="row"><h2 class="grow" style="font-size:22px">Perguntar ao professor</h2><button class="back" data-close="1">Fechar</button></div><p class="small muted">Tire uma dúvida sobre '+esc(a.t)+'. A resposta é gerada por IA na hora e não passou pela mesma revisão do restante do conteúdo. Confira na apostila antes de levar para a prova.</p><label class="small" for="duvida">Sua dúvida</label><textarea id="duvida" placeholder="Por exemplo: por que não se inicia insulina com potássio baixo?"></textarea><button class="btn pri block" id="enviar">Perguntar</button><div class="answer" id="resp" hidden></div></div></div>';
@@ -925,7 +925,7 @@ function salaCena(pick){var g='<rect class="wall w-consulta" width="360" height=
 /* ---------- render e eventos ---------- */
 function render(){var r=route(),h;
   if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · MedPlanner Ativo":"MedPlanner Ativo"}
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · Estudo ativo":"Estudo ativo"}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
 document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;

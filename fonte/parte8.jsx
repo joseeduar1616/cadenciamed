@@ -898,7 +898,7 @@ export default function Cadencia() {
     { id: "hoje", label: "Hoje", acc: "var(--a-CL)" },
     { id: "foco", label: "Foco", acc: "var(--a-PR)" },
     { id: "estudo", label: "Estudo interativo", acc: "var(--neon)" },
-    /* O MedPlanner Ativo, servido como arquivo em /ativo/ (parte42). É de
+    /* O Estudo ativo, servido como arquivo em /ativo/ (parte42). É de
        todos: conteúdo estático não tem trava, então a aba não finge uma. */
     { id: "ativo", label: "Ativo", acc: "var(--ok)" },
     { id: "materias", label: "Matérias", acc: "var(--a-GO)" },

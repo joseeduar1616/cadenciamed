@@ -1,6 +1,6 @@
 /* ───────────────────────── aba Ativo ─────────────────────────
  *
- * O MedPlanner Ativo é um aplicativo pronto, de página única, que mora em
+ * O Estudo ativo é um aplicativo pronto, de página única, que mora em
  * fonte/ativo/ e vai ao ar como arquivo em /ativo/ (index.html + data.json).
  * Aqui ele aparece dentro do Cadência num quadro (iframe) de mesma origem.
  * Ele não foi reescrito: a aba só entrega a ele três coisas.

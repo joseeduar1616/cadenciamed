@@ -111,7 +111,7 @@ some calada quando falta uma linha no `normalize()`.
 | `testar-api.mjs` | teste de como o app acha o servidor das rotas `/api` |
 | `testar-worker.mjs` | teste do roteamento: o que é API e o que é arquivo |
 | `parte42.jsx` | aba Ativo: quadro para `/ativo/`, ponte da conta e tema |
-| `ativo/` | o MedPlanner Ativo como chegou, mais a ponte da conta em `initCloud()` |
+| `ativo/` | o Estudo ativo como chegou, mais a ponte da conta em `initCloud()` |
 | `testar-ativo-tela.mjs` | teste da aba Ativo: atendimento até a nota, conta, outro aparelho, tema e 390 px |
 | `montar.sh` | roda tudo na ordem |
 
@@ -2069,7 +2069,7 @@ hospedagem. Os dois primeiros quebram calados, e só no domínio novo:
 O domínio antigo continua funcionando enquanto estiver na lista, o que ajuda a
 migrar sem apagão.
 
-## Aba Ativo (o MedPlanner Ativo dentro do site)
+## Aba Ativo (o Estudo ativo dentro do site)
 
 O Ativo é um aplicativo pronto, de página única, que mora em `fonte/ativo/`
 (`index.html` e `data.json`, com as 90 aulas). O `publicar.py` copia a pasta
@@ -2091,7 +2091,7 @@ reescrito. O que a aba entrega a ele:
 - **O tema.** A aba escreve `data-theme` no `<html>` do quadro.
 
 No site, o Ativo esconde o que só faz sentido dentro do Claude (a bandeira
-`PUB`): o status das aulas no MedPlanner, que é de quem montou o conteúdo, e
+`PUB`): o status das aulas no planner de origem, que é de quem montou o conteúdo, e
 os botões de IA, que dependem de `window.claude`.
 
 O conteúdo é arquivo estático: quem tiver o endereço `/ativo/` abre. Por isso

@@ -6,8 +6,8 @@
  *   1. Sem login: a aba abre, um atendimento vai até o fim, a nota aparece
  *      e fica guardada no aparelho. Nada vai para a conta de ninguém.
  *   2. O tema do Cadência manda no Ativo, e trocar o tema troca lá também.
- *   3. O status pessoal das aulas no MedPlanner e os botões de IA não
- *      aparecem no site.
+ *   3. O status pessoal das aulas, o nome do planner de origem e os
+ *      botões de IA não aparecem no site.
  *   4. Com login, no celular (390 px): o progresso vai para
  *      usuarios/{uid}/ativo/progresso, e a tela não estoura para o lado.
  *   5. Outro aparelho, mesma conta: o progresso vem.
@@ -194,12 +194,12 @@ try {
       'o tema escuro do Cadência chega ao Ativo');
 
     const inicio = await q.evaluate(() => document.getElementById('app').textContent);
-    confere(!/MedPlanner, \d+ já assistidas/.test(inicio) && !/Situação das aulas no MedPlanner/.test(inicio),
+    confere(/Estudo ativo/.test(inicio) && !/planner|já assistidas|borda forte/i.test(inicio) && !/Situação das aulas/.test(inicio),
       'a tela inicial não mostra o status pessoal das aulas', 'a tela inicial ainda mostra o status pessoal: ' + inicio.slice(0, 200));
     await q.evaluate(() => { window.location.hash = '#area-cm'; });
     await q.waitForSelector('.lesson');
     const area = await q.evaluate(() => document.getElementById('app').textContent);
-    confere(!/assistida no MedPlanner|Já assisti|Ainda não assisti/i.test(area), 'a lista de aulas não mostra "assistida" nem o filtro por assistidas');
+    confere(!/assistida|planner|Já assisti|Ainda não assisti/i.test(area), 'a lista de aulas não mostra "assistida" nem o filtro por assistidas');
 
     const nota = await atender(q);
     confere(/\d+% do atendimento/.test(nota), 'o atendimento vai até o fim e a nota aparece: ' + nota.replace(/\s+/g, ' ').trim().slice(0, 60),
@@ -294,6 +294,9 @@ try {
 
   /* ── o que vai ao ar ── */
   {
+    const pagina = fs.readFileSync(path.join(AQUI, 'ativo', 'index.html'), 'utf-8');
+    confere(!new RegExp('med' + 'planner', 'i').test(pagina) && /<title>Estudo ativo<\/title>/.test(pagina),
+      'a página do Ativo se chama Estudo ativo e não cita o planner de terceiros');
     const sw = fs.readFileSync(path.join(AQUI, 'sw.js'), 'utf-8');
     confere(sw.indexOf('startsWith("/ativo/")') > 0 && sw.indexOf('startsWith("/ativo/")') < sw.indexOf('if (ehNavegacao(req)) {'),
       'o service worker trata /ativo/ antes da casca do app');
