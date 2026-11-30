@@ -110,6 +110,9 @@ some calada quando falta uma linha no `normalize()`.
 | `testar-baralhos.mjs` | teste dos baralhos publicados: quem publica e quem baixa |
 | `testar-api.mjs` | teste de como o app acha o servidor das rotas `/api` |
 | `testar-worker.mjs` | teste do roteamento: o que é API e o que é arquivo |
+| `parte42.jsx` | aba Ativo: quadro para `/ativo/`, ponte da conta e tema |
+| `ativo/` | o Estudo ativo como chegou, mais a ponte da conta em `initCloud()` |
+| `testar-ativo-tela.mjs` | teste da aba Ativo: atendimento até a nota, conta, outro aparelho, tema e 390 px |
 | `montar.sh` | roda tudo na ordem |
 
 ## Trocar a logo
@@ -2065,6 +2068,47 @@ hospedagem. Os dois primeiros quebram calados, e só no domínio novo:
 
 O domínio antigo continua funcionando enquanto estiver na lista, o que ajuda a
 migrar sem apagão.
+
+## Aba Ativo (o Estudo ativo dentro do site)
+
+O Ativo é um aplicativo pronto, de página única, que mora em `fonte/ativo/`
+(`index.html` e `data.json`, com as 90 aulas). O `publicar.py` copia a pasta
+para `publicar/ativo/`, e a aba **Ativo** (`parte42.jsx`, grupo Estudar) o
+mostra num quadro de mesma origem, apontando para `/ativo/`. Ele não foi
+reescrito. O que a aba entrega a ele:
+
+- **A conta.** `window.__cadenciaAtivo()` devolve uma ponte com `uid`,
+  `get()` e `set()`, ou `null` sem login. No Ativo, só `initCloud()` mudou:
+  ele pergunta a conta ao carregar as aulas e expõe `window.__ativoConta`
+  para a aba avisar quando a conta muda. O progresso fica em
+  `usuarios/{uid}/ativo/progresso`, um documento por pessoa, com a regra
+  correspondente em `regras-firestore.txt`. O resto é o que ele já fazia:
+  junta pelo maior valor, grava uma vez só com 2,5 s de atraso e guarda no
+  aparelho (`localStorage`, chave `mpa1`) quando não há login ou rede.
+- **O dono do que está no aparelho.** `mpa1:conta` guarda de qual conta é o
+  progresso local. Feito sem login, ele sobe para a conta ao entrar; se era
+  de outra conta, não entra na nova.
+- **O tema.** A aba escreve `data-theme` no `<html>` do quadro.
+
+No site, o Ativo esconde o que só faz sentido dentro do Claude (a bandeira
+`PUB`): o status das aulas no planner de origem, que é de quem montou o conteúdo, e
+os botões de IA, que dependem de `window.claude`.
+
+O conteúdo é arquivo estático: quem tiver o endereço `/ativo/` abre. Por isso
+a aba é de todos. Para virar conteúdo de assinante, as aulas teriam de sair
+por uma rota do servidor, como o banco de questões.
+
+O `sw.js` trata `/ativo/` à parte, antes da regra da casca: sem isso a página
+do Ativo seria guardada no lugar do app para abrir sem internet.
+
+O `testar-ativo-tela.mjs` confere tudo isso num navegador, com um servidor
+local e um Firestore de mentira. Aberto direto do arquivo (`file://`), o
+quadro não carrega e a aba só mostra um recado: é o caso do `teste.html` nos
+outros testes.
+
+Para atualizar as aulas: trocar `fonte/ativo/data.json` e montar de novo. Para
+atualizar o aplicativo: trocar `fonte/ativo/index.html` e refazer a troca de
+`initCloud()` e da bandeira `PUB` (o teste acusa se faltar).
 
 ## Cuidados
 

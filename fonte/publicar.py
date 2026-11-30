@@ -108,6 +108,17 @@ for f in ARQUIVOS:
 shutil.copytree('comecar', os.path.join(DESTINO, 'comecar'))
 total += sum(os.path.getsize(os.path.join('comecar', f)) for f in os.listdir('comecar'))
 
+# O Estudo ativo (aba Ativo): página única e o arquivo das aulas, servidos
+# como estão em /ativo/. A aba os mostra num quadro de mesma origem.
+ATIVO = ['index.html', 'data.json']
+faltando = [f for f in ATIVO if not os.path.exists(os.path.join('ativo', f))]
+if faltando:
+    raise SystemExit('faltam arquivos do Ativo: ' + ', '.join(faltando))
+os.makedirs(os.path.join(DESTINO, 'ativo'))
+for f in ATIVO:
+    shutil.copy(os.path.join('ativo', f), os.path.join(DESTINO, 'ativo', f))
+    total += os.path.getsize(os.path.join('ativo', f))
+
 # ── o aplicativo na Play Store, quando ele existir ────────────────────────
 #
 # Um app de Play Store feito de site (TWA) só abre sem a barra de endereço
@@ -187,6 +198,9 @@ CABECALHOS = """/*
 
 /recuperar.html
   Cache-Control: no-cache, no-store, must-revalidate
+
+/ativo/*
+  Cache-Control: no-cache
 
 /app
   Cache-Control: public, max-age=3600

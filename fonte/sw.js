@@ -59,6 +59,27 @@ self.addEventListener("fetch", (e) => {
      quebraria o login sem ninguém ver por quê. */
   if (url.pathname.startsWith("/__/")) return;
 
+  /* O Ativo (/ativo/) é outro aplicativo, aberto num quadro dentro da aba
+     Ativo. Ele NÃO pode virar casca: guardada no lugar do "/", a página
+     dele abriria no lugar do Cadência sem internet, e sem rede a casca do
+     Cadência apareceria dentro do quadro. Então ele tem a regra dele:
+     rede primeiro (a página e as aulas mudam juntas), e o que veio fica
+     guardado no endereço certo para abrir sem internet. */
+  if (url.pathname === "/ativo" || url.pathname.startsWith("/ativo/")) {
+    e.respondWith(
+      fetch(req)
+        .then((r) => {
+          if (r && r.ok) {
+            const copia = r.clone();
+            caches.open(VERSAO).then((c) => c.put(req, copia)).catch(() => undefined);
+          }
+          return r;
+        })
+        .catch(() => caches.match(req).then((r) => r || Response.error())),
+    );
+    return;
+  }
+
   if (ehNavegacao(req)) {
     /* Rede primeiro: publicar tem de aparecer na hora para quem está
        online. Sem rede, devolve a última página que funcionou.

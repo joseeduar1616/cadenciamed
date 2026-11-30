@@ -46,6 +46,9 @@
 /recuperar.html
   Cache-Control: no-cache, no-store, must-revalidate
 
+/ativo/*
+  Cache-Control: no-cache
+
 /app
   Cache-Control: public, max-age=3600
 
