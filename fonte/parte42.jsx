@@ -111,7 +111,7 @@ function AbaAtivo({ nuvem, tema, estreita }) {
             <Mini>O Ativo abre quando o site é servido por um endereço (http). Aberto direto do arquivo, o navegador não deixa carregar as aulas.</Mini>
           </div>
         ) : (
-          <iframe ref={quadro} src="/ativo/" title="Ativo: revisão ativa das aulas"
+          <iframe ref={quadro} src="/ativo/" title="Casos clínicos: atendimentos simulados e revisão ativa das aulas"
             onLoad={() => { pintar(); setPronto(true); }}
             style={{ display: "block", width: "100%", height: "100%", border: 0, opacity: pronto ? 1 : 0, transition: "opacity .2s" }} />
         )}

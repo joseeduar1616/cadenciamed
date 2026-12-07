@@ -155,14 +155,22 @@ const guardadoNoAparelho = (q) => q.evaluate(() => JSON.parse(localStorage.getIt
 
 /* Faz o atendimento da aula inteira, com as respostas certas, e devolve o
    texto da nota. */
-async function atender(q) {
-  const m = AULA.sim;
-  await q.evaluate(() => { window.location.hash = '#aula-cm01'; });
-  await q.locator('[data-tab="atendimento"]').first().click();
+async function atender(q, id = 'cm01', { jaAberto = false, acertar = true } = {}) {
+  const m = AULAS.find((a) => a.id === id).sim;
+  if (!jaAberto) {
+    await q.evaluate((x) => { window.location.hash = '#aula-' + x; }, id);
+    await q.locator('[data-tab="atendimento"]').first().click();
+  }
   await q.locator('[data-sim="start"]').click();
   const perguntas = m.h.map((x, i) => (x[2] ? i : -1)).filter((i) => i >= 0).slice(0, 3);
   for (let i = 0; perguntas.length < 3 && i < m.h.length; i += 1) if (!perguntas.includes(i)) perguntas.push(i);
-  for (const i of perguntas) await q.locator(`[data-hq="${i}"]`).click();
+  /* Uma pergunta pode já ter sido feita antes (o teste do "voltar"): pula
+     a que não está mais na lista e completa com as que sobrarem. */
+  for (const i of perguntas) {
+    if (await q.locator('[data-sim="next"]').count()) break;
+    if (await q.locator(`[data-hq="${i}"]`).count()) await q.locator(`[data-hq="${i}"]`).click();
+  }
+  while (!(await q.locator('[data-sim="next"]').count())) await q.locator('[data-hq]').first().click();
   await q.locator('[data-sim="next"]').click();
   if (m.ex) {
     const chave = Object.keys(m.ex).filter((k) => m.ex[k][1]).slice(0, 3);
@@ -173,9 +181,9 @@ async function atender(q) {
   for (const i of m.t.map((x, k) => (x[2] ? k : -1)).filter((k) => k >= 0)) await q.locator(`[data-tt="${i}"]`).click();
   await q.locator('[data-sim="tests"]').click();
   await q.locator('[data-sim="next"]').click();
-  await q.locator(`[data-sq="dx"][data-o="${m.dx[2]}"]`).click();
+  await q.locator(`[data-sq="dx"][data-o="${acertar ? m.dx[2] : (m.dx[2] + 1) % 4}"]`).click();
   await q.locator('[data-sim="next"]').click();
-  await q.locator(`[data-sq="cd"][data-o="${m.cd[2]}"]`).click();
+  await q.locator(`[data-sq="cd"][data-o="${acertar ? m.cd[2] : (m.cd[2] + 1) % 4}"]`).click();
   await q.locator('[data-sim="next"]').click();
   await q.waitForSelector('.result', { timeout: 6000 });
   return q.evaluate(() => document.querySelector('.result').textContent);
@@ -185,16 +193,14 @@ try {
   /* ── 1, 2 e 3 · sem login, no computador, tema escuro ── */
   {
     const a = await aparelho('sem login', { largura: 1280, logado: false, tema: 'dark' });
-    confere(await a.pag.locator('nav button, aside button').filter({ hasText: /^Ativo$/ }).count() > 0
-      || await a.pag.getByRole('button', { name: 'Ativo', exact: true }).count() > 0,
-    'a aba Ativo aparece no menu');
+    confere(await a.pag.locator('nav button:has-text("Casos clínicos")').count() > 0, 'a aba Casos clínicos aparece no menu');
     const q = await abrirAtivo(a.pag);
     confere(/neste aparelho/.test(await mensagemDeConta(q)), 'sem login, o Ativo abre e diz que guarda neste aparelho');
     confere(await esperar(async () => (await q.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'dark'),
       'o tema escuro do Cadência chega ao Ativo');
 
     const inicio = await q.evaluate(() => document.getElementById('app').textContent);
-    confere(/Estudo ativo/.test(inicio) && !/planner|já assistidas|borda forte/i.test(inicio) && !/Situação das aulas/.test(inicio),
+    confere(/Casos clínicos/.test(inicio) && !/planner|já assistidas|borda forte/i.test(inicio) && !/Situação das aulas/.test(inicio),
       'a tela inicial não mostra o status pessoal das aulas', 'a tela inicial ainda mostra o status pessoal: ' + inicio.slice(0, 200));
     await q.evaluate(() => { window.location.hash = '#area-cm'; });
     await q.waitForSelector('.lesson');
@@ -292,11 +298,109 @@ try {
     await t.ctx.close();
   }
 
+  /* ── 7 · o plantão, as fichas, o som e o voltar ── */
+  {
+    banco.clear();   // conta zerada: os passos de cima já deixaram um paciente no plantão de hoje
+    const j = await aparelho('plantão', { largura: 390, logado: true, tema: 'dark' });
+    /* o som do jogo, contado em vez de ouvido */
+    await j.ctx.addInitScript(() => {
+      window.__sons = 0;
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return;
+      const cria = A.prototype.createOscillator;
+      A.prototype.createOscillator = function criar() { window.__sons += 1; return cria.call(this); };
+    });
+    await j.pag.reload({ waitUntil: 'load' });
+    await j.pag.waitForFunction(() => typeof window.__cadenciaComando === 'function');
+    const q = await abrirAtivo(j.pag);
+    await esperar(async () => /na sua conta/.test(await mensagemDeConta(q)));
+    const idAtual = () => q.evaluate(() => (window.location.hash.match(/aula-(.+)$/) || [])[1] || '');
+    const plantao = q.locator('[data-plantao]');
+    confere(/Atenda 12 pacientes/.test(await plantao.innerText()), 'o início mostra o plantão do dia, com a meta de pacientes', await plantao.innerText());
+
+    /* opções: 6 pacientes, só ficha vermelha */
+    await plantao.locator('[data-pl="alvo"][data-v="6"]').click();
+    confere(/Atenda 6 pacientes/.test(await plantao.innerText()), 'dá para escolher quantos pacientes tem o plantão');
+    const vermelhas = AULAS.filter((a) => { const m = a.sim; const n = (m.al || []).length; return n >= 3 || m.local === 'Sala de trauma' || m.local === 'UTI neonatal'; }).map((a) => a.id);
+    await plantao.locator('[data-pl="ficha"][data-v="vermelha"]').click();
+    confere(await q.locator('.wait .fch.f-vermelha').count() >= 1 && await q.locator('.wait .fch:not(.f-vermelha)').count() === 0,
+      'escolhida a ficha vermelha, a sala de espera só traz ficha vermelha');
+    const sonsAntes = await q.evaluate(() => window.__sons);
+    await plantao.locator('[data-pl="go"]').click();
+    await q.waitForSelector('[data-sim="start"]');
+    const primeiro = await idAtual();
+    confere(vermelhas.includes(primeiro), 'começar o plantão abre um caso de ficha vermelha', 'abriu ' + primeiro);
+    confere(await q.locator('#pane .fch.f-vermelha').count() >= 1, 'o caso mostra a cor da ficha');
+
+    /* voltar uma etapa, sem perder o que já foi feito */
+    await q.locator('[data-sim="start"]').click();
+    const m1 = AULAS.find((a) => a.id === primeiro).sim;
+    await q.locator('[data-hq="0"]').click();
+    await q.locator('[data-sim="back"]').click();
+    confere(await q.locator('[data-sim="start"]').count() === 1, 'voltar uma etapa leva da anamnese para a chegada');
+    await q.locator('[data-sim="start"]').click();
+    confere(await q.locator('[data-hq="0"]').count() === 0 && /Faltam 2/.test(await q.locator('#pane').innerText()), 'e a pergunta já feita continua feita');
+    await q.locator('[data-sim="back"]').click();
+    confere(await q.evaluate(() => window.__sons) > sonsAntes, 'os toques do jogo fazem som');
+    void m1;
+
+    /* o plantão inteiro: 6 pacientes */
+    let id = primeiro;
+    const atendidos = [];
+    for (let n = 1; n <= 6; n += 1) {
+      await atender(q, id, { jaAberto: true, acertar: n !== 2 });
+      atendidos.push(id);
+      const res = await q.locator('#pane').innerText();
+      if (n === 1) confere(/Plantão: 1 de 6 pacientes/.test(res) && /\+\d+ pontos neste caso/.test(res), 'o desfecho mostra o andamento do plantão e os pontos do caso', res.slice(0, 200));
+      if (n === 1) {
+        await q.locator('[data-sim="back"]').click();
+        confere(await q.locator('[data-sq="cd"][disabled]').count() === 4, 'voltar do desfecho mostra a conduta já respondida, travada');
+        await q.locator('[data-sim="next"]').click();
+        confere(/Plantão: 1 de 6 pacientes/.test(await q.locator('#pane').innerText()), 'e refazer o caminho não conta o paciente duas vezes');
+      }
+      if (n < 6) {
+        await q.locator('[data-sim="outro"]').click();
+        await q.waitForSelector('[data-sim="start"]');
+        id = await idAtual();
+        if (atendidos.includes(id)) { falha('o plantão repetiu um paciente: ' + id); break; }
+        if (!vermelhas.includes(id)) { falha('o plantão saiu da ficha escolhida: ' + id); break; }
+      }
+    }
+    confere(new Set(atendidos).size === 6, 'seis pacientes diferentes, todos da ficha escolhida');
+    const fim = await q.locator('#pane').innerText();
+    confere(/Plantão: 6 de 6 pacientes/.test(fim) && /Plantão fechado/.test(fim) && await q.locator('#pane [data-go="inicio"]:has-text("Ver o fim do plantão")').count() === 1,
+      'no último paciente, o desfecho avisa que o plantão fechou', fim.slice(0, 200));
+    await q.locator('#pane [data-go="inicio"]:has-text("Ver o fim do plantão")').click();
+    await q.waitForSelector('[data-plantao]');
+    const resumo = await plantao.innerText();
+    confere(/Plantão fechado/.test(resumo) && /6\s*pacientes atendidos/.test(resumo) && /pontos no plantão/.test(resumo) && /Quer pegar mais um\?/.test(resumo),
+      'o fim do plantão mostra o resumo e oferece mais um', resumo.slice(0, 300));
+    const naNuvem = naConta();
+    confere(await esperar(async () => { const d = naConta(); return !!(d && d.M && d.M.pl && d.M.pl.ids.length === 6 && d.M.pl.n === 1 && d.M.bx === 50); }, 8000),
+      'o plantão fechado, com os pontos, vai para a conta', JSON.stringify(naNuvem && naNuvem.M));
+
+    await plantao.locator('[data-pl="mais"]').click();
+    confere(/2º do dia/i.test(await plantao.innerText()) && /Atenda 6 pacientes/.test(await plantao.innerText()), 'pegar mais um plantão começa o segundo do dia', await plantao.innerText());
+    await plantao.locator('[data-pl="fim"]').count();
+    /* som: desligar vale e fica guardado */
+    await q.locator('[data-som]').click();
+    confere(/Som desligado/.test(await q.locator('[data-som]').innerText()) && await q.evaluate(() => localStorage.getItem('mpa1:som')) === '0', 'o som desliga por um botão e a escolha fica guardada');
+    const parado = await q.evaluate(() => window.__sons);
+    await plantao.locator('[data-pl="alvo"][data-v="12"]').click();
+    await q.locator('.wait [data-sala]').first().click();
+    await q.waitForSelector('[data-sim="start"]');
+    await q.locator('[data-sim="start"]').click();
+    confere(await q.evaluate(() => window.__sons) === parado, 'com o som desligado, nenhum som toca');
+    const larg = await q.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    confere(larg[0] <= larg[1] + 1, `o plantão cabe em 390 px (${larg.join(' / ')})`);
+    await j.ctx.close();
+  }
+
   /* ── o que vai ao ar ── */
   {
     const pagina = fs.readFileSync(path.join(AQUI, 'ativo', 'index.html'), 'utf-8');
-    confere(!new RegExp('med' + 'planner', 'i').test(pagina) && /<title>Estudo ativo<\/title>/.test(pagina),
-      'a página do Ativo se chama Estudo ativo e não cita o planner de terceiros');
+    confere(!new RegExp('med' + 'planner', 'i').test(pagina) && /<title>Casos clínicos<\/title>/.test(pagina),
+      'a página se chama Casos clínicos e não cita o planner de terceiros');
     const sw = fs.readFileSync(path.join(AQUI, 'sw.js'), 'utf-8');
     confere(sw.indexOf('startsWith("/ativo/")') > 0 && sw.indexOf('startsWith("/ativo/")') < sw.indexOf('if (ehNavegacao(req)) {'),
       'o service worker trata /ativo/ antes da casca do app');
@@ -308,6 +412,7 @@ try {
   confere(errosDaPagina.length === 0, 'nenhum erro no console', 'erros no console: ' + errosDaPagina.slice(0, 4).join(' | '));
 } catch (e) {
   falha('o teste parou: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : e));
+  if (errosDaPagina.length) falha('erros na página até ali: ' + errosDaPagina.slice(0, 4).join(' | '));
 } finally {
   await navegador.close();
   servidor.close();

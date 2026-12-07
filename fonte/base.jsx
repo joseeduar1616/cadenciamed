@@ -24,6 +24,7 @@ import {
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip,
   ResponsiveContainer, CartesianGrid, ReferenceLine,
+  ComposedChart,
 } from "recharts";
 import { CURSO, ID_ANTIGO } from "./curriculo.js";
 

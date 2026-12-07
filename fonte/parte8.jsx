@@ -846,7 +846,7 @@ export default function Cadencia() {
     erros: "o erro de hoje é o acerto da prova",
     treino: "academia, fora da conta do estudo", financeiro: "as suas contas, só para você", simulados: "acerto contra os amigos",
     progresso: "o caminho até aqui",
-    ativo: "cartões, dinâmicas, questões e atendimentos",
+    ativo: "atenda os pacientes e feche o plantão",
     planner: "rodadas de questões por tema",
     planos: "assinatura", config: "tudo que dá para ajustar",
   };
@@ -906,7 +906,7 @@ export default function Cadencia() {
     { id: "estudo", label: "Estudo interativo", acc: "var(--neon)" },
     /* O Estudo ativo, servido como arquivo em /ativo/ (parte42). É de
        todos: conteúdo estático não tem trava, então a aba não finge uma. */
-    { id: "ativo", label: "Ativo", acc: "var(--ok)" },
+    { id: "ativo", label: "Casos clínicos", acc: "var(--ok)" },
     { id: "materias", label: "Matérias", acc: "var(--a-GO)" },
     ...(subjectsClinico.length ? [{ id: "clinico", label: "Ciclo clínico", acc: "var(--ok)" }] : []),
     { id: "cronograma", label: "Cronograma", acc: "var(--a-PE)" },
@@ -1464,7 +1464,7 @@ export default function Cadencia() {
               {tab === "amigos" && pro && <Amigos {...{ nuvem, notify, data, setData, irPara: setTab }} />}
               {tab === "metas" && pro && <Metas {...{ data, setData, today, qWeek, notify, ladder, gcal }} />}
               {tab === "mentor" && mentorInfo.mentor && <Mentor {...{ nuvem, notify, mentorInfo }} />}
-              {tab === "desempenho" && <Desempenho {...{ data, today, addSession, delSession, notify }} />}
+              {tab === "desempenho" && <Desempenho {...{ data, setData, today, addSession, delSession, notify }} />}
               {tab === "banco" && ver.banco && <BancoDeQuestoes {...{ data, setData, today, notify, nuvem, souDono }} />}
               {tab === "meuplano" && ver.meuplano && <MeuPlano {...{ data, setData, today, notify, nuvem }} abrirAssistente={ver.assistente ? () => setTab("assistente") : null} />}
               {tab === "provas" && ver.provas && <Provas {...{ nuvem, notify }} />}

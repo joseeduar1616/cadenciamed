@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudo ativo</title>
+<title>Casos clínicos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -324,6 +324,21 @@ p{margin:0}
 :root[data-theme="dark"] .stage svg{filter:brightness(.86)}
 @media (prefers-reduced-motion:reduce){.stage *,.bn .blk,.bubble,.qa{animation:none!important}}
 
+/* plantão, fichas, som e voltar */
+.shift{display:grid;gap:12px;border-top:6px solid var(--ok)}
+.shift h2{font-size:22px;font-weight:800}
+.shift .bar{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.shift .bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .5s}
+.shift .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{min-height:40px;padding:6px 12px}
+.fch{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;border:1px solid var(--fc);color:var(--fc);background:color-mix(in srgb,var(--fc) 12%,var(--card));white-space:nowrap}
+.fch i{width:9px;height:9px;border-radius:99px;background:var(--fc);flex:none}
+.f-vermelha{--fc:#C62828}.f-laranja{--fc:#C2570A}.f-amarela{--fc:#8F6F00}.f-verde{--fc:#1B7A52}.f-azul{--fc:#2A63B5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .f-vermelha{--fc:#F28B7C}:root:not([data-theme="light"]) .f-laranja{--fc:#F2A353}:root:not([data-theme="light"]) .f-amarela{--fc:#E6C34A}:root:not([data-theme="light"]) .f-verde{--fc:#5ACB98}:root:not([data-theme="light"]) .f-azul{--fc:#82B3F7}}
+:root[data-theme="dark"] .f-vermelha{--fc:#F28B7C}:root[data-theme="dark"] .f-laranja{--fc:#F2A353}:root[data-theme="dark"] .f-amarela{--fc:#E6C34A}:root[data-theme="dark"] .f-verde{--fc:#5ACB98}:root[data-theme="dark"] .f-azul{--fc:#82B3F7}
+.som{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:6px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.backrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -381,7 +396,7 @@ function usarConta(ponte,denovo){if(!denovo&&contaVez&&(ponte||null)===contaPont
   try{var dono=localStorage.getItem("mpa1:conta")||"";if(dono&&dono!==ponte.uid){P={};M={};ui.last=null;
     localStorage.setItem("mpa1",JSON.stringify({P:P,last:null,M:M}));localStorage.setItem("mpa1:conta",ponte.uid);if(DATA.length&&route().v!=="aula")render()}}catch(e){}
   ponte.get().then(function(s){if(vez!==contaVez)return;
-    if(s&&s.exists){var d=s.data()||{};merge(d.P);if(!ui.last&&d.last)ui.last=d.last;if(d.M&&d.M.last&&(!M.last||d.M.last>M.last))M=d.M}
+    if(s&&s.exists){var d=s.data()||{};merge(d.P);if(!ui.last&&d.last)ui.last=d.last;juntaM(d.M)}
     cloud=ponte;syncMsg="Progresso salvo na sua conta";
     try{localStorage.setItem("mpa1",JSON.stringify({P:P,last:ui.last,M:M}));localStorage.setItem("mpa1:conta",ponte.uid)}catch(e){}
     cloudDirty=true;pushCloud();if(route().v!=="aula")render()}).catch(function(){if(vez===contaVez)cloud=null})}
@@ -413,8 +428,9 @@ function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 /* ---------- início ---------- */
 function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.id).on}).length,
   dom=DATA.filter(function(a){return mast(a.id)>=.8}).length,seen=DATA.filter(function(a){return a.mp[0]}).length;
-  var h='<div class="wrap"><div class="brand"><b>Estudo ativo</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
-  h+=painelJogo()+salaDeEspera();
+  var h='<div class="wrap"><div class="brand"><b>Casos clínicos</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
+  h+=painelJogo()+cartaoPlantao()+salaDeEspera();
+  h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
   h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das 90 aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
   if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei</span><br><b>'+esc(L.t)+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
   h+='<input class="search" id="busca" type="search" placeholder="Buscar aula ou tema bônus" value="'+esc(ui.q)+'" aria-label="Buscar aula ou tema bônus">';
@@ -449,7 +465,7 @@ function vAula(id){var a=BY[id],p=pr(id),pa=parts(id),t=ui.tab[id]||"ideia";
   var tabs=[["ideia","Ideia",""],["cartoes","Cartões",p.c.filter(function(x){return x===1}).length+"/6"],["pratica","Prática",pct(pa.g)+"%"],["questoes","Questões",p.q.filter(function(x){return x===1}).length+"/3"]];
   if(a.sim)tabs.splice(1,0,["atendimento","Atendimento",p.s?pct(p.s)+"%":""]);
   if(a.bonus.length)tabs.push(["bonus","Bônus",String(a.bonus.length)]);
-  var h='<div class="wrap a-'+a.area+'"><div><button class="back" data-go="area-'+a.area.toLowerCase()+'">‹ '+AN[a.area]+'</button></div>';
+  var h='<div class="wrap a-'+a.area+'"><div class="backrow"><button class="back" data-go="area-'+a.area.toLowerCase()+'">‹ '+AN[a.area]+'</button><button class="back" data-go="inicio">Plantão ›</button></div>';
   h+='<section class="lhead row"><div class="grow col" style="gap:6px"><span class="eyebrow">'+esc(a.esp)+' · '+sem(a)+'</span><h1>'+esc(a.t)+'</h1></div>'+ring(pa.m,60,7)+'</section>';
   h+='<nav class="tabs" role="tablist">'+tabs.map(function(x){return '<button class="tab" role="tab" aria-selected="'+(t===x[0])+'" data-tab="'+x[0]+'">'+x[1]+(x[2]?' <small>'+x[2]+'</small>':'')+'</button>'}).join("")+'</nav>';
   h+='<div id="pane">'+pane(a,t)+'</div></div>';
@@ -691,8 +707,9 @@ function mcq(key,q,ord,ans){var h='<section class="card step"><p style="font-wei
   return h+'</section>'}
 function pSim(a){var m=a.sim;if(!m)return '<p class="muted">Esta aula ainda não tem atendimento.</p>';
   var s=ss(a),p=pr(a.id),fx=s.fx,h='<div class="col a-'+a.area+'" style="gap:14px">';s.fx=null;
+  if(s.st>0)h+='<div class="backrow"><button class="back" data-sim="back">‹ Voltar uma etapa</button>'+fichaTag(a)+'</div>';
   if(s.st===0){
-    h+=palco(a,s,fx)+balao(quemFala(m),m.fala,fx==="enter"?"pop late":"")+'<div class="ficha"><span class="chip on"><span class="dot"></span>'+esc(m.p.n)+", "+esc(m.p.i)+'</span>'+(p.s?'<span class="chip">Melhor nota: '+pct(p.s)+'%</span>':'')+'</div>'+monitor(m.sv,m.al);
+    h+=palco(a,s,fx)+balao(quemFala(m),m.fala,fx==="enter"?"pop late":"")+'<div class="ficha"><span class="chip on"><span class="dot"></span>'+esc(m.p.n)+", "+esc(m.p.i)+'</span>'+fichaTag(a)+(p.s?'<span class="chip">Melhor nota: '+pct(p.s)+'%</span>':'')+'</div>'+monitor(m.sv,m.al);
     h+='<p class="muted">Você conduz o atendimento: anamnese'+(m.ex?", exame físico":"")+', exames, diagnóstico e conduta. No fim o professor corrige.</p><button class="btn pri block" data-sim="start">Começar o atendimento</button>';
     if(askFn)h+='<button class="btn block" data-chat="1">Conversar livremente com o paciente (IA)</button>';
   }else if(s.st===1){var left=3-s.h.length;
@@ -725,40 +742,113 @@ function pSim(a){var m=a.sim;if(!m)return '<p class="muted">Esta aula ainda não
     var mt=m.t.map(function(x,i){var on=s.t.indexOf(i)>=0;return x[2]&&!on?"Faltou pedir "+esc(x[0])+": "+esc(x[1]):!x[2]&&on?"Não precisava de "+esc(x[0])+": "+esc(x[1]):""}).filter(Boolean).join("<br>");
     h+=ln(sc.t,"Exames",mt||"Pediu só o que precisava.")+ln(sc.dx,"Diagnóstico: "+esc(m.dx[1][m.dx[2]]),sc.dx?"":esc(m.dx[3]))+ln(sc.cd,"Conduta: "+esc(m.cd[1][m.cd[2]]),sc.cd?"":esc(m.cd[3]))+'</section>';
     h+='<section class="card licao"><span class="eyebrow">Lição do caso</span><p style="margin-top:6px;font-size:18px">'+esc(m.licao)+'</p></section>';
-    h+='<button class="btn pri block" data-sim="outro">Atender o próximo paciente</button><div class="two"><button class="btn" data-sim="reset">Atender de novo</button><button class="btn" data-tab="questoes">Ir para as questões</button></div>';
+    var pp=pl(),ix=pp.ids.indexOf(a.id),fechou=plFechado();
+    if(ui.subiu){h+='<section class="card soft"><span class="eyebrow">Novo nível</span><p style="margin-top:6px;font-size:18px">Você subiu para <b>'+esc(ui.subiu)+'</b>.</p></section>';ui.subiu=null}
+    if(ix>=0)h+='<section class="card shift"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Plantão: '+pp.ids.length+' de '+metaPl()+' pacientes</b><span class="small muted">+'+pp.pts[ix]+' pontos neste caso</span></div><div class="bar"><i style="width:'+Math.round(pp.ids.length*100/metaPl())+'%"></i></div>'+(fechou&&!pp.fim?'<p class="muted">Era o último paciente. Plantão fechado.</p>':'')+'</section>';
+    h+=(fechou&&!pp.fim&&ix>=0?'<button class="btn pri block" data-go="inicio">Ver o fim do plantão</button>':'<button class="btn pri block" data-sim="outro">Atender o próximo paciente</button>')+'<div class="two"><button class="btn" data-sim="reset">Atender de novo</button><button class="btn" data-tab="questoes">Ir para as questões</button></div>';
     if(askFn)h+='<button class="btn block" data-chat="1">Conversar livremente com o paciente (IA)</button>'}
   return h+'</div>'}
-function proximoPaciente(skip){var c=DATA.filter(function(a){return a.sim&&a.id!==skip}),n=c.filter(function(a){return !(P[a.id]&&P[a.id].s)}),v=n.filter(function(a){return a.mp[0]}),pool=v.length?v:n.length?n:c;
+function proximoPaciente(skip){var dp=proximoDoPlantao(skip);if(dp&&!plFechado())return dp;var c=DATA.filter(function(a){return a.sim&&a.id!==skip}),n=c.filter(function(a){return !(P[a.id]&&P[a.id].s)}),v=n.filter(function(a){return a.mp[0]}),pool=v.length?v:n.length?n:c;
   return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
 /* devolve true quando a etapa mudou (para rolar a tela ao topo da aba) */
 function actSim(a,el){var m=a.sim,s=ss(a),d=el.dataset;
-  if(d.sim==="start"){s.st=1;s.fx="step";return true}
+  if(d.sim==="start"){s.st=1;s.fx="step";sfx("passo");return true}
+  if(d.sim==="back"){s.st=s.st===6?5:s.st===5?4:s.st===4?3:s.st===3?(m.ex?2:1):s.st===2?1:0;s.fx=null;sfx("toque");return true}
   if(d.sim==="reset"){delete ui.sim[a.id];return true}
   if(d.sim==="outro"){var n=proximoPaciente(a.id);delete ui.sim[a.id];if(n){ui.tab[n.id]="atendimento";delete ui.sim[n.id];go("aula-"+n.id)}return true}
-  if(d.hq!==undefined&&s.st===1&&s.h.length<3&&s.h.indexOf(+d.hq)<0){s.h.push(+d.hq);s.fx="talk";return false}
-  if(d.ex!==undefined&&s.st===2&&s.ex.length<3&&s.ex.indexOf(d.ex)<0){s.ex.push(d.ex);s.fx="exam";return false}
-  if(d.tt!==undefined&&s.st===3&&!s.td){var i=s.t.indexOf(+d.tt);if(i>=0)s.t.splice(i,1);else s.t.push(+d.tt);return false}
-  if(d.sim==="tests"&&s.st===3&&s.t.length){s.td=true;s.fx="print";return true}
-  if(d.sq&&s[d.sq]===null&&((d.sq==="dx"&&s.st===4)||(d.sq==="cd"&&s.st===5))){s[d.sq]=+d.o;s.fx=(+d.o===m[d.sq][2])?"ok":"no";return false}
+  if(d.hq!==undefined&&s.st===1&&s.h.length<3&&s.h.indexOf(+d.hq)<0){s.h.push(+d.hq);s.fx="talk";sfx("toque");return false}
+  if(d.ex!==undefined&&s.st===2&&s.ex.length<3&&s.ex.indexOf(d.ex)<0){s.ex.push(d.ex);s.fx="exam";sfx("exame");return false}
+  if(d.tt!==undefined&&s.st===3&&!s.td){var i=s.t.indexOf(+d.tt);if(i>=0)s.t.splice(i,1);else s.t.push(+d.tt);sfx("toque");return false}
+  if(d.sim==="tests"&&s.st===3&&s.t.length){s.td=true;s.fx="print";sfx("papel");return true}
+  if(d.sq&&s[d.sq]===null&&((d.sq==="dx"&&s.st===4)||(d.sq==="cd"&&s.st===5))){s[d.sq]=+d.o;s.fx=(+d.o===m[d.sq][2])?"ok":"no";sfx(s.fx==="ok"?"certo":"errado");return false}
   if(d.sim==="next"){
     if(s.st===1&&s.h.length===3)s.st=m.ex?2:3;else if(s.st===2&&s.ex.length===3)s.st=3;else if(s.st===3&&s.td)s.st=4;else if(s.st===4&&s.dx!==null)s.st=5;
-    else if(s.st===5&&s.cd!==null){s.st=6;var p=pr(a.id),v=simScore(a,s).tot;if(v>(p.s||0))p.s=v;diaDeEstudo();save()}
-    s.fx="step";return true}
+    else if(s.st===5&&s.cd!==null){s.st=6;var p=pr(a.id),v=simScore(a,s).tot,antes=nivel(pontos().xp);if(v>(p.s||0))p.s=v;var fechouAgora=plantaoConta(a,v);diaDeEstudo();save();
+      var depois=nivel(pontos().xp);if(depois!==antes)ui.subiu=depois;sfx("fim"+nStars(v));if(fechouAgora)sfx("plantao",.75);else if(depois!==antes)sfx("nivel",.75);s.fx="step";return true}
+    s.fx="step";sfx("passo");return true}
   return false}
+
+/* ================= efeitos sonoros ================= */
+/* Sintetizados na hora (Web Audio), sem arquivo nenhum. O primeiro toque
+   da pessoa é o que libera o áudio no navegador. */
+var SOM={on:true,ctx:null};try{SOM.on=localStorage.getItem("mpa1:som")!=="0"}catch(e){}
+var SONS={toque:[[520,0,.06,"triangle",.07]],exame:[[330,0,.05,"sine",.07],[330,.12,.05,"sine",.07]],papel:[[880,0,.03,"square",.03],[988,.05,.03,"square",.03],[880,.1,.03,"square",.03]],
+  passo:[[392,0,.08,"triangle",.08],[523,.07,.1,"triangle",.08]],certo:[[523,0,.1],[659,.09,.1],[784,.18,.18]],errado:[[196,0,.16,"sawtooth",.06],[147,.14,.22,"sawtooth",.06]],
+  fim3:[[523,0,.12],[659,.11,.12],[784,.22,.12],[1047,.33,.3]],fim2:[[523,0,.12],[659,.11,.12],[784,.22,.24]],fim1:[[392,0,.14],[440,.13,.22]],fim0:[[330,0,.16],[294,.15,.24]],
+  plantao:[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.14],[784,.44,.1],[1047,.54,.36]],nivel:[[659,0,.1],[784,.1,.1],[988,.2,.1],[1319,.3,.34]]};
+function sfx(n,atraso){if(!SOM.on||!SONS[n])return;try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!SOM.ctx)SOM.ctx=new A();var c=SOM.ctx;if(c.state==="suspended")c.resume();
+  SONS[n].forEach(function(x){var t=c.currentTime+(atraso||0)+x[1],o=c.createOscillator(),g=c.createGain();o.type=x[3]||"sine";o.frequency.setValueAtTime(x[0],t);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(x[4]||.11,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+x[2]);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+x[2]+.03)})}catch(e){}}
+
+/* ================= fichas e plantão ================= */
+/* A cor da ficha é uma simplificação para o jogo, tirada dos sinais vitais
+   alterados e do local do caso. Não é a classificação de risco oficial. */
+var FICHAS=[["vermelha","Vermelha",1.5],["laranja","Laranja",1.3],["amarela","Amarela",1.15],["verde","Verde",1],["azul","Azul",1]];
+function ficha(a){var m=a.sim;if(!m)return "azul";var n=(m.al||[]).length,l=m.local||"";
+  if(n>=3||l==="Sala de trauma"||l==="UTI neonatal")return "vermelha";if(n===2)return "laranja";if(n===1)return "amarela";
+  return (!m.sv||l==="UBS"||l==="Ambulatório"||/Secretaria|Conselho|universit/.test(l))?"azul":"verde"}
+function fichaInfo(k){for(var i=0;i<FICHAS.length;i++)if(FICHAS[i][0]===k)return FICHAS[i];return FICHAS[4]}
+function fichaTag(a){var f=fichaInfo(ficha(a));return '<span class="fch f-'+f[0]+'"><i></i>Ficha '+f[1].toLowerCase()+'</span>'}
+/* O plantão do dia fica em M.pl: a meta, as opções, quem já foi atendido
+   e os pontos de cada caso. Vira o dia, começa outro. */
+function pl(){var t=hoje(),o=M.pl;if(!o||o.d!==t||!o.ids||!o.pts||!o.vs)M.pl=o={d:t,alvo:(o&&o.alvo)||12,f:(o&&o.f)||"todas",ar:(o&&o.ar)||"todas",ids:[],pts:[],vs:[],n:0,fim:0};return o}
+function poolPlantao(){var p=pl();return DATA.filter(function(a){return a.sim&&(p.f==="todas"||ficha(a)===p.f)&&(p.ar==="todas"||a.area===p.ar)})}
+function metaPl(){var p=pl();return Math.max(1,Math.min(p.alvo,Math.max(poolPlantao().length,p.ids.length)))}
+function somaPl(){return pl().pts.reduce(function(s,x){return s+(x||0)},0)}
+function plFechado(){return pl().ids.length>=metaPl()}
+function plantaoConta(a,v){var p=pl();if(p.fim||p.ids.indexOf(a.id)>=0||plFechado())return false;
+  p.ids.push(a.id);p.vs.push(Math.round(v*100));p.pts.push(Math.round(v*100*fichaInfo(ficha(a))[2])+(nStars(v)===3?20:0));
+  if(plFechado()){p.n=(p.n||0)+1;M.bx=(M.bx||0)+50;var tot=somaPl();if(tot>(M.rec||0))M.rec=tot;return true}return false}
+function proximoDoPlantao(skip){var p=pl(),c=poolPlantao().filter(function(a){return a.id!==skip&&p.ids.indexOf(a.id)<0}),n=c.filter(function(a){return !(P[a.id]&&P[a.id].s)}),pool=n.length?n:c;
+  return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
+/* Junta o que veio da conta com o que está no aparelho: a sequência mais
+   recente, o plantão de hoje mais adiantado e os maiores recordes. */
+function juntaM(R){if(!R)return;var bx=Math.max(M.bx||0,R.bx||0),rec=Math.max(M.rec||0,R.rec||0),t=hoje(),a=M.pl&&M.pl.d===t?M.pl:null,b=R.pl&&R.pl.d===t?R.pl:null,
+    peso=function(x){return x?(x.n||0)*1000+(x.ids||[]).length:-1};
+  if(R.last&&(!M.last||R.last>M.last))M=R;
+  if(a||b)M.pl=peso(a)>=peso(b)?a:b;if(bx)M.bx=bx;if(rec)M.rec=rec}
+function cartaoPlantao(){var p=pl(),meta=metaPl(),feitos=p.ids.length,tot=somaPl(),pool=poolPlantao(),h='<section class="card shift" data-plantao="1">';
+  var conta=function(f){return DATA.filter(function(a){return a.sim&&(f==="todas"||ficha(a)===f)&&(p.ar==="todas"||a.area===p.ar)}).length};
+  var opcoes='<div class="col" style="gap:10px"><div><span class="eyebrow">Pacientes no plantão</span><div class="opts" style="margin-top:6px">'+[6,12,18].map(function(n){return '<button class="chip'+(p.alvo===n?" on":"")+'" data-pl="alvo" data-v="'+n+'" aria-pressed="'+(p.alvo===n)+'">'+n+'</button>'}).join("")+'</div></div>'+
+    '<div><span class="eyebrow">Atender por ficha</span><div class="opts" style="margin-top:6px"><button class="chip'+(p.f==="todas"?" on":"")+'" data-pl="ficha" data-v="todas" aria-pressed="'+(p.f==="todas")+'">Todas</button>'+FICHAS.map(function(f){var n=conta(f[0]);return '<button class="fch f-'+f[0]+'" data-pl="ficha" data-v="'+f[0]+'" aria-pressed="'+(p.f===f[0])+'"'+(n?"":" disabled")+' style="min-height:40px;padding:6px 12px;'+(p.f===f[0]?"outline:2px solid var(--fc);outline-offset:1px":"")+'"><i></i>'+f[1]+' '+n+'</button>'}).join("")+'</div></div>'+
+    '<div><span class="eyebrow">Área</span><div class="opts" style="margin-top:6px"><button class="chip'+(p.ar==="todas"?" on":"")+'" data-pl="area" data-v="todas" aria-pressed="'+(p.ar==="todas")+'">Todas</button>'+AREAS.map(function(a){return '<button class="chip'+(p.ar===a.k?" on":"")+'" data-pl="area" data-v="'+a.k+'" aria-pressed="'+(p.ar===a.k)+'">'+esc(a.n)+'</button>'}).join("")+'</div></div>'+
+    '<p class="small muted">A cor da ficha é uma simplificação do jogo, pelos sinais vitais alterados de cada caso. Ficha mais grave vale mais pontos.</p></div>';
+  if(p.fim){
+    h+='<div><span class="eyebrow">Plantão de hoje</span><h2>Plantão cumprido</h2></div><p class="muted">Você fechou '+p.n+(p.n===1?" plantão":" plantões")+' hoje. Amanhã tem paciente novo na fila.</p><button class="btn block" data-pl="mais">Pegar um plantão extra</button>';
+  }else if(feitos>=meta){
+    var media=p.vs.length?Math.round(p.vs.reduce(function(s,x){return s+x},0)/p.vs.length):0,est=p.vs.reduce(function(s,x){return s+nStars(x/100)},0);
+    h+='<div><span class="eyebrow">Fim do plantão</span><h2>Plantão fechado</h2></div><div class="nums"><div class="stat"><b>'+feitos+'</b><span>pacientes atendidos</span></div><div class="stat"><b>'+tot+'</b><span>pontos no plantão</span></div><div class="stat"><b>'+media+'%</b><span>média dos atendimentos</span></div></div>'+
+      '<p class="muted">'+est+' de '+(feitos*3)+' estrelas'+(M.rec&&tot>=M.rec?'. É o seu melhor plantão até aqui':'. Seu recorde é de '+(M.rec||tot)+' pontos')+'. Fechar o plantão valeu 50 pontos a mais.</p>'+
+      '<div class="greet">'+prof("feliz",64)+'<div class="bubble"><b>Professor</b>O colega do próximo turno ofereceu o plantão dele. Quer pegar mais um?</div></div>'+
+      '<div class="two"><button class="btn pri" data-pl="mais">Pegar mais um plantão</button><button class="btn" data-pl="fim">Encerrar por hoje</button></div>';
+  }else{
+    h+='<div class="row" style="justify-content:space-between;align-items:baseline"><div><span class="eyebrow">Plantão de hoje'+(p.n?' · '+(p.n+1)+'º do dia':'')+'</span><h2>'+(feitos?feitos+' de '+meta+' pacientes':'Atenda '+meta+(meta===1?' paciente':' pacientes'))+'</h2></div><span class="small muted">'+tot+' pontos</span></div>'+
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+meta+'" aria-valuenow="'+feitos+'"><i style="width:'+Math.round(feitos*100/meta)+'%"></i></div>'+
+      (pool.length?'<button class="btn pri block" data-pl="go">'+(feitos?"Atender o próximo paciente":"Começar o plantão")+'</button>':'<p class="muted">Nenhum caso com essa ficha nessa área. Troque as opções abaixo.</p>')+
+      (feitos?'<details class="pront"><summary>Opções do plantão</summary>'+opcoes+'</details>':opcoes);
+  }
+  return h+'</section>'}
+function actPlantao(d){var p=pl();
+  if(d.pl==="alvo"){p.alvo=+d.v;persist();return}
+  if(d.pl==="ficha"){p.f=d.v;persist();return}
+  if(d.pl==="area"){p.ar=d.v;persist();return}
+  if(d.pl==="fim"){p.fim=1;sfx("passo");persist();return}
+  if(d.pl==="mais"){p.ids=[];p.pts=[];p.vs=[];p.fim=0;sfx("passo");persist();return}
+  if(d.pl==="go"){var n=proximoDoPlantao(null);if(n){sfx("passo");ui.tab[n.id]="atendimento";delete ui.sim[n.id];ui.q="";go("aula-"+n.id);window.scrollTo(0,0)}}}
 
 /* ================= sala de espera, pontos e sequência ================= */
 function hoje(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function diaDeEstudo(){var t=hoje();if(M.last===t)return;var y=new Date();y.setDate(y.getDate()-1);var ys=y.getFullYear()+"-"+("0"+(y.getMonth()+1)).slice(-2)+"-"+("0"+y.getDate()).slice(-2);M.n=M.last===ys?(M.n||0)+1:1;M.last=t}
 function sequencia(){if(!M.last)return 0;var t=hoje();if(M.last===t)return M.n||1;var y=new Date();y.setDate(y.getDate()-1);var ys=y.getFullYear()+"-"+("0"+(y.getMonth()+1)).slice(-2)+"-"+("0"+y.getDate()).slice(-2);return M.last===ys?(M.n||1):0}
-function pontos(){var x=0,st=0;DATA.forEach(function(a){var p=P[a.id];if(!p)return;x+=p.c.filter(function(v){return v===1}).length*5+p.q.filter(function(v){return v===1}).length*10;p.g.forEach(function(v){x+=Math.round((v||0)*20)});if(p.s){x+=Math.round(p.s*60);st+=nStars(p.s)}});return{xp:x,st:st}}
+function pontos(){var x=0,st=0;DATA.forEach(function(a){var p=P[a.id];if(!p)return;x+=p.c.filter(function(v){return v===1}).length*5+p.q.filter(function(v){return v===1}).length*10;p.g.forEach(function(v){x+=Math.round((v||0)*20)});if(p.s){x+=Math.round(p.s*60);st+=nStars(p.s)}});return{xp:x+(M.bx||0),st:st}}
 var NIVEIS=[[0,"Interno"],[400,"R1"],[1200,"R2"],[2600,"R3"],[4500,"Preceptor"],[7000,"Chefe do plantão"]];
 function nivel(xp){var n=NIVEIS[0][1];NIVEIS.forEach(function(l){if(xp>=l[0])n=l[1]});return n}
-function salaDeEspera(){var c=DATA.filter(function(a){return a.sim});if(!c.length)return "";
+function salaDeEspera(){var c=poolPlantao();if(!c.length)c=DATA.filter(function(a){return a.sim});if(!c.length)return "";
   var novo=c.filter(function(a){return !(P[a.id]&&P[a.id].s)}),base=(novo.length>=3?novo:c).slice().sort(function(x,y){return (y.mp[0]-x.mp[0])||0}),vis=base.filter(function(a){return a.mp[0]}),pool=vis.length>=3?vis:base,
     off=hash(hoje())%pool.length,pick=[],seenArea={};
   for(var i=0;i<pool.length&&pick.length<4;i++){var a=pool[(off+i*7)%pool.length];if(pick.indexOf(a)>=0)continue;if(seenArea[a.area]&&pool.length>8&&i<pool.length-4)continue;seenArea[a.area]=1;pick.push(a)}
   var h='<section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="font-size:22px">Sala de espera</h2><span class="small muted">'+novo.length+' pacientes aguardando</span></div>'+salaCena(pick)+'<div class="wait">';
-  pick.forEach(function(a){var m=a.sim;h+='<button class="card pat a-'+a.area+'" data-sala="'+a.id+'"><span class="top">'+boneco(m.p,{size:60})+'<span><b>'+esc(m.p.n)+'</b><br><span class="small muted">'+esc(m.p.i)+'</span></span></span><span class="say">'+esc(m.fala)+'</span><span class="row" style="justify-content:space-between"><span class="chip">'+esc(m.local)+'</span><span class="cta">Atender ›</span></span></button>'});
+  pick.forEach(function(a){var m=a.sim;h+='<button class="card pat a-'+a.area+'" data-sala="'+a.id+'"><span class="top">'+boneco(m.p,{size:60})+'<span><b>'+esc(m.p.n)+'</b><br><span class="small muted">'+esc(m.p.i)+'</span></span></span><span class="say">'+esc(m.fala)+'</span><span class="row" style="justify-content:space-between;gap:6px">'+fichaTag(a)+'<span class="cta">Atender ›</span></span></button>'});
   return h+'</div></section>'}
 function painelJogo(){var pt=pontos(),sq=sequencia(),at=DATA.filter(function(a){return P[a.id]&&P[a.id].s}).length,esp=DATA.filter(function(a){return a.sim}).length-at;
   var fala=at===0?"Bem-vindo ao plantão. Tem paciente esperando. Comece por um atendimento.":esp>0?"Você já atendeu "+at+(at>1?" pacientes":" paciente")+". Ainda há "+esp+" na fila.":"Você atendeu todos os pacientes. Refaça os casos com menos de 3 estrelas.";
@@ -925,21 +1015,23 @@ function salaCena(pick){var g='<rect class="wall w-consulta" width="360" height=
 /* ---------- render e eventos ---------- */
 function render(){var r=route(),h;
   if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · Estudo ativo":"Estudo ativo"}
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · Casos clínicos":"Casos clínicos"}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
-document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat]");if(!el)return;
+document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;
   if(d.close!==undefined){if(ev.target===el||el.tagName==="BUTTON")sheetEl.innerHTML="";return}
   if(d.go){ui.q="";go(d.go);window.scrollTo(0,0);return}
   if(d.filter){ui.filter=d.filter;render();return}
-  if(d.sala){ui.tab[d.sala]="atendimento";ui.q="";go("aula-"+d.sala);window.scrollTo(0,0);return}
+  if(d.som){SOM.on=!SOM.on;try{localStorage.setItem("mpa1:som",SOM.on?"1":"0")}catch(e){}sfx("certo");render();return}
+  if(d.pl){actPlantao(d);if(d.pl!=="go")render();return}
+  if(d.sala){sfx("passo");ui.tab[d.sala]="atendimento";ui.q="";go("aula-"+d.sala);window.scrollTo(0,0);return}
   if(!a)return;
   if(d.ask){openAsk(a);return}
   if(d.chat){if(a.sim)openChat(a);return}
   if(d.tab){ui.tab[a.id]=d.tab;render();var tb=document.querySelector(".tabs");window.scrollTo(0,tb?tb.offsetTop-4:0);return}
   if(d.cards){actCards(a,d.cards);repane(a);return}
   if(d.gi!==undefined){ui.gi[a.id]=+d.gi;repane(a);return}
-  if(d.quiz!==undefined){var s=qs(a),k=+d.quiz;if(s.ans[k]===undefined){s.ans[k]=+d.o;var p=pr(a.id);if(+d.o===a.quiz[k][2])p.q[k]=1;else if(p.q[k]!==1)p.q[k]=2;save()}repane(a);return}
+  if(d.quiz!==undefined){var s=qs(a),k=+d.quiz;if(s.ans[k]===undefined){s.ans[k]=+d.o;var p=pr(a.id);if(+d.o===a.quiz[k][2])p.q[k]=1;else if(p.q[k]!==1)p.q[k]=2;sfx(+d.o===a.quiz[k][2]?"certo":"errado");save()}repane(a);return}
   if(d.quizReset){delete ui.quiz[a.id];repane(a);return}
   if(d.sim!==undefined||d.hq!==undefined||d.ex!==undefined||d.tt!==undefined||d.sq!==undefined){if(!a.sim)return;var up=actSim(a,el);if(route().id!==a.id)return;if(up){render();var tb2=document.querySelector(".tabs");window.scrollTo(0,tb2?tb2.offsetTop-4:0)}else repane(a);return}
   actGame(a,el);repane(a)});

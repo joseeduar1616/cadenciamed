@@ -147,7 +147,7 @@ function LancarQuestoes({ today, addSession, notify }) {
   );
 }
 
-function Desempenho({ data, today, addSession, delSession, notify }) {
+function Desempenho({ data, setData, today, addSession, delSession, notify }) {
   const ativo = useAtivo();
   const [area, setArea] = useState("todas");
   const [janela, setJanela] = useState(0);        // 0 = tudo, senão dias
@@ -176,19 +176,6 @@ function Desempenho({ data, today, addSession, delSession, notify }) {
     () => acertoDe(comQuestoes.filter((s) => s.date >= weekStart(today) && s.date <= today)),
     [comQuestoes, today],
   );
-
-  const porArea = useMemo(() => {
-    const m = {};
-    for (const s of noPeriodo) {
-      const a = s.area || "livre";
-      if (!m[a]) m[a] = [];
-      m[a].push(s);
-    }
-    return [...AREA_IDS, "livre"]
-      .filter((a) => m[a])
-      .map((a) => ({ a, ...acertoDe(m[a]) }))
-      .sort((x, y) => y.q - x.q);
-  }, [noPeriodo]);
 
   const porMateria = useMemo(() => {
     const m = new Map();
@@ -221,6 +208,10 @@ function Desempenho({ data, today, addSession, delSession, notify }) {
 
   return (
     <div className="flex flex-col gap-5">
+      {/* O painel (parte44): os números grandes, as semanas, o radar das
+          áreas e as provas. O que vem depois dele é o detalhe por matéria. */}
+      <PainelDeDesempenho data={data} setData={setData} today={today} notify={notify} />
+
       <LancarQuestoes today={today} addSession={addSession} notify={notify} />
 
       {comQuestoes.length === 0 ? (
@@ -260,26 +251,6 @@ function Desempenho({ data, today, addSession, delSession, notify }) {
                 <Num size={34} color={corDoAcerto(semana.pct)}>{semana.pct === null ? "—" : `${semana.pct}%`}</Num>
                 <Label style={{ marginTop: 9 }}>nesta semana · {semana.q} questões</Label>
               </div>
-            </div>
-          </Card>
-
-          <Card className="px-6 py-6">
-            <H size={18} color="var(--a-GO)" icon={<Layers size={16} />}>Por área</H>
-            <div className="mt-5 flex flex-col gap-4">
-              {porArea.map((x) => (
-                <div key={x.a}>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span style={{ fontSize: 14.5, fontWeight: 600, color: x.a === "livre" ? T.dim : aColor(x.a) }}>
-                      {x.a === "livre" ? "Fora do cronograma" : aLabel(x.a)}
-                    </span>
-                    <Mini>
-                      <span style={{ color: corDoAcerto(x.pct), fontWeight: 700 }}>{x.pct}%</span>
-                      {` · ${x.ok}/${x.q}`}
-                    </Mini>
-                  </div>
-                  <div className="mt-2"><BarraAcerto pct={x.pct} cor={corDoAcerto(x.pct)} /></div>
-                </div>
-              ))}
             </div>
           </Card>
 

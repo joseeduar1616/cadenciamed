@@ -113,6 +113,8 @@ some calada quando falta uma linha no `normalize()`.
 | `parte42.jsx` | aba Ativo: quadro para `/ativo/`, ponte da conta e tema |
 | `ativo/` | o Estudo ativo como chegou, mais a ponte da conta em `initCloud()` |
 | `testar-ativo-tela.mjs` | teste da aba Ativo: atendimento até a nota, conta, outro aparelho, tema e 390 px |
+| `parte44.jsx` | painel de desempenho: números do topo, semanas, radar, áreas e provas |
+| `testar-painel.mjs` | teste da conta do painel de desempenho |
 | `parte43.jsx` | Planner de questões: rodadas por tema, lista do dia, tabela e estatísticas |
 | `testar-planner.mjs` | teste do motor do planner: datas, situação, cota, sugestão e meta |
 | `testar-planner-tela.mjs` | teste do planner na tela e do acerto lançado pelo Meu plano |
@@ -2072,7 +2074,7 @@ hospedagem. Os dois primeiros quebram calados, e só no domínio novo:
 O domínio antigo continua funcionando enquanto estiver na lista, o que ajuda a
 migrar sem apagão.
 
-## Aba Ativo (o Estudo ativo dentro do site)
+## Aba Casos clínicos (o jogo de atendimentos, em `/ativo/`)
 
 O Ativo é um aplicativo pronto, de página única, que mora em `fonte/ativo/`
 (`index.html` e `data.json`, com as 90 aulas). O `publicar.py` copia a pasta
@@ -2109,9 +2111,40 @@ local e um Firestore de mentira. Aberto direto do arquivo (`file://`), o
 quadro não carrega e a aba só mostra um recado: é o caso do `teste.html` nos
 outros testes.
 
-Para atualizar as aulas: trocar `fonte/ativo/data.json` e montar de novo. Para
-atualizar o aplicativo: trocar `fonte/ativo/index.html` e refazer a troca de
-`initCloud()` e da bandeira `PUB` (o teste acusa se faltar).
+A aba se chama **Casos clínicos** no menu (o id continua `ativo`, e o endereço
+`/ativo/`). O que o jogo ganhou aqui, tudo dentro de `fonte/ativo/index.html`:
+
+- **Plantão do dia** (`M.pl`): uma meta de 6, 12 ou 18 pacientes, com barra de
+  andamento e pontos por caso. No último paciente o plantão fecha, vale 50
+  pontos a mais (`M.bx`), mostra o resumo e o professor oferece mais um
+  plantão. `M.rec` guarda o melhor plantão. Vira o dia, começa outro.
+- **Fichas**: cada caso tem uma cor (`ficha(a)`), tirada dos sinais vitais
+  alterados e do local. É uma simplificação do jogo, dita na tela, e não a
+  classificação de risco oficial. Dá para atender só uma cor ou só uma área,
+  e ficha mais grave vale mais pontos.
+- **Som** (`sfx`): efeitos sintetizados na hora, sem arquivo. Botão para
+  desligar no início, guardado em `mpa1:som`.
+- **Voltar uma etapa** dentro do atendimento: o que já foi respondido fica
+  travado, e refazer o caminho não conta o paciente duas vezes.
+- `juntaM` junta o plantão e os recordes do aparelho com os da conta.
+
+O `data.json` continua como chegou: os 90 casos são os de origem. Caso novo
+é conteúdo médico e só entra depois de revisado por médico.
+
+Para atualizar as aulas: trocar `fonte/ativo/data.json` e montar de novo.
+
+## Painel de desempenho
+
+O topo da aba **Desempenho** (`parte44.jsx`) é um painel: quatro números com a
+variação dos últimos 7 dias (questões, tempo de estudo, acerto e média em
+provas), questões e acerto por semana, o radar das áreas (o `Radar` do próprio
+site), um cartão por área e o histórico de provas e simulados.
+
+Questões, acertos e tempo saem de `data.sessions`. As provas moram em
+`data.provas`, a mesma lista das Metas: cada item ganhou campos opcionais
+(`ano`, `q`, `ok`, `minProva`, `minCorrecao`), e item antigo, só com o nome,
+continua valendo. A conta fica entre "── o painel, sem tela" e "── a tela":
+o `extrair_painel.py` copia para `_painel.mjs` e o `testar-painel.mjs` confere.
 
 ## Planner de questões
 

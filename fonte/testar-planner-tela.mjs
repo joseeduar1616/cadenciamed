@@ -9,6 +9,8 @@
  *   5. No celular (390 px) a tabela vira cartões e nada estoura.
  *   6. Meu plano: o item mostra as questões e a orientação; marcado como
  *      feito, pergunta o acerto, e o acerto vira rodada no planner.
+ *   7. O painel da aba Desempenho: os números do topo, os cartões por
+ *      área e o registro de prova ou simulado.
  *
  *   node testar-planner-tela.mjs
  */
@@ -228,6 +230,49 @@ try {
     await irPara(pag, 'planner');
     const linha = pag.locator(`[data-planner-linha="${AULA_C}"]`);
     confere(await esperar(async () => (await linha.count()) === 1) && /80%/.test(await linha.innerText()), 'e a rodada aparece no Planner, com 80%');
+    await ctx.close();
+  }
+
+  /* ── 7 · o painel da aba Desempenho ── */
+  {
+    const sessions = [
+      { id: 'a', subjectId: AULA_A, topic: 'x', area: 'PR', date: HOJE, kind: 'Questões', minutes: 90, questions: 20, correct: 15, createdAt: 1 },
+      { id: 'b', subjectId: null, topic: 'Sepse', area: 'CL', date: iso(-9), kind: 'Questões', minutes: 30, questions: 10, correct: 5, createdAt: 1 },
+    ];
+    const provas = [{ id: 'velha', text: 'Prova antiga', date: iso(-40) }];
+    const { ctx, pag } = await abrir({ dados: { sessions, provas } });
+    await irPara(pag, 'desempenho');
+    const painel = pag.locator('[data-teste="painel-desempenho"]');
+    await painel.waitFor({ timeout: 8000 });
+    confere(/30/.test(await painel.locator('[data-teste="painel-questoes"]').innerText()), 'o painel soma as questões respondidas');
+    confere(/2h00/.test(await painel.locator('[data-teste="painel-tempo"]').innerText()), 'e o tempo de estudo');
+    confere(/66,7%/.test(await painel.locator('[data-teste="painel-acerto"]').innerText()), 'e o acerto geral');
+    confere(/75%/.test(await painel.locator('[data-area="PR"]').innerText()) && /15 \/ 20/.test(await painel.locator('[data-area="PR"]').innerText()), 'cada área tem o seu cartão, com acertos e questões');
+    confere(await painel.locator('svg').count() >= 2, 'os gráficos das semanas e das áreas são desenhados');
+    confere(/Prova antiga/.test(await painel.locator('[data-teste="historico-provas"]').innerText()) && /sem nota/.test(await painel.locator('[data-teste="historico-provas"]').innerText()),
+      'prova antiga, só com o nome, aparece no histórico sem nota');
+
+    await painel.locator('button:has-text("Registrar prova")').click();
+    const nova = painel.locator('[data-teste="nova-prova"]');
+    await nova.locator('label:has-text("Prova ou simulado") input').fill('Simulado 7');
+    await nova.locator('label:has-text("Ano da prova") input').fill('2025');
+    await nova.locator('label:has-text("Questões") input').fill('100');
+    await nova.locator('label:has-text("Acertos") input').fill('83');
+    await nova.locator('label:has-text("Prova: horas") input').fill('3');
+    await nova.locator('label:has-text("Prova: minutos") input').fill('40');
+    await nova.locator('button:has-text("Guardar")').click();
+    const historico = painel.locator('[data-teste="historico-provas"]');
+    confere(await esperar(async () => /Simulado 7/.test(await historico.innerText())), 'a prova registrada entra no histórico');
+    const linha = await historico.innerText();
+    confere(/2025/.test(linha) && /3h40/.test(linha) && /83%/.test(linha), 'com o ano, o tempo de prova e o acerto', linha.slice(0, 200));
+    confere(/83%/.test(await painel.locator('[data-teste="painel-provas"]').innerText()), 'e a média em provas passa a aparecer no topo');
+    const g = await guardadoQuando(pag, (x) => (x.provas || []).length === 2);
+    const p0 = (g.provas || [])[0] || {};
+    confere(p0.text === 'Simulado 7' && p0.q === 100 && p0.ok === 83 && p0.minProva === 220 && p0.ano === 2025, 'a prova fica guardada com todos os campos', JSON.stringify(p0));
+    await pag.setViewportSize({ width: 390, height: 844 });
+    await pag.waitForTimeout(500);
+    const larguras = await pag.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    confere(larguras[0] <= larguras[1] + 1, `em 390 px o painel não estoura para o lado (${larguras.join(' / ')})`);
     await ctx.close();
   }
 
