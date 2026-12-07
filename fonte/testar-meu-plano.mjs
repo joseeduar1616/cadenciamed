@@ -195,6 +195,42 @@ S1-4 | aula | 60 | | 0 | Pneumonia`;
   else falha('fixo: ' + JSON.stringify(d));
 }
 
+/* ── o formato com questões e orientação por item ───────────────── */
+{
+  const texto = `PLANO | Intensivo | 2026-12-07 | 2026-12-20
+2026-12-07 | aula | 0 |  | 0 | 15 | CIR: Trauma, avaliação inicial e tórax (2 partes) | anotar: ABCDE e conduta no trauma de tórax
+2026-12-07 | aula | 0 | cardio-ic | 0 | 10 | GO: Ginecologia seções I e II |
+2026-12-08 | simulado | 240 |  | 1 | 0 | Simulado 5 | sem consulta | com cronômetro
+2026-12-08 | questoes | 60 |  | 0 |  | Erros da semana
+2026-12-09 | aula | 90 |  | 0 | 2026 em revisão`;
+  const l = R.lerLinhasDoPlano(texto, '', ['cardio-ic']);
+  const [a, b, c, d, e] = l.itens;
+  if (l.itens.length === 5 && a.questoes === 15 && a.nota === 'anotar: ABCDE e conduta no trauma de tórax' && a.titulo === 'CIR: Trauma, avaliação inicial e tórax (2 partes)') ok('a quantidade de questões e a orientação do item vêm em campos próprios');
+  else falha('formato novo: ' + JSON.stringify(a));
+  if (b.questoes === 10 && b.nota === undefined && b.aula === 'cardio-ic') ok('item sem orientação fica sem nota');
+  else falha('sem nota: ' + JSON.stringify(b));
+  if (c.questoes === undefined && c.fixo === true && c.nota === 'sem consulta, com cronômetro') ok('orientação com barra no meio não vira campo a mais');
+  else falha('nota com barra: ' + JSON.stringify(c));
+  if (d.questoes === undefined && d.titulo === 'Erros da semana') ok('campo de questões vazio vale zero');
+  else falha('questões vazias: ' + JSON.stringify(d));
+  if (e.titulo === '2026 em revisão' && e.questoes === undefined) ok('linha no formato antigo continua sendo lida, mesmo com título começando por número');
+  else falha('formato antigo: ' + JSON.stringify(e));
+
+  const plano = P.planoDosItensLidos(l, '2026-12-07');
+  const i0 = plano.itens[0];
+  if (i0.questoes === 15 && /ABCDE/.test(i0.nota) && plano.itens[3].questoes === undefined && plano.itens[3].nota === undefined) ok('o plano guardado leva as questões e a orientação de cada item');
+  else falha('guardado: ' + JSON.stringify(i0));
+  const com = P.anotarQuestoesDoItem(plano, i0.id, 15, 12);
+  const de = P.limparPlanoArquivo(com).itens[0];
+  if (de.fezQ === 15 && de.acertos === 12 && de.questoes === 15) ok('o acerto lançado fica no item e sobrevive ao normalizador');
+  else falha('acerto: ' + JSON.stringify(de));
+  const feito = P.atualizarItemPlano(com, i0.id, 'feito', {}, '2026-12-07').itens[0];
+  if (feito.fezQ === 15 && feito.nota && feito.situacao === 'feito') ok('marcar como feito não apaga a orientação nem o acerto');
+  else falha('feito: ' + JSON.stringify(feito));
+  if (P.limparPlanoArquivo(P.anotarQuestoesDoItem(plano, i0.id, 10, 99)).itens[0].acertos === 10) ok('acertos nunca passam do total');
+  else falha('teto de acertos');
+}
+
 console.log(passos.join('\n'));
 console.log('\n' + (erros.length ? `${erros.length} PROBLEMA(S):\n` + erros.join('\n') : 'nenhum erro'));
 if (erros.length) process.exitCode = 1;

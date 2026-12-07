@@ -113,6 +113,9 @@ some calada quando falta uma linha no `normalize()`.
 | `parte42.jsx` | aba Ativo: quadro para `/ativo/`, ponte da conta e tema |
 | `ativo/` | o Estudo ativo como chegou, mais a ponte da conta em `initCloud()` |
 | `testar-ativo-tela.mjs` | teste da aba Ativo: atendimento até a nota, conta, outro aparelho, tema e 390 px |
+| `parte43.jsx` | Planner de questões: rodadas por tema, lista do dia, tabela e estatísticas |
+| `testar-planner.mjs` | teste do motor do planner: datas, situação, cota, sugestão e meta |
+| `testar-planner-tela.mjs` | teste do planner na tela e do acerto lançado pelo Meu plano |
 | `montar.sh` | roda tudo na ordem |
 
 ## Trocar a logo
@@ -2109,6 +2112,49 @@ outros testes.
 Para atualizar as aulas: trocar `fonte/ativo/data.json` e montar de novo. Para
 atualizar o aplicativo: trocar `fonte/ativo/index.html` e refazer a troca de
 `initCloud()` e da bandeira `PUB` (o teste acusa se faltar).
+
+## Planner de questões
+
+A aba **Planner** (`parte43.jsx`, grupo Fixar, do plano completo) faz no site a
+conta de rodadas de questões por tema que muita gente mantém em planilha.
+
+- **As rodadas não têm banco próprio.** Uma rodada é uma sessão com questões
+  (`data.sessions`), a mesma que o Desempenho, as metas e o ranking leem.
+  Lançar pelo planner cria uma sessão; lançar em qualquer outro lugar aparece
+  no planner. Duas sessões do mesmo tema no mesmo dia são uma rodada só.
+- **O que o planner guarda** está em `data.planner`: os ajustes (`cfg`) e, por
+  tema (`temas`, lista com `id`), a data da teoria, o peso, um adiamento e se
+  o tema foi tirado do planner. Tema livre tem `id` `livre:<nome sem acento>`,
+  a mesma divisão que o Desempenho faz.
+- **Quem aparece:** toda aula marcada como assistida, todo tema com sessão de
+  questões e os temas que a pessoa criou.
+- **As datas:** a 1ª rodada vem `primeira` dias depois da teoria. Depois, o
+  acerto decide: na meta (`limiar`, 80%) volta em `alto` dias (30); até 19
+  pontos abaixo, em `medio` (14); mais baixo que isso, em `baixo` (7). No modo
+  fixo, sempre `fixo` dias. Feitas as rodadas previstas com a última na meta,
+  o tema conclui; se a última ficou abaixo, ele volta como reforço.
+- **A lista de hoje** traz o que venceu, o mais atrasado primeiro, até a cota
+  de temas por dia. O que já teve rodada hoje conta para a cota.
+- **A sugestão de questões** parte do peso do tema (15, 10 ou 5) e sobe quando
+  o acerto da última rodada ou o da área está abaixo da meta.
+- **A meta de questões** é opcional: com ela, as estatísticas mostram o
+  esperado até hoje, a dívida e quantas por dia fecham a conta.
+
+O motor é conta pura e fica entre "── o planner, sem tela" e "── a tela": o
+`extrair_planner.py` copia para `_planner.mjs`, e o `testar-planner.mjs`
+confere. A tela é conferida pelo `testar-planner-tela.mjs`.
+
+A mentora recebe a fila do dia (`plannerParaIA`) no contexto de toda conversa.
+
+### O Meu plano alimenta o planner
+
+Cada item do Meu plano guarda, além do título, `questoes` (quantas o plano
+pede) e `nota` (a orientação do plano para aquele item). A rota
+`/api/plano-estudo` devolve os dois em campos próprios
+(`QUANDO | TIPO | MINUTOS | AULA | FIXO | QUESTOES | TITULO | NOTA`); uma linha
+no formato antigo, sem esses campos, continua sendo lida. Marcado como feito um
+item com questões, a tela pergunta quantas a pessoa acertou, e a resposta vira
+uma sessão de questões, ou seja, uma rodada no planner.
 
 ## Cuidados
 

@@ -771,6 +771,8 @@ function Hoje({ data, setData, today, minToday, minWeek, qWeek, streak, late, fi
         </Card>
       ) : null}
 
+      {pro ? <PlannerEmHoje data={data} today={today} onAbrir={() => go("planner")} /> : null}
+
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
         <Card className="px-6 py-6 lg:col-span-3">
           <div className="flex items-center justify-between">

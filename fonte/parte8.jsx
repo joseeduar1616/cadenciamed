@@ -35,7 +35,7 @@
 const GRUPOS_DE_ABAS = [
   { nome: "Todo dia", abas: ["foco", "meuplano", "cronograma", "cartoes", "assistente", "rotina", "amigos"] },
   { nome: "Estudar", abas: ["hoje", "estudo", "ativo", "materias", "clinico", "temas"] },
-  { nome: "Fixar", abas: ["revisoes", "erros", "banco", "provas"] },
+  { nome: "Fixar", abas: ["planner", "revisoes", "erros", "banco", "provas"] },
   { nome: "Acompanhar", abas: ["desempenho", "progresso", "metas", "simulados"] },
   { nome: "Com outras pessoas", abas: ["mentor"] },
   { nome: "Você", abas: ["motivacao", "treino", "financeiro", "planos", "config"] },
@@ -73,7 +73,7 @@ const ICONE_ABA = {
   rotina: CalendarClock, amigos: Users, mentor: User,
   metas: Flame, desempenho: BarChart3, treino: Dumbbell, financeiro: Wallet, simulados: Flag,
   provas: FileText, erros: NotebookPen, banco: ClipboardList, meuplano: ListTodo,
-  progresso: TrendingUp, planos: Zap, config: Settings2, estudo: Presentation, motivacao: Heart, ativo: Brain,
+  progresso: TrendingUp, planos: Zap, config: Settings2, estudo: Presentation, motivacao: Heart, ativo: Brain, planner: FileSpreadsheet,
 };
 
 /* Diz se a tela é estreita. A escolha "forçar celular" no rodapé manda
@@ -847,6 +847,7 @@ export default function Cadencia() {
     treino: "academia, fora da conta do estudo", financeiro: "as suas contas, só para você", simulados: "acerto contra os amigos",
     progresso: "o caminho até aqui",
     ativo: "cartões, dinâmicas, questões e atendimentos",
+    planner: "rodadas de questões por tema",
     planos: "assinatura", config: "tudo que dá para ajustar",
   };
 
@@ -894,6 +895,11 @@ export default function Cadencia() {
     nuvem, notify, lembretes: !!(data.lembretes && data.lembretes.ligado),
   });
 
+  const plannerHoje = useMemo(
+    () => montarPlanner({ planner: data.planner, sessions: data.sessions, materias: subjects }, today).deHoje.length,
+    [data.planner, data.sessions, subjects, today],
+  );
+
   const TABS = [
     { id: "hoje", label: "Hoje", acc: "var(--a-CL)" },
     { id: "foco", label: "Foco", acc: "var(--a-PR)" },
@@ -908,6 +914,9 @@ export default function Cadencia() {
     { id: "temas", label: "Temas", acc: "var(--a-CI)" },
     ...(ver.assistente ? [{ id: "assistente", label: "Assistente", acc: "var(--neon)" }] : []),
     { id: "cartoes", label: "Cartões", acc: "var(--neon)", badge: cartoesHoje },
+    /* O planner de questões (parte43): as rodadas por tema. O número é o
+       que cabe hoje, não a fila inteira, para não assustar à toa. */
+    { id: "planner", label: "Planner", acc: "var(--a-CI)", badge: pro ? plannerHoje : 0 },
     { id: "revisoes", label: "Revisões", acc: "var(--ok)", badge: late.length },
     { id: "erros", label: "Caderno de erros", acc: "var(--warn)", badge: (data.erros || []).filter((e) => e.prox <= today).length },
     ...(ver.banco ? [{ id: "banco", label: "Banco de questões", acc: "var(--a-CI)" }] : []),
@@ -1432,6 +1441,8 @@ export default function Cadencia() {
               {tab === "cartoes" && pro && <Cartoes {...{ data, setData, subjects, today, notify, nuvem, souDono }} />}
               {tab === "revisoes" && !pro && <Bloqueado recurso={RECURSOS_PRO.revisoes} onVerPlanos={() => setTab("planos")} />}
               {tab === "metas" && !pro && <Bloqueado recurso={RECURSOS_PRO.metas} onVerPlanos={() => setTab("planos")} />}
+              {tab === "planner" && !pro && <Bloqueado recurso={RECURSOS_PRO.planner} onVerPlanos={() => setTab("planos")} />}
+              {tab === "planner" && pro && <PlannerDeQuestoes {...{ data, setData, today, subjects, addSession, notify }} />}
               {tab === "planos" && <Precos usuario={nuvem.usuario} plano={assinatura.plano} aviso={assinatura.aviso} testeAcabou={assinatura.testeAcabou} />}
               {tab === "temas" && pro && <Temas {...{ subjects, setMark, minutos: minutesBySubject, sessoes: data.sessions, today, pesos: data.pesos, setPeso }} />}
               {tab === "assistente" && ver.assistente && (

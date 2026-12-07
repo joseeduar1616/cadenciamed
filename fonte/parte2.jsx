@@ -40,6 +40,9 @@ const DEFAULTS = {
   planoArquivo: null,
   /* o que a mentora guarda sobre a pessoa, a pedido dela (parte9) */
   lembrancas: [],
+  /* Planner de questões (parte43): os ajustes e o que o planner guarda de
+     cada tema. As rodadas em si são as sessões com questões. */
+  planner: { cfg: {}, temas: [] },
   /* Folha em branco por aula (parte30): as caixas, o que foi escrito e a
      conferência. A conversa com a IA não fica; o resultado fica. */
   folhas: {},
@@ -452,6 +455,7 @@ function normalize(raw) {
     banco: limparBanco(d.banco),
     planoArquivo: limparPlanoArquivo(d.planoArquivo),
     lembrancas: limparLembrancas(d.lembrancas),
+    planner: limparPlanner(d.planner),
     folhas: limparFolhas(d.folhas),
     financas: limparFinancas(d.financas),
     estudos: limparEstudos(d.estudos),

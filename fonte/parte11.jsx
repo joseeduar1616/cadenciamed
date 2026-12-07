@@ -118,6 +118,7 @@ const RECURSOS_PRO = {
   estudo: "Estudo interativo: seu material vira aula em slides, com perguntas que a IA corrige",
   motivacao: "Painel de motivação: a IA entende o que te move e te lembra disso nos dias difíceis",
   revisoes: "A escada de revisão espaçada, com os prazos de cada aula",
+  planner: "Planner de questões: cada tema volta em rodadas, e o seu acerto decide quando e quantas questões fazer",
   temas: "O cronograma por especialidade, com o radar das áreas",
   rotina: "Agenda da semana e do dia, com o Google Agenda junto",
   simulados: "Comparar acerto de simulado com quem estuda com você",
@@ -126,7 +127,7 @@ const RECURSOS_PRO = {
   nuvem: "Seus dados sincronizados em todos os aparelhos",
   projecao: "Ritmo e projeção até a prova",
 };
-const ABAS_PRO = ["cartoes", "estudo", "motivacao", "revisoes", "temas", "rotina", "amigos", "metas", "simulados"];
+const ABAS_PRO = ["cartoes", "estudo", "motivacao", "revisoes", "planner", "temas", "rotina", "amigos", "metas", "simulados"];
 
 /* Abas que só o administrador enxerga. O servidor faz a mesma checagem,
    então esconder aqui é conveniência, não é o que protege. */

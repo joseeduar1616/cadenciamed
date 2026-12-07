@@ -34,7 +34,7 @@ Primeira linha, exatamente assim:
 PLANO | nome curto do plano (até 60 caracteres, ou vazio) | data de início se o arquivo disser (AAAA-MM-DD, ou vazio) | data de fim se o arquivo disser (AAAA-MM-DD, ou vazio)
 
 Depois, uma linha por item, nesta ordem de campos, separados por " | ":
-QUANDO | TIPO | MINUTOS | AULA | FIXO | TITULO
+QUANDO | TIPO | MINUTOS | AULA | FIXO | QUESTOES | TITULO | NOTA
 
 QUANDO:
 - se o arquivo der a data, a data em AAAA-MM-DD (o ano, se faltar, é o da data de referência informada, ou o seguinte se a data já tiver passado há mais de um mês);
@@ -42,10 +42,12 @@ QUANDO:
 - se der só o número do dia do plano, D<número>: "Dia 15" é D15;
 - se o item não tiver dia nenhum, use o mesmo QUANDO do item anterior.
 TIPO: um destes: ${TIPOS_ITEM.join(", ")}. Aula, videoaula e teoria são aula; bateria de questões é questoes; revisão espaçada, revisão de tema e resumo de revisão são revisao; Anki e cartões são flashcards; simulado e prova são simulado; apostila e livro são leitura.
-MINUTOS: o tempo que o plano der para o item, em minutos ("1h30" é 90). Se o plano der quantidade de questões e não tempo, deixe 0 e ponha a quantidade no título ("40 questões de cardiologia"). Se não houver tempo, 0.
+MINUTOS: o tempo que o plano der para o item, em minutos ("1h30" é 90). Se não houver tempo, 0.
 AULA: o id da aula do CURRÍCULO DO ESTUDANTE (lista abaixo) que é o mesmo assunto, só se for claramente o mesmo; senão vazio.
 FIXO: 1 se o item tem data que não pode mudar (simulado, prova, aula presencial com data marcada); senão 0.
-TITULO: o item como está no plano, curto (até 90 caracteres), sem travessão.
+QUESTOES: quantas questões o plano manda fazer naquele item, só o número ("15 questões" é 15). Se o plano não der quantidade, 0.
+TITULO: o item como está no plano, curto (até 90 caracteres), sem travessão e sem o caractere |. Não repita aqui a quantidade de questões nem a orientação que vai em NOTA.
+NOTA: a orientação que o plano dá para aquele item (o que anotar, em que prestar atenção, onde buscar), copiada do plano, até 160 caracteres, sem o caractere |. Se o plano não der orientação para o item, vazio.
 
 Não escreva nada além das linhas. Sem markdown, sem explicação.`;
 
@@ -92,13 +94,20 @@ export function lerLinhasDoPlano(texto, inicio, idsValidos) {
     if (c.length < 6) { ignoradas += 1; continue; }
     const comeco = inicio || cabecalho.inicio;
     const data = dataDoQuando(c[0], comeco) || anterior;
-    const titulo = c.slice(5).join(" | ").replace(/\s+/g, " ").replace(/—/g, ",").trim().slice(0, 90);
+    /* O formato atual tem QUESTOES antes do título e NOTA depois. Uma
+       linha no formato antigo (o título logo depois de FIXO) continua
+       valendo: o que denuncia o formato novo é o sexto campo ser número. */
+    const novo = c.length >= 7 && /^\d{0,4}$/.test(c[5]);
+    const limpo = (s, n) => String(s || "").replace(/\s+/g, " ").replace(/—/g, ",").trim().slice(0, n);
+    const titulo = limpo(novo ? c[6] : c.slice(5).join(" | "), 90);
+    const questoes = novo ? Math.max(0, Math.min(500, Math.round(Number(c[5]) || 0))) : 0;
+    const nota = novo ? limpo(c.slice(7).join(", "), 200) : "";
     if (!data || !titulo) { ignoradas += 1; continue; }
     anterior = data;
     const tipo = TIPOS_ITEM.indexOf(String(c[1]).toLowerCase()) >= 0 ? String(c[1]).toLowerCase() : "outro";
     const minutos = Math.max(0, Math.min(720, Math.round(Number(c[2]) || 0)));
     const aula = ids.has(c[3]) ? c[3] : "";
-    itens.push({ data, tipo, minutos, aula, fixo: c[4] === "1", titulo });
+    itens.push({ data, tipo, minutos, aula, fixo: c[4] === "1", titulo, ...(questoes ? { questoes } : {}), ...(nota ? { nota } : {}) });
     if (itens.length >= MAX_ITENS_PLANO) break;
   }
   return { ...cabecalho, itens, ignoradas };

@@ -181,6 +181,9 @@ ${proximas || "todas feitas"}`;
 }
 
 function resumoParaIA({ subjects, ladder, data, today, totals, minWeek, qWeek, totalBonus, planoCompleto }) {
+  /* A fila do planner de questões (parte43), para a mentora saber o que
+     está vencido sem a pessoa precisar contar. */
+  const planner = plannerParaIA(montarPlanner({ planner: data.planner, sessions: data.sessions, materias: subjects }, today));
   const porEsp = new Map();
   for (const s of subjects) {
     const k = `${aLabel(s.area)} · ${s.esp}`;
@@ -277,7 +280,7 @@ COMPROMISSOS COM DATA
 ${daFrente}
 
 PENDÊNCIAS ABERTAS: ${pendencias}
-LISTA "PRECISO REVER": ${rever}${lembrancasParaIA(data.lembrancas) ? `\n\n${lembrancasParaIA(data.lembrancas)}` : ""}${data.planoArquivo ? `\n\n${planoCompleto ? planoDetalhadoParaIA(data.planoArquivo, today) : resumoDoPlanoParaIA(data.planoArquivo, today)}` : ""}
+LISTA "PRECISO REVER": ${rever}${planner ? `\n\n${planner}` : ""}${lembrancasParaIA(data.lembrancas) ? `\n\n${lembrancasParaIA(data.lembrancas)}` : ""}${data.planoArquivo ? `\n\n${planoCompleto ? planoDetalhadoParaIA(data.planoArquivo, today) : resumoDoPlanoParaIA(data.planoArquivo, today)}` : ""}
 ${cronograma}`;
 }
 

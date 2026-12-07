@@ -86,6 +86,11 @@ function limparPlanoArquivo(v) {
       ...(Number(i.restante) > 0 ? { restante: Math.min(720, Math.round(Number(i.restante))) } : {}),
       ...(i.auto ? { auto: true } : {}),
       ...(Array.isArray(i.sessoes) && i.sessoes.length ? { sessoes: i.sessoes.slice(0, 5).map((s) => txt(s, 40)) } : {}),
+      /* O que o plano pede além do título: quantas questões fazer e o que
+         anotar. E, depois de feito, quantas a pessoa fez e acertou. */
+      ...(Number(i.questoes) > 0 ? { questoes: Math.min(500, Math.round(Number(i.questoes))) } : {}),
+      ...(txt(i.nota, 200) ? { nota: txt(i.nota, 200) } : {}),
+      ...(Number(i.fezQ) > 0 ? { fezQ: Math.min(999, Math.round(Number(i.fezQ))), acertos: Math.max(0, Math.min(Math.round(Number(i.fezQ)), Math.round(Number(i.acertos) || 0))) } : {}),
     }));
   if (!itens.length) return null;
   const capacidade = {};
@@ -118,6 +123,8 @@ function planoDosItensLidos(lido, hoje) {
     aula: i.aula || "",
     fixo: !!i.fixo,
     situacao: "pendente",
+    questoes: Number(i.questoes) || 0,
+    nota: i.nota || "",
   }));
   const capacidade = {};
   for (const i of itens) capacidade[i.dataOriginal] = (capacidade[i.dataOriginal] || 0) + minutosDoItemPlano(i);
@@ -320,6 +327,16 @@ function atualizarItemPlano(plano, id, situacao, { minutos, restante } = {}, hoj
   return { ...plano, itens };
 }
 
+/* Quantas questões do item a pessoa fez e quantas acertou. O número fica
+   no item, para a tela mostrar; a sessão de questões é lançada à parte. */
+function anotarQuestoesDoItem(plano, id, feitas, acertos) {
+  if (!plano) return plano;
+  const q = Math.max(0, Math.round(Number(feitas) || 0));
+  if (q < 1) return plano;
+  const ok = Math.max(0, Math.min(q, Math.round(Number(acertos) || 0)));
+  return { ...plano, itens: plano.itens.map((i) => (i.id === id ? { ...i, fezQ: q, acertos: ok } : i)) };
+}
+
 /* Para a mentora e o Assistente: o plano em poucas linhas. */
 function resumoDoPlanoParaIA(plano, hoje) {
   if (!plano) return "";
@@ -413,10 +430,29 @@ const CORES_TIPO_PLANO = {
   simulado: "var(--warn)", leitura: "var(--a-GO)", outro: "var(--dim)",
 };
 
-function ItemDoPlano({ i, hoje, ritmo, aoMudar }) {
+function ItemDoPlano({ i, hoje, ritmo, aoMudar, aoQuestoes }) {
+  const ativo = useAtivo();
   const [tempo, setTempo] = useState("");
   const [abrir, setAbrir] = useState(false);
+  const [fez, setFez] = useState(String(i.questoes || ""));
+  const [certas, setCertas] = useState("");
   const feito = i.situacao === "feito";
+  /* Item com questões, já feito e ainda sem o acerto: a tela pergunta
+     quantas a pessoa acertou. A resposta vira uma sessão de questões, que
+     é o que o Desempenho e o Planner leem. */
+  const pedeAcerto = !!aoQuestoes && feito && i.questoes > 0 && !i.fezQ;
+  const lancarQuestoes = () => {
+    const q = Number(fez) || 0;
+    const ok = Number(certas) || 0;
+    if (q < 1 || certas === "" || ok > q) return;
+    const materia = i.aula ? ativo.byId[i.aula] : null;
+    aoQuestoes(i, q, ok, {
+      id: uid(), date: i.feitoEm || hoje,
+      subjectId: materia ? materia.id : null, area: materia ? materia.area : null,
+      topic: materia ? materia.title : i.titulo,
+      kind: "Questões", minutes: 0, questions: q, correct: ok, notes: "", createdAt: Date.now(),
+    });
+  };
   const est = Math.round((i.situacao === "parcial" && i.restante ? i.restante : minutosDoItemPlano(i)) * (ritmo || 1));
   return (
     <div className="rounded-2xl px-3.5 py-3" data-teste="item-plano"
@@ -437,7 +473,21 @@ function ItemDoPlano({ i, hoje, ritmo, aoMudar }) {
             {!feito && i.data > i.dataOriginal ? <Mini style={{ color: T.warn }}>era {brDate(i.dataOriginal)}</Mini> : null}
             {i.fixo ? <Mini>data fixa</Mini> : null}
             {i.auto && feito ? <Mini>marcado pelo site</Mini> : null}
+            {i.questoes ? <Mini>{i.questoes} questões</Mini> : null}
+            {i.fezQ ? <Mini style={{ color: T.ok }}>acertou {i.acertos} de {i.fezQ} ({Math.round((i.acertos / i.fezQ) * 100)}%)</Mini> : null}
           </div>
+          {i.nota ? <Mini style={{ marginTop: 5, display: "block", lineHeight: 1.5 }}>{i.nota}</Mini> : null}
+          {pedeAcerto ? (
+            <div className="mt-2.5 flex items-end gap-2 flex-wrap" data-teste="acerto-do-item">
+              <Field label="Questões feitas">
+                <TextInput type="text" inputMode="numeric" value={fez} onChange={(e) => setFez(e.target.value.replace(/\D/g, ""))} style={{ width: 96 }} />
+              </Field>
+              <Field label="Acertos">
+                <TextInput type="text" inputMode="numeric" value={certas} onChange={(e) => setCertas(e.target.value.replace(/\D/g, ""))} style={{ width: 96 }} />
+              </Field>
+              <Btn size="sm" tone="primary" disabled={!(Number(fez) >= 1) || certas === "" || Number(certas) > Number(fez)} onClick={lancarQuestoes}>Lançar acerto</Btn>
+            </div>
+          ) : null}
           {abrir && !feito ? (
             <div className="mt-2.5 flex items-end gap-2 flex-wrap">
               <Field label="Quanto tempo levou (min)">
@@ -465,6 +515,7 @@ function PlanoDeHoje({ data, setData, today, onAbrir }) {
   const r = useMemo(() => (plano ? reajustarPlano(plano, {}, today).resumo : null), [plano, today]);
   if (!plano || !r) return null;
   const mudar = (i, situacao, extra) => setData((p) => ({ ...p, planoArquivo: atualizarItemPlano(p.planoArquivo, i.id, situacao, extra, today) }));
+  const questoes = (i, q, ok, sessao) => setData((p) => ({ ...p, sessions: [sessao, ...p.sessions], planoArquivo: anotarQuestoesDoItem(p.planoArquivo, i.id, q, ok) }));
   return (
     <Card className="px-5 sm:px-6 py-5" >
       <div data-teste="plano-de-hoje">
@@ -477,7 +528,7 @@ function PlanoDeHoje({ data, setData, today, onAbrir }) {
           {r.diasDeAtraso ? ` · termina ${r.diasDeAtraso} ${r.diasDeAtraso === 1 ? "dia" : "dias"} depois do previsto` : ""}
         </Mini>
         <div className="mt-3 flex flex-col gap-2">
-          {r.hoje.slice(0, 6).map((i) => <ItemDoPlano key={i.id} i={i} hoje={today} ritmo={r.ritmo} aoMudar={mudar} />)}
+          {r.hoje.slice(0, 6).map((i) => <ItemDoPlano key={i.id} i={i} hoje={today} ritmo={r.ritmo} aoMudar={mudar} aoQuestoes={questoes} />)}
         </div>
       </div>
     </Card>
@@ -496,6 +547,7 @@ function MeuPlano({ data, setData, today, notify, nuvem, abrirAssistente }) {
 
   const r = useMemo(() => (plano ? reajustarPlano(plano, {}, today).resumo : null), [plano, today]);
   const mudar = (i, situacao, extra) => setData((p) => ({ ...p, planoArquivo: atualizarItemPlano(p.planoArquivo, i.id, situacao, extra, today) }));
+  const questoes = (i, q, ok, sessao) => setData((p) => ({ ...p, sessions: [sessao, ...p.sessions], planoArquivo: anotarQuestoesDoItem(p.planoArquivo, i.id, q, ok) }));
 
   const curriculo = useMemo(() => {
     const lista = montarCurriculo(data.cronogramaProprio).lista || [];
@@ -611,7 +663,7 @@ function MeuPlano({ data, setData, today, notify, nuvem, abrirAssistente }) {
                   {dia === today ? "hoje · " : ""}{DIAS_SEMANA_LONGO[new Date(`${dia}T12:00:00`).getDay()]}, {brDate(dia)}
                 </Label>
                 <div className="mt-2 flex flex-col gap-2">
-                  {itens.sort((a, b) => a.ordem - b.ordem).map((i) => <ItemDoPlano key={i.id} i={i} hoje={today} ritmo={r ? r.ritmo : 1} aoMudar={mudar} />)}
+                  {itens.sort((a, b) => a.ordem - b.ordem).map((i) => <ItemDoPlano key={i.id} i={i} hoje={today} ritmo={r ? r.ritmo : 1} aoMudar={mudar} aoQuestoes={questoes} />)}
                 </div>
               </div>
             ))}

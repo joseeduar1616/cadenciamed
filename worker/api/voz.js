@@ -132,8 +132,8 @@ export const FERRAMENTAS_DA_MENTORA = [{
         properties: {
           aba: {
             type: "STRING",
-            enum: ["hoje", "foco", "estudo", "ativo", "materias", "cronograma", "meuplano", "temas", "assistente", "cartoes", "revisoes", "erros", "banco", "provas", "rotina", "amigos", "metas", "desempenho", "simulados", "progresso", "planos", "config"],
-            description: "hoje: o dia; foco: cronômetro; estudo: estudo interativo; ativo: revisão ativa das aulas (cartões, dinâmicas, questões e atendimentos); materias: aulas; rotina: a Agenda; erros: caderno de erros; banco: banco de questões; config: configurações.",
+            enum: ["hoje", "foco", "estudo", "ativo", "materias", "cronograma", "meuplano", "temas", "assistente", "cartoes", "planner", "revisoes", "erros", "banco", "provas", "rotina", "amigos", "metas", "desempenho", "simulados", "progresso", "planos", "config"],
+            description: "hoje: o dia; foco: cronômetro; estudo: estudo interativo; ativo: revisão ativa das aulas (cartões, dinâmicas, questões e atendimentos); materias: aulas; planner: planner de questões (rodadas de questões por tema); rotina: a Agenda; erros: caderno de erros; banco: banco de questões; config: configurações.",
           },
         },
         required: ["aba"],
