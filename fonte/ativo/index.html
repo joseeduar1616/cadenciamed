@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casos clínicos</title>
+<title>Pronto-socorro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -428,7 +428,7 @@ function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 /* ---------- início ---------- */
 function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.id).on}).length,
   dom=DATA.filter(function(a){return mast(a.id)>=.8}).length,seen=DATA.filter(function(a){return a.mp[0]}).length;
-  var h='<div class="wrap"><div class="brand"><b>Casos clínicos</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
+  var h='<div class="wrap"><div class="brand"><b>Pronto-socorro</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
   h+=painelJogo()+cartaoPlantao()+salaDeEspera();
   h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
   h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das 90 aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
@@ -1015,7 +1015,7 @@ function salaCena(pick){var g='<rect class="wall w-consulta" width="360" height=
 /* ---------- render e eventos ---------- */
 function render(){var r=route(),h;
   if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · Casos clínicos":"Casos clínicos"}
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · Pronto-socorro":"Pronto-socorro"}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
 document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;

@@ -44,6 +44,46 @@ function ponteDoAtivo(usuario, sdk) {
   };
 }
 
+/* O plantão de hoje, lido do que o jogo guarda no aparelho (mesma origem,
+   chave "mpa1"). Só para a chamada da página inicial dizer onde a pessoa
+   está; se não der para ler, a chamada aparece sem o número. */
+function plantaoDoProntoSocorro(hoje) {
+  try {
+    const g = JSON.parse(window.localStorage.getItem("mpa1") || "null");
+    const p = g && g.M && g.M.pl;
+    if (!p || p.d !== hoje) return null;
+    return { feitos: Array.isArray(p.ids) ? p.ids.length : 0, alvo: Number(p.alvo) || 12, fechados: Number(p.n) || 0, fim: !!p.fim };
+  } catch (e) { return null; }
+}
+
+/* A chamada do Pronto-socorro, no alto da página inicial. */
+function DestaqueDoProntoSocorro({ today, onAbrir }) {
+  const p = useMemo(() => plantaoDoProntoSocorro(today), [today]);
+  const frase = !p || (!p.feitos && !p.fechados)
+    ? "Tem paciente na sala de espera. Atenda os casos do plantão de hoje e veja a correção do professor."
+    : p.fim ? `Plantão de hoje cumprido: ${p.fechados} fechado${p.fechados === 1 ? "" : "s"}. Dá para pegar um extra.`
+      : p.feitos >= p.alvo ? "Plantão fechado. O colega do próximo turno ofereceu o dele."
+        : `Você atendeu ${p.feitos} de ${p.alvo} pacientes do plantão de hoje.`;
+  return (
+    <div data-teste="destaque-ps" className="rounded-3xl px-5 sm:px-7 py-5"
+      style={{
+        background: `linear-gradient(105deg, ${soft("var(--bad)", 22)}, ${soft("var(--neon2)", 18)} 70%)`,
+        border: `1px solid ${soft("var(--bad)", 45)}`,
+      }}>
+      <div className="flex items-center gap-4 flex-wrap">
+        <span className="flex items-center justify-center rounded-2xl" aria-hidden="true"
+          style={{ width: 52, height: 52, flexShrink: 0, background: soft("var(--bad)", 26), color: "var(--bad)" }}><Siren size={26} /></span>
+        <div style={{ flex: "1 1 220px", minWidth: 0 }}>
+          <Label style={{ color: T.ink }}>Plantão de hoje</Label>
+          <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.01em", color: T.ink, marginTop: 2 }}>Pronto-socorro</div>
+          <Texto style={{ margin: "4px 0 0", color: T.ink }}>{frase}</Texto>
+        </div>
+        <Btn tone="primary" onClick={onAbrir}>Entrar no plantão <ChevronRight size={15} /></Btn>
+      </div>
+    </div>
+  );
+}
+
 function AbaAtivo({ nuvem, tema, estreita }) {
   const quadro = useRef(null);
   const caixa = useRef(null);
@@ -111,7 +151,7 @@ function AbaAtivo({ nuvem, tema, estreita }) {
             <Mini>O Ativo abre quando o site é servido por um endereço (http). Aberto direto do arquivo, o navegador não deixa carregar as aulas.</Mini>
           </div>
         ) : (
-          <iframe ref={quadro} src="/ativo/" title="Casos clínicos: atendimentos simulados e revisão ativa das aulas"
+          <iframe ref={quadro} src="/ativo/" title="Pronto-socorro: atendimentos simulados e revisão ativa das aulas"
             onLoad={() => { pintar(); setPronto(true); }}
             style={{ display: "block", width: "100%", height: "100%", border: 0, opacity: pronto ? 1 : 0, transition: "opacity .2s" }} />
         )}

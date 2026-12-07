@@ -630,6 +630,23 @@ function Hoje({ data, setData, today, minToday, minWeek, qWeek, streak, late, fi
     <div className="flex flex-col gap-5">
       {/* O dia em uma olhada, como a "Visão geral" da Easy: a saudação, o
           quanto já foi, e as atividades com o botão para ir fazer. */}
+      <DestaqueDoProntoSocorro today={today} onAbrir={() => go("ativo")} />
+      {/* Os quatro números do dia, em cartões de painel: o valor grande, a
+          meta embaixo e uma barra do quanto já foi. */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4" data-teste="numeros-de-hoje">
+        {stats.map((s, i) => {
+          const Icone = [Clock, CalendarDays, ListChecks, Flame][i];
+          return (
+            <CartaoDoPainel key={s.l} rotulo={["Estudo hoje", "Estudo na semana", "Questões na semana", "Dias seguidos"][i]} valor={s.v} cor={s.c} icone={<Icone size={18} />}>
+              <div style={{ height: 6, borderRadius: 99, background: T.card3, marginTop: 10, overflow: "hidden" }}>
+                <div style={{ width: `${Math.max(0, Math.min(100, s.pct))}%`, height: "100%", borderRadius: 99, background: s.c, transition: "width .5s" }} />
+              </div>
+              <Mini style={{ display: "block", marginTop: 7 }}>{s.sub}{i < 3 ? ` · ${Math.round(Math.min(999, s.pct))}%` : ""}</Mini>
+            </CartaoDoPainel>
+          );
+        })}
+      </div>
+
       <PainelDoDia {...{ data, today, minToday, late, blocosHoje, cartoesHoje, go }} />
       <PedirDataDaProva data={data} setData={setData} notify={notify} />
       {/* O plano pronto que a pessoa mandou (Meu plano): o que ele pede hoje. */}
@@ -637,27 +654,8 @@ function Hoje({ data, setData, today, minToday, minWeek, qWeek, streak, late, fi
       {/* um motivo do painel de motivação por dia, para lembrar por quê */}
       <MotivoDoDia data={data} today={today} go={go} />
 
-      <Card className="px-6 sm:px-8 py-7" brilho="var(--neon)" tilt>
-        {/* No celular o anel encolhe e o texto ganha a largura que sobra:
-            com o anel grande, "questões" e "seguidos" passavam por cima do
-            anel vizinho e saíam do cartão. */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-7" style={{ columnGap: celular ? 12 : 24 }}>
-          {stats.map((s, i) => (
-            <div key={s.l} className="flex items-center min-w-0" style={{ gap: celular ? 10 : 14 }}>
-              <Medidor pct={s.pct} cor={s.c} tamanho={celular ? 52 : 76} largura={celular ? 5 : 6} atraso={i * 130}>
-                <span style={{ fontFamily: F_MONO, fontSize: celular ? 11.5 : 14, fontWeight: 700, color: s.c }}>
-                  {Math.round(Math.min(999, s.pct))}%
-                </span>
-              </Medidor>
-              <div className="min-w-0">
-                <Num size={celular ? 20 : 26} weight={700} color={T.ink}>{s.v}</Num>
-                <Label style={{ marginTop: 2, ...(celular ? { letterSpacing: "0.06em", fontSize: 10.5 } : {}) }}>{s.l}</Label>
-                <Mini style={{ marginTop: 1 }}>{s.sub}</Mini>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-7 pt-6 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ borderTop: `1px solid ${T.line}` }}>
+      <Card className="px-6 sm:px-8 py-6">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <div className="flex items-baseline gap-2.5">
             <Num size={24} color="var(--a-PR)">{done}<span style={{ fontSize: 16, color: T.faint }}>/{ativo.lista.length}</span></Num>
             <Label>aulas principais</Label>

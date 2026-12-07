@@ -141,12 +141,13 @@ await pag.route('**/site-de-fora/**', (rota) => rota.fulfill({
 }));
 await pag.route('**/site-fechado/**', (rota) => rota.fulfill({ status: 403, body: 'expirado' }));
 
-/* a marca aparece no cabeçalho, nos dois visuais */
-const marca = pag.locator('header img[alt="Cadência Med"]');
-if (await marca.count() === 0) falha('a marca não está no cabeçalho');
+/* a marca aparece no alto da barra lateral (no computador) ou na fileira
+   do topo (no celular), nos dois visuais */
+const marca = pag.locator('aside[aria-label="Navegação"] img.marca, header img[alt="Cadência Med"]');
+if (await marca.count() === 0) falha('a marca não está na barra lateral nem no cabeçalho');
 else {
   const larg = await marca.first().evaluate((el) => el.naturalWidth);
-  if (!larg) falha('a marca do cabeçalho não carregou');
+  if (!larg) falha('a marca não carregou');
   else ok(`a marca carregou (${larg}px de largura original)`);
 }
 

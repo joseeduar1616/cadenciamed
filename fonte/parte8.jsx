@@ -33,8 +33,8 @@
  * nenhum cai no último, em vez de sumir.
  */
 const GRUPOS_DE_ABAS = [
-  { nome: "Todo dia", abas: ["foco", "meuplano", "cronograma", "cartoes", "assistente", "rotina", "amigos"] },
-  { nome: "Estudar", abas: ["hoje", "estudo", "ativo", "materias", "clinico", "temas"] },
+  { nome: "Todo dia", abas: ["ativo", "foco", "meuplano", "cronograma", "cartoes", "assistente", "rotina", "amigos"] },
+  { nome: "Estudar", abas: ["hoje", "estudo", "materias", "clinico", "temas"] },
   { nome: "Fixar", abas: ["planner", "revisoes", "erros", "banco", "provas"] },
   { nome: "Acompanhar", abas: ["desempenho", "progresso", "metas", "simulados"] },
   { nome: "Com outras pessoas", abas: ["mentor"] },
@@ -73,7 +73,7 @@ const ICONE_ABA = {
   rotina: CalendarClock, amigos: Users, mentor: User,
   metas: Flame, desempenho: BarChart3, treino: Dumbbell, financeiro: Wallet, simulados: Flag,
   provas: FileText, erros: NotebookPen, banco: ClipboardList, meuplano: ListTodo,
-  progresso: TrendingUp, planos: Zap, config: Settings2, estudo: Presentation, motivacao: Heart, ativo: Brain, planner: FileSpreadsheet,
+  progresso: TrendingUp, planos: Zap, config: Settings2, estudo: Presentation, motivacao: Heart, ativo: Siren, planner: FileSpreadsheet,
 };
 
 /* Diz se a tela é estreita. A escolha "forçar celular" no rodapé manda
@@ -91,7 +91,11 @@ function useTelaEstreita(forcado) {
   return forcado ? true : estreita;
 }
 
-function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, aberto, setAberto, pro, limpo }) {
+function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, aberto, setAberto, pro, limpo, tema }) {
+  /* No tema claro do visual limpo a barra é escura, azul-noite, com o
+     conteúdo claro ao lado: os mesmos nomes de variável, lidos de novo
+     dentro dela pelo seletor [data-visual][data-theme]. */
+  const escopo = limpo && tema === "light" ? { "data-theme": "dark", "data-visual": "limpo", "data-escuro": "azul" } : {};
   /* No celular a gaveta some do caminho quando fechada; no computador ela
      continua na tela, só encolhida para a largura dos ícones. */
   const expandida = estreita ? true : aberto;
@@ -121,11 +125,16 @@ function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, abe
             <PanelLeft size={16} style={{ transform: aberto ? "none" : "scaleX(-1)", transition: "transform .2s" }} />
           </button>
         )}
+        {/* A marca mora aqui, no alto da barra, e leva para Hoje. */}
         {expandida ? (
-          <span style={{
-            fontFamily: F_MONO, fontSize: 10, letterSpacing: "0.28em",
-            textTransform: "uppercase", color: T.ghost, whiteSpace: "nowrap",
-          }}>Navegação</span>
+          <button type="button" aria-label="Ir para Hoje" onClick={() => { onEscolher("hoje"); if (estreita) onFechar(); }}
+            className="flex items-center gap-2"
+            style={{ background: "none", border: "none", cursor: "pointer", padding: 0, minHeight: 40, minWidth: 0, color: T.ink }}>
+            <img src={MARCA} alt="" width="196" height="96" className="marca" style={{ display: "block", height: 30, width: "auto", flexShrink: 0 }} />
+            <span style={{ fontSize: 14.5, fontWeight: 700, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>
+              Cadência <span style={{ color: "var(--neon2)" }}>Med</span>
+            </span>
+          </button>
         ) : null}
       </div>
 
@@ -155,12 +164,22 @@ function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, abe
           const on = atual === t.id;
           const Ic = ICONE_ABA[t.id] || Layers;
           const trancada = !pro && ABAS_PRO.indexOf(t.id) >= 0;
+          /* O Pronto-socorro é a porta de entrada do site: fica no alto
+             da lista e sempre aceso, mesmo sem estar escolhido. */
+          const destaque = t.id === "ativo";
           return (
             <button key={t.id} type="button" title={expandida ? undefined : t.label}
               onClick={() => { onEscolher(t.id); if (estreita) onFechar(); }}
               className="aba flex items-center gap-3 rounded-2xl px-3 whitespace-nowrap"
-              data-on={on ? "1" : "0"}
-              style={limpo ? {
+              data-on={on ? "1" : "0"} data-destaque={destaque ? "1" : undefined}
+              style={destaque ? {
+                minHeight: 44, flexShrink: 0, borderRadius: limpo ? 10 : undefined, marginBottom: 6,
+                background: `linear-gradient(100deg, ${soft("var(--bad)", on ? 34 : 20)}, ${soft("var(--neon2)", on ? 26 : 14)})`,
+                border: `1px solid ${soft("var(--bad)", on ? 70 : 45)}`,
+                color: T.ink, fontSize: limpo ? 14.5 : 13.5, fontWeight: 700,
+                letterSpacing: limpo ? 0 : "0.06em", textTransform: limpo ? "none" : "uppercase",
+                cursor: "pointer", justifyContent: expandida ? "flex-start" : "center",
+              } : limpo ? {
                 /* Limpo: item em frase normal; o escolhido ganha um fundo
                    roxo bem leve e a letra no roxo da marca. */
                 minHeight: 40, flexShrink: 0, borderRadius: 10,
@@ -181,7 +200,7 @@ function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, abe
                 cursor: "pointer", justifyContent: expandida ? "flex-start" : "center",
                 textShadow: on ? `0 0 18px ${t.acc}` : "none",
               }}>
-              <Ic size={17} style={{ flexShrink: 0 }} />
+              <Ic size={17} style={{ flexShrink: 0, color: destaque ? "var(--bad)" : undefined }} />
               {/* min-w-0 e reticências: com nome comprido ("Caderno de erros"), o
                   número do lado direito era empurrado para fora da barra. */}
               {expandida ? <span className="flex-1 text-left min-w-0" style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{t.label}</span> : null}
@@ -233,7 +252,7 @@ function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, abe
               background: soft("var(--bg)", 72), backdropFilter: "blur(4px)",
             }} />
         ) : null}
-        <aside aria-label="Navegação" aria-hidden={!aberta}
+        <aside aria-label="Navegação" aria-hidden={!aberta} {...escopo}
           className="flex flex-col"
           style={{
             position: "fixed", top: 0, bottom: 0, left: 0, width: 268, maxWidth: "84vw",
@@ -252,11 +271,11 @@ function BarraLateral({ abas, atual, onEscolher, estreita, aberta, onFechar, abe
   }
 
   return (
-    <aside aria-label="Navegação" className="flex flex-col"
+    <aside aria-label="Navegação" className="flex flex-col" {...escopo}
       style={{
         width: largura, flexShrink: 0, position: "sticky", top: 0,
         height: "100vh", borderRight: `1px solid ${T.line}`,
-        background: limpo ? T.card : soft("var(--bg2)", 55),
+        background: limpo ? T.card : soft("var(--bg2)", 55), color: T.ink,
         backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
         transition: "width .25s cubic-bezier(.2,.8,.2,1)",
       }}>
@@ -825,7 +844,9 @@ export default function Cadencia() {
   const estreita = useTelaEstreita(false);
   /* No celular, a marca grande fica só no Hoje; nas outras abas ela vai
      pequena, na fileira dos botões. */
-  const marcaCompacta = estreita && tab !== "hoje";
+  /* A marca grande saiu do topo: no computador ela mora na barra lateral,
+     e no celular vai pequena, na fileira dos botões, em toda aba. */
+  const marcaCompacta = estreita;
   const [menuAberto, setMenuAberto] = useState(false);
   const [menuFixo, setMenuFixo] = useState(true);
   useEffect(() => { if (!estreita) setMenuAberto(false); }, [estreita]);
@@ -847,6 +868,7 @@ export default function Cadencia() {
     treino: "academia, fora da conta do estudo", financeiro: "as suas contas, só para você", simulados: "acerto contra os amigos",
     progresso: "o caminho até aqui",
     ativo: "atenda os pacientes e feche o plantão",
+
     planner: "rodadas de questões por tema",
     planos: "assinatura", config: "tudo que dá para ajustar",
   };
@@ -906,7 +928,7 @@ export default function Cadencia() {
     { id: "estudo", label: "Estudo interativo", acc: "var(--neon)" },
     /* O Estudo ativo, servido como arquivo em /ativo/ (parte42). É de
        todos: conteúdo estático não tem trava, então a aba não finge uma. */
-    { id: "ativo", label: "Casos clínicos", acc: "var(--ok)" },
+    { id: "ativo", label: "Pronto-socorro", acc: "var(--bad)" },
     { id: "materias", label: "Matérias", acc: "var(--a-GO)" },
     ...(subjectsClinico.length ? [{ id: "clinico", label: "Ciclo clínico", acc: "var(--ok)" }] : []),
     { id: "cronograma", label: "Cronograma", acc: "var(--a-PE)" },
@@ -1321,7 +1343,7 @@ export default function Cadencia() {
            no conteúdo: as camadas de fundo ficam de fora, porque elas são
            fixas na tela e escalar junto deslocaria as auras. */
         <div className="flex" style={{ position: "relative", zIndex: 1, alignItems: "flex-start", zoom: aparencia.tamanho !== 1 ? aparencia.tamanho : undefined }}>
-          <BarraLateral abas={TABS} atual={tab} onEscolher={setTab} pro={pro} limpo={limpo}
+          <BarraLateral abas={TABS} atual={tab} onEscolher={setTab} pro={pro} limpo={limpo} tema={data.theme}
             estreita={estreita} aberta={menuAberto} onFechar={() => setMenuAberto(false)}
             aberto={menuFixo} setAberto={setMenuFixo} />
 
@@ -1365,41 +1387,12 @@ export default function Cadencia() {
                     <div className="flex items-center gap-2">{controlesDireita}</div>
                   </div>
                 ) : (
-                  <>
-                    <div className="flex items-center gap-3" style={{ position: "absolute", left: 0, top: 0 }}>
-                      {controlesEsquerda}
-                    </div>
-                    <div className="flex items-center gap-2" style={{ position: "absolute", right: 0, top: 0 }}>
-                      {controlesDireita}
-                    </div>
-                  </>
-                )}
-
-                {/* A marca é só a onda: o nome vem escrito logo abaixo, então
-                    repetir o texto que existe dentro da logo ficaria dobrado.
-                    É a logo do site, a mesma nos dois visuais. */}
-                {marcaCompacta ? null : (
-                <button type="button" onClick={() => setTab("hoje")} aria-label="Ir para Hoje"
-                  className="flex flex-col items-center mx-auto"
-                  style={{ background: "none", border: "none", cursor: "pointer", padding: "2px 0 0" }}>
-                  <img src={MARCA} alt="Cadência Med" width="196" height="96" className="marca"
-                    style={{ display: "block", width: "clamp(150px, 26vw, 200px)", height: "auto" }} />
-                  <span style={{
-                    fontFamily: F_UI, fontSize: "clamp(16px, 2.4vw, 23px)", fontWeight: 200,
-                    letterSpacing: "0.34em", textTransform: "uppercase", color: T.ink,
-                    marginTop: 6, paddingLeft: "0.34em", whiteSpace: "nowrap",
-                    textShadow: "0 0 34px color-mix(in srgb, var(--neon) 45%, transparent)",
-                  }}>Cadência <span style={{ color: "var(--neon2)", fontWeight: 400 }}>Med</span></span>
-                  <span style={{
-                    fontFamily: F_MONO, fontSize: 9.5, letterSpacing: "0.42em",
-                    textTransform: "uppercase", color: T.ghost, marginTop: 9, paddingLeft: "0.42em",
-                  }}>Residência médica</span>
-                  <span style={{
-                    width: 190, maxWidth: "70vw", height: 1, marginTop: 12,
-                    background: "linear-gradient(90deg, transparent, var(--neon), var(--neon2), transparent)",
-                    opacity: 0.8,
-                  }} />
-                </button>
+                  /* No computador o topo é uma fileira só: a saudação de um
+                     lado, os controles do outro. A marca está na barra lateral. */
+                  <div className="flex items-center justify-between gap-3" style={{ minHeight: 40 }}>
+                    <div className="flex items-center gap-3">{controlesEsquerda}</div>
+                    <div className="flex items-center gap-2">{controlesDireita}</div>
+                  </div>
                 )}
               </div>
 

@@ -2074,7 +2074,7 @@ hospedagem. Os dois primeiros quebram calados, e só no domínio novo:
 O domínio antigo continua funcionando enquanto estiver na lista, o que ajuda a
 migrar sem apagão.
 
-## Aba Casos clínicos (o jogo de atendimentos, em `/ativo/`)
+## Aba Pronto-socorro (o jogo de atendimentos, em `/ativo/`)
 
 O Ativo é um aplicativo pronto, de página única, que mora em `fonte/ativo/`
 (`index.html` e `data.json`, com as 90 aulas). O `publicar.py` copia a pasta
@@ -2111,7 +2111,7 @@ local e um Firestore de mentira. Aberto direto do arquivo (`file://`), o
 quadro não carrega e a aba só mostra um recado: é o caso do `teste.html` nos
 outros testes.
 
-A aba se chama **Casos clínicos** no menu (o id continua `ativo`, e o endereço
+A aba se chama **Pronto-socorro** no menu (o id continua `ativo`, e o endereço
 `/ativo/`). O que o jogo ganhou aqui, tudo dentro de `fonte/ativo/index.html`:
 
 - **Plantão do dia** (`M.pl`): uma meta de 6, 12 ou 18 pacientes, com barra de

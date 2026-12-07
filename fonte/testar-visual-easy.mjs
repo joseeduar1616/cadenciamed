@@ -90,14 +90,14 @@ for (const tema of ['light', 'dark']) {
   }
   if (tema === 'light') {
     /* A logo é a do site, a mesma do visual neon: a onda colorida, sem
-       filtro, com o nome escrito embaixo. */
+       filtro, com o nome escrito ao lado, no alto da barra lateral. */
     const logo = await pag.evaluate(() => {
-      const img = document.querySelector('header img[alt="Cadência Med"]');
+      const img = document.querySelector('aside[aria-label="Navegação"] img.marca') || document.querySelector('header img[alt="Cadência Med"]');
       return img ? { filtro: getComputedStyle(img).filter, carregou: img.naturalWidth > 0, nome: /cadência/i.test(img.closest('button').innerText) } : null;
     });
     /* O brilho de sempre da logo pode estar lá; o que não pode é a logo
        virar outra (branca, invertida, dentro de um quadradinho). */
-    if (logo && logo.carregou && !/invert|brightness|grayscale/.test(logo.filtro) && logo.nome) ok('a logo original do site continua no topo, com o nome');
+    if (logo && logo.carregou && !/invert|brightness|grayscale/.test(logo.filtro) && logo.nome) ok('a logo original do site continua no alto da barra, com o nome');
     else falha('logo: ' + JSON.stringify(logo));
     await pag.evaluate(() => window.scrollTo(0, 1200));
     await pag.waitForTimeout(300);

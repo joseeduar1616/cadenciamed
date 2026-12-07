@@ -193,14 +193,23 @@ try {
   /* ── 1, 2 e 3 · sem login, no computador, tema escuro ── */
   {
     const a = await aparelho('sem login', { largura: 1280, logado: false, tema: 'dark' });
-    confere(await a.pag.locator('nav button:has-text("Casos clínicos")').count() > 0, 'a aba Casos clínicos aparece no menu');
+    confere(await a.pag.locator('nav button:has-text("Pronto-socorro")').count() > 0, 'a aba Pronto-socorro aparece no menu');
+    const primeiroDoMenu = await a.pag.locator('aside[aria-label="Navegação"] nav button').first().innerText();
+    confere(/Pronto-socorro/.test(primeiroDoMenu) && await a.pag.locator('nav button[data-destaque="1"]').count() === 1, 'e é a primeira do menu, em destaque', primeiroDoMenu);
+    confere(await a.pag.locator('aside[aria-label="Navegação"] button[aria-label="Ir para Hoje"]').count() === 1, 'a marca fica no alto da barra lateral');
+    await a.pag.evaluate(() => window.__cadenciaComando({ tipo: 'aba', aba: 'hoje' }));
+    const chamada = a.pag.locator('[data-teste="destaque-ps"]');
+    confere(await chamada.count() === 1 && /Pronto-socorro/.test(await chamada.innerText()), 'a página inicial abre com a chamada do Pronto-socorro');
+    confere(await a.pag.locator('[data-teste="numeros-de-hoje"] > div').count() === 4, 'e com os quatro números do dia em cartões');
+    await chamada.locator('button:has-text("Entrar no plantão")').click();
+    confere(await a.pag.locator('[data-teste="aba-ativo"] iframe').count() === 1, 'o botão da chamada leva para o plantão');
     const q = await abrirAtivo(a.pag);
     confere(/neste aparelho/.test(await mensagemDeConta(q)), 'sem login, o Ativo abre e diz que guarda neste aparelho');
     confere(await esperar(async () => (await q.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'dark'),
       'o tema escuro do Cadência chega ao Ativo');
 
     const inicio = await q.evaluate(() => document.getElementById('app').textContent);
-    confere(/Casos clínicos/.test(inicio) && !/planner|já assistidas|borda forte/i.test(inicio) && !/Situação das aulas/.test(inicio),
+    confere(/Pronto-socorro/.test(inicio) && !/planner|já assistidas|borda forte/i.test(inicio) && !/Situação das aulas/.test(inicio),
       'a tela inicial não mostra o status pessoal das aulas', 'a tela inicial ainda mostra o status pessoal: ' + inicio.slice(0, 200));
     await q.evaluate(() => { window.location.hash = '#area-cm'; });
     await q.waitForSelector('.lesson');
@@ -399,8 +408,8 @@ try {
   /* ── o que vai ao ar ── */
   {
     const pagina = fs.readFileSync(path.join(AQUI, 'ativo', 'index.html'), 'utf-8');
-    confere(!new RegExp('med' + 'planner', 'i').test(pagina) && /<title>Casos clínicos<\/title>/.test(pagina),
-      'a página se chama Casos clínicos e não cita o planner de terceiros');
+    confere(!new RegExp('med' + 'planner', 'i').test(pagina) && /<title>Pronto-socorro<\/title>/.test(pagina),
+      'a página se chama Pronto-socorro e não cita o planner de terceiros');
     const sw = fs.readFileSync(path.join(AQUI, 'sw.js'), 'utf-8');
     confere(sw.indexOf('startsWith("/ativo/")') > 0 && sw.indexOf('startsWith("/ativo/")') < sw.indexOf('if (ehNavegacao(req)) {'),
       'o service worker trata /ativo/ antes da casca do app');
