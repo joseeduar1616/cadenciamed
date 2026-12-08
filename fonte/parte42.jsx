@@ -21,6 +21,7 @@
  */
 const AVISO_DO_ATIVO = "Conteúdo de revisão escrito com IA e revisado. Não é material oficial de nenhum curso preparatório.";
 const TETO_PROGRESSO_ATIVO = 200000;
+const ROTA_PRONTO_SOCORRO = "/api/pronto-socorro";
 
 /* A ponte da conta. Devolve null sem login, e o Ativo entende isso como
    "guarde só neste aparelho". */
@@ -40,6 +41,16 @@ function ponteDoAtivo(usuario, sdk) {
       const texto = JSON.stringify(d || {});
       if (texto.length > TETO_PROGRESSO_ATIVO) return Promise.reject(new Error("progresso grande demais"));
       return sdk.F.setDoc(ref, JSON.parse(texto));
+    },
+    /* O ranking do jogo. Quem confere a pessoa e faz a conta dos pontos é
+       o servidor (/api/pronto-socorro); daqui só vai o pedido e o token. */
+    ranking: async (pedido) => {
+      let token = "";
+      try { if (sdk.auth && sdk.auth.currentUser) token = await sdk.auth.currentUser.getIdToken(); } catch (e) { /* sem token */ }
+      if (!token) return { erro: "Entre na sua conta para usar o ranking." };
+      const corpo = JSON.parse(JSON.stringify(pedido || {}));
+      const { dados, erro } = await chamarApi(ROTA_PRONTO_SOCORRO, { ...corpo, token }, "O ranking");
+      return erro ? { erro } : dados;
     },
   };
 }

@@ -97,6 +97,8 @@ if [ "${1:-}" != "--sem-teste" ]; then
   node testar-pedidos-tela.mjs teste.html
   node testar-ei-cadencia-tela.mjs
   node testar-ativo-tela.mjs
+  node testar-ranking-tela.mjs
+  node testar-pronto-socorro.mjs
   node testar-planner-tela.mjs
   node testar-banco-tela.mjs index.html
   node testar-meu-plano-tela.mjs teste.html

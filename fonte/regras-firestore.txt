@@ -148,5 +148,15 @@ service cloud.firestore {
     match /mentores/{uid} {
       allow read, write: if false;
     }
+
+    // Ranking do Pronto-socorro. Só o servidor mexe aqui (/api/pronto-socorro):
+    // ele lê o progresso de cada um para fazer a conta dos pontos e devolve
+    // só o apelido e os números. apelidosPS garante um apelido por pessoa.
+    match /rankingPS/{uid} {
+      allow read, write: if false;
+    }
+    match /apelidosPS/{chave} {
+      allow read, write: if false;
+    }
   }
 }

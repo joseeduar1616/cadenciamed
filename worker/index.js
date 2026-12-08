@@ -39,6 +39,7 @@ import { onRequest as motivacaoIa } from "./api/motivacao-ia.js";
 import { onRequest as voz } from "./api/voz.js";
 import { onRequest as banco } from "./api/banco.js";
 import { onRequest as planoEstudo } from "./api/plano-estudo.js";
+import { onRequest as prontoSocorro } from "./api/pronto-socorro.js";
 
 const ROTAS = {
   "/api/assistente": assistente,
@@ -73,6 +74,7 @@ const ROTAS = {
   "/api/voz": voz,
   "/api/banco": banco,
   "/api/plano-estudo": planoEstudo,
+  "/api/pronto-socorro": prontoSocorro,
 };
 
 /* ── quem pode chamar de outro endereço ────────────────────────────────

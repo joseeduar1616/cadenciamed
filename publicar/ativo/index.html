@@ -104,6 +104,18 @@ p{margin:0}
 .espchips{display:flex;flex-wrap:wrap;gap:8px}
 .espchips .chip{cursor:pointer}
 .espchips .chip small{opacity:.6;font-weight:700}
+.rkform{gap:8px;flex-wrap:wrap}
+.rkform input{flex:1 1 180px;min-width:0;margin:0}
+.rkerro{color:var(--bad,#c0392b);font-weight:700}
+.rkeu{display:flex;flex-direction:column;gap:8px}
+.rklista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rklista li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;border:1px solid var(--line)}
+.rklista li.eu{border-color:var(--ink);font-weight:700}
+.rkpos{width:30px;height:30px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;border:1px solid var(--line);flex:none}
+.rkpos.p1{background:#E9C46A;color:#1b1b1b;border-color:#E9C46A}
+.rkpos.p2{background:#CBD2D9;color:#1b1b1b;border-color:#CBD2D9}
+.rkpos.p3{background:#D4A373;color:#1b1b1b;border-color:#D4A373}
+.rkpts{font-size:18px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 /* aula */
 .lhead h1{font-size:clamp(23px,6.4vw,32px);font-weight:800}
@@ -392,14 +404,14 @@ function merge(R){if(!R)return;Object.keys(R).forEach(function(id){if(!BY[id])re
   if(r.g)for(var k=0;k<l.g.length;k++){l.g[k]=Math.max(l.g[k]||0,r.g[k]||0)}
   if(typeof r.s==="number")l.s=Math.max(l.s||0,r.s)})}
 function pushCloud(){if(!cloud||cloudBusy||!cloudDirty)return;cloudBusy=true;cloudDirty=false;
-  cloud.set({v:1,P:P,last:ui.last||"",M:M}).then(function(){cloudBusy=false;if(cloudDirty)pushCloud()},function(){cloudBusy=false})}
+  cloud.set({v:1,P:P,last:ui.last||"",M:M}).then(function(){cloudBusy=false;if(cloudDirty)pushCloud();else if(RK.eu&&Date.now()-RK.em>20000)rkPedir({acao:"ranking"})},function(){cloudBusy=false})}
 /* Dentro do Cadência Med quem dá a conta e o banco é a aba que abre esta
    página (window.parent.__cadenciaAtivo). A ponte tem a mesma forma do
    documento de antes: get() e set(). Sem a aba, sem login ou sem rede, o
    progresso fica só neste aparelho. Os botões de IA seguem dependendo do
    Claude (window.claude.use("sample")). */
 var contaVez=0,contaPonte=null;
-function usarConta(ponte,denovo){if(!denovo&&contaVez&&(ponte||null)===contaPonte)return;contaVez++;var vez=contaVez;cloud=null;contaPonte=ponte||null;
+function usarConta(ponte,denovo){if(!denovo&&contaVez&&(ponte||null)===contaPonte)return;if((ponte||null)!==contaPonte)rkZerar();contaVez++;var vez=contaVez;cloud=null;contaPonte=ponte||null;
   if(!ponte){syncMsg="Progresso salvo neste aparelho";if(DATA.length&&route().v!=="aula")render();return}
   /* O que está no aparelho era de outra conta: não entra na conta nova, e o
      aparelho passa a ser desta já agora, para o que for feito sem rede valer para ela. */
@@ -447,7 +459,7 @@ function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.id).on}).length,
   dom=DATA.filter(function(a){return mast(a.id)>=.8}).length,seen=DATA.filter(function(a){return a.mp[0]}).length;
   var h='<div class="wrap"><div class="brand"><b>Pronto-socorro</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
-  h+=painelJogo()+cartaoPlantao()+salaDeEspera();
+  h+=painelJogo()+cartaoPlantao()+salaDeEspera()+cartaoRanking();
   h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
   h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das '+DATA.length+' aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
   if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei · '+esc(L.esp)+'</span><br><b>'+esc(rotulo(L))+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
@@ -874,6 +886,30 @@ function salaDeEspera(){var c=poolPlantao();if(!c.length)c=DATA.filter(function(
   var h='<section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="font-size:22px">Sala de espera</h2><span class="small muted">'+novo.length+' pacientes aguardando</span></div>'+salaCena(pick)+'<div class="wait">';
   pick.forEach(function(a){var m=a.sim;h+='<button class="card pat a-'+a.area+'" data-sala="'+a.id+'"><span class="top">'+boneco(m.p,{size:60})+'<span><b>'+esc(m.p.n)+'</b><br><span class="small muted">'+esc(m.p.i)+'</span></span></span><span class="say">'+esc(m.fala)+'</span><span class="row" style="justify-content:space-between;gap:6px">'+fichaTag(a)+'<span class="cta">Atender ›</span></span></button>'});
   return h+'</div></section>'}
+/* ---------- ranking (apelido e pontos, montado no servidor) ---------- */
+var RK={pronto:false,indo:false,lista:[],eu:null,erro:"",em:0,mais:false,editar:false,rascunho:""};
+function rkZerar(){RK={pronto:false,indo:false,lista:[],eu:null,erro:"",em:0,mais:false,editar:false,rascunho:""}}
+function rkPedir(pedido){var c=contaPonte;if(!c||typeof c.ranking!=="function"||RK.indo)return;RK.indo=true;RK.em=Date.now();
+  var fim=function(j){RK.indo=false;RK.em=Date.now();
+    if(!j||j.erro){RK.erro=(j&&j.erro)||"O ranking não respondeu. Tente de novo em instantes."}
+    else{RK.erro="";RK.pronto=true;RK.lista=j.ranking||[];RK.eu=j.eu||null;if(pedido.acao!=="ranking"){RK.editar=false;RK.rascunho=""}}
+    if(route().v==="inicio"){var y=window.scrollY;render();window.scrollTo(0,y)}};
+  Promise.resolve().then(function(){return c.ranking(pedido)}).then(fim,function(){fim(null)})}
+function rkCarregar(){if(contaPonte&&!RK.indo&&Date.now()-RK.em>30000)rkPedir({acao:"ranking"})}
+function cartaoRanking(){var h='<section class="card col rank" id="ranking" style="gap:12px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="font-size:22px">Ranking</h2><span class="small muted">pontos do jogo</span></div>';
+  if(!contaPonte)return h+'<p class="muted">Entre na sua conta do Cadência para aparecer no ranking com um apelido.</p></section>';
+  if(typeof contaPonte.ranking!=="function")return h+'<p class="muted">Atualize a página para usar o ranking.</p></section>';
+  setTimeout(rkCarregar,0);
+  if(!RK.pronto&&!RK.erro)return h+'<p class="muted">Carregando o ranking…</p></section>';
+  if(RK.erro)h+='<p class="small rkerro">'+esc(RK.erro)+'</p>'+(RK.pronto?'':'<button class="back" data-rk="recarregar">Tentar de novo</button>');
+  if(RK.pronto&&(!RK.eu||RK.editar)){var v=RK.rascunho||(RK.eu?RK.eu.apelido:"");
+    h+='<div class="col" style="gap:8px"><label class="eyebrow" for="apelido">'+(RK.eu?"Novo apelido":"Escolha um apelido para aparecer no ranking")+'</label><div class="row rkform"><input id="apelido" class="search" type="text" maxlength="20" autocomplete="off" placeholder="Ex.: Plantonista 23" value="'+esc(v)+'"><button class="btn pri" data-rk="salvar"'+(RK.indo?" disabled":"")+'>'+(RK.eu?"Salvar":"Entrar no ranking")+'</button></div>'+
+      '<p class="small muted">Só o apelido e os seus pontos aparecem para os outros. Não use seu nome completo nem e-mail.</p>'+(RK.editar?'<button class="back" data-rk="cancelar">Cancelar</button>':'')+'</div>'}
+  else if(RK.eu)h+='<div class="rkeu"><span>Você está em <b>'+RK.eu.pos+'º</b> como <b>'+esc(RK.eu.apelido)+'</b>, com '+RK.eu.pontos+' pontos.</span><span class="row" style="gap:8px"><button class="back" data-rk="trocar">Trocar apelido</button><button class="back" data-rk="sair">Sair do ranking</button></span></div>';
+  if(RK.pronto){var ls=RK.lista.slice(0,RK.mais?50:10);
+    h+=ls.length?'<ol class="rklista">'+ls.map(function(x){return '<li class="'+(x.souEu?"eu":"")+'"><span class="rkpos p'+x.pos+'">'+x.pos+'</span><span class="grow"><b>'+esc(x.apelido)+'</b><br><span class="small muted">'+x.casos+(x.casos===1?" caso":" casos")+' · '+x.estrelas+' ★</span></span><b class="rkpts">'+x.pontos+'</b></li>'}).join("")+'</ol>':'<p class="muted">Ninguém entrou no ranking ainda. Escolha um apelido e seja o primeiro.</p>';
+    if(RK.lista.length>10)h+='<button class="back" data-rk="mais">'+(RK.mais?"Ver só os 10 primeiros":"Ver os "+RK.lista.length+" primeiros")+'</button>'}
+  return h+'</section>'}
 function painelJogo(){var pt=pontos(),sq=sequencia(),at=DATA.filter(function(a){return P[a.id]&&P[a.id].s}).length,esp=DATA.filter(function(a){return a.sim}).length-at;
   var fala=at===0?"Bem-vindo ao plantão. Tem paciente esperando. Comece por um atendimento.":esp>0?"Você já atendeu "+at+(at>1?" pacientes":" paciente")+". Ainda há "+esp+" na fila.":"Você atendeu todos os pacientes. Refaça os casos com menos de 3 estrelas.";
   return '<section class="greet">'+prof("feliz",76)+'<div class="bubble"><b>Professor</b>'+esc(fala)+'</div></section><div class="stats"><div class="stat lv"><b>'+esc(nivel(pt.xp))+'</b><span>nível</span></div><div class="stat"><b>'+pt.xp+'</b><span>pontos</span></div><div class="stat"><b>'+pt.st+'</b><span>estrelas</span></div><div class="stat"><b>'+sq+'</b><span>'+(sq===1?"dia":"dias")+' de sequência</span></div></div>'}
@@ -1041,13 +1077,21 @@ function render(){var r=route(),h;
   if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else if(r.v==="esp")h=vEsp(r.e);else h=vInicio();
   app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro"}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
-document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som]");if(!el)return;
+document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;
   if(d.close!==undefined){if(ev.target===el||el.tagName==="BUTTON")sheetEl.innerHTML="";return}
   if(d.go){ui.q="";go(d.go);window.scrollTo(0,0);return}
   if(d.filter){ui.filter=d.filter;render();return}
   if(d.som){SOM.on=!SOM.on;try{localStorage.setItem("mpa1:som",SOM.on?"1":"0")}catch(e){}sfx("certo");render();return}
   if(d.pl){actPlantao(d);if(d.pl!=="go")render();return}
+  if(d.rk){var k=d.rk;
+    if(k==="salvar"){var inp=document.getElementById("apelido"),v=inp?inp.value.trim():"";RK.rascunho=v;if(v.length<3){RK.erro="O apelido precisa ter de 3 a 20 letras.";render();return}rkPedir({acao:"apelido",apelido:v});render();return}
+    if(k==="trocar"){RK.editar=true;RK.erro="";RK.rascunho="";render();return}
+    if(k==="cancelar"){RK.editar=false;RK.erro="";RK.rascunho="";render();return}
+    if(k==="sair"){if(window.confirm("Sair do ranking? Seu apelido some da lista e fica livre para outra pessoa."))rkPedir({acao:"sair"});return}
+    if(k==="mais"){RK.mais=!RK.mais;render();return}
+    if(k==="recarregar"){RK.em=0;RK.erro="";rkCarregar();render();return}
+    return}
   if(d.sala){sfx("passo");ui.tab[d.sala]="atendimento";ui.q="";go("aula-"+d.sala);window.scrollTo(0,0);return}
   if(!a)return;
   if(d.ask){openAsk(a);return}
@@ -1061,7 +1105,8 @@ document.addEventListener("click",function(ev){var el=ev.target.closest("[data-g
   actGame(a,el);repane(a)});
 document.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("[data-zone]")){ev.preventDefault();ev.target.click()}
   if(ev.key==="Escape")sheetEl.innerHTML=""});
-document.addEventListener("input",function(ev){if(ev.target.id==="busca"){ui.q=ev.target.value;document.getElementById("lista").innerHTML=listaInicio()}});
+document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ev.target.id==="apelido"){ev.preventDefault();var b=document.querySelector('[data-rk="salvar"]');if(b&&!b.disabled)b.click()}});
+document.addEventListener("input",function(ev){if(ev.target.id==="apelido"){RK.rascunho=ev.target.value;return}if(ev.target.id==="busca"){ui.q=ev.target.value;document.getElementById("lista").innerHTML=listaInicio()}});
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
 
 function start(snap){loadLocal();if(snap&&snap.P)merge(snap.P);

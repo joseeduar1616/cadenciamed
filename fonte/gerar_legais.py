@@ -17,7 +17,7 @@ import re
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-ATUALIZADO = '12 de setembro de 2026'
+ATUALIZADO = '8 de dezembro de 2026'
 SITE = 'cadenciamed.com.br'
 EMAIL = 'suporte@cadenciamed.com'
 
@@ -91,6 +91,10 @@ os seus dados, inclusive os pedidos descritos mais abaixo, escreva para
     <strong>O pagamento não passa por aqui</strong>: ele acontece na
     plataforma de checkout, que nos avisa apenas que a compra foi
     aprovada. Dados de cartão nunca chegam a este site.</li>
+  <li><strong>Ranking do Pronto-socorro, só se você entrar nele:</strong>
+    o apelido que você escolher e os pontos, estrelas e casos atendidos no
+    jogo. Isso fica visível para quem usa o site. Nome e e-mail não
+    aparecem. Dá para trocar o apelido ou sair do ranking quando quiser.</li>
   <li><strong>Imagens das anotações:</strong> ficam no seu próprio
     aparelho, no armazenamento do navegador, e não são enviadas para os
     nossos servidores.</li>

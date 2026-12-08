@@ -2134,6 +2134,21 @@ A aba se chama **Pronto-socorro** no menu (o id continua `ativo`, e o endereço
   aparecem nas listas nem no topo da aula, porque entregam o diagnóstico. O
   tema aparece depois que o caso é atendido (`feito`), ou quando a pessoa
   busca por ele. A aula abre no Atendimento.
+- **Ranking com apelido** (`cartaoRanking`, na tela inicial do jogo). Só entra
+  quem escolhe um apelido, e o ranking mostra só o apelido, os pontos, as
+  estrelas e os casos atendidos. Quem faz tudo é o servidor,
+  `worker/api/pronto-socorro.js` (rota `/api/pronto-socorro`, ações
+  `ranking`, `apelido` e `sair`): ele confere o apelido (3 a 20 letras, sem
+  @, sem palavrão, um dono por apelido, sem diferença de caixa ou acento),
+  lê o progresso da pessoa em `usuarios/{uid}/ativo/progresso` e faz a conta
+  dos pontos igual ao `pontos()` do jogo. O número não vem do navegador.
+  Guarda em `rankingPS/{uid}` e `apelidosPS/{chave}`, coleções fechadas nas
+  regras. Os pontos de quem tem apelido são atualizados quando a pessoa abre
+  o ranking e depois que o progresso sobe para a conta. O jogo chega ao
+  servidor pela ponte da aba (`ranking()` em `parte42.jsx`), que leva o token
+  de login. Testes: `testar-pronto-socorro.mjs` (servidor, com banco de
+  mentira) e `testar-ranking-tela.mjs` (a tela). A política de privacidade
+  cita o ranking.
 
 O `data.json` continua como chegou: os 90 casos são os de origem. Caso novo
 é conteúdo médico e só entra depois de revisado por médico.
