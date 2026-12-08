@@ -212,9 +212,16 @@ try {
     confere(/Pronto-socorro/.test(inicio) && !/planner|já assistidas|borda forte/i.test(inicio) && !/Situação das aulas/.test(inicio),
       'a tela inicial não mostra o status pessoal das aulas', 'a tela inicial ainda mostra o status pessoal: ' + inicio.slice(0, 200));
     await q.evaluate(() => { window.location.hash = '#area-cm'; });
+    await q.waitForSelector('.area');
+    const esps = await q.locator('.area h3').allTextContents();
+    confere(esps.includes('Cardiologia') && esps.includes('Nefrologia'), 'a área se divide por especialidade (' + esps.length + ')');
+    await q.locator('.area', { hasText: 'Nefrologia' }).click();
     await q.waitForSelector('.lesson');
     const area = await q.evaluate(() => document.getElementById('app').textContent);
     confere(!/assistida|planner|Já assisti|Ainda não assisti/i.test(area), 'a lista de aulas não mostra "assistida" nem o filtro por assistidas');
+    const temas = AULAS.filter((x) => x.esp === 'Nefrologia').map((x) => x.t);
+    confere(!/Semana \d/.test(area) && !temas.some((t) => area.includes(t)) && /Ficha/.test(area),
+      'a especialidade lista os pacientes, sem semana e sem o nome do tema', 'a lista ainda entrega o tema: ' + area.slice(0, 200));
 
     const nota = await atender(q);
     confere(/\d+% do atendimento/.test(nota), 'o atendimento vai até o fim e a nota aparece: ' + nota.replace(/\s+/g, ' ').trim().slice(0, 60),

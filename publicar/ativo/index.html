@@ -94,6 +94,16 @@ p{margin:0}
 .lesson{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 14px}
 .lesson + .lesson{margin-top:8px}
 .lesson .t{font-weight:700;line-height:1.3}
+.lesson:has(.bn){grid-template-columns:auto 1fr auto}
+.lesson .grow{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lesson .say1{line-height:1.35}
+.espbox{display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--a)}
+.esphead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.esphead b{font-size:18px}
+.esphead .small{white-space:nowrap}
+.espchips{display:flex;flex-wrap:wrap;gap:8px}
+.espchips .chip{cursor:pointer}
+.espchips .chip small{opacity:.6;font-weight:700}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 /* aula */
 .lhead h1{font-size:clamp(23px,6.4vw,32px);font-weight:800}
@@ -416,12 +426,20 @@ function mpChips(a){if(PUB)return "";if(!a.mp[0])return '<span class="chip">Não
   var s='<span class="chip on"><span class="dot"></span>Assistida</span>';
   if(a.mp[1]&&a.mp[1]!=="Não iniciada")s+='<span class="chip">'+esc(a.mp[1])+'</span>';
   if(a.mp[2]&&a.mp[2]!=="Não classificada")s+='<span class="chip">Questões: '+esc(a.mp[2])+'</span>';return s}
-function sem(a){return "Semana "+(a.sem<10?"0":"")+a.sem}
-function lessonRow(a){var m=mast(a.id);
-  return '<button class="card lesson a-'+a.area+'" data-go="aula-'+a.id+'"><span class="grow"><span class="t">'+esc(a.t)+'</span><span class="meta"><span class="chip">'+sem(a)+'</span>'+mpChips(a)+'</span></span>'+ring(m,46,5)+'</button>'}
+/* Nas listas o caso aparece pelo paciente e pela especialidade. O nome do
+   tema entrega o diagnóstico, então só aparece depois do atendimento (ou
+   quando a pessoa busca por ele). */
+function feito(a){return !!(P[a.id]&&P[a.id].s)}
+function quem(a){return a.sim?a.sim.p.n+", "+a.sim.p.i:a.esp}
+function rotulo(a){return !a.sim||feito(a)?a.t:quem(a)}
+function queixa(s){s=s.replace(/^(Doutor|Doutora)[,!]\s*/i,"");var i=s.search(/[.!?](\s|$)/);s=i>0?s.slice(0,i+1):s;s=s.charAt(0).toUpperCase()+s.slice(1);return s.length>110?s.slice(0,108).replace(/\s+\S*$/,"")+"…":s}
+function espId(a){return norm(a.area+" "+a.esp).replace(/[^a-z0-9]+/g,"-")}
+function lessonRow(a,tema){var m=mast(a.id),mostra=!a.sim||feito(a)||tema;
+  return '<button class="card lesson a-'+a.area+'" data-go="aula-'+a.id+'">'+(a.sim?boneco(a.sim.p,{size:48}):'')+'<span class="grow"><span class="t">'+esc(quem(a))+'</span>'+(a.sim?'<span class="small muted say1">'+esc(queixa(a.sim.fala))+'</span>':'')+'<span class="meta">'+(a.sim?fichaTag(a):'')+(feito(a)?'<span class="chip on">Atendido</span>':'')+mpChips(a)+'</span>'+(mostra&&a.sim?'<span class="small muted">Tema: '+esc(a.t)+'</span>':'')+'</span>'+ring(m,46,5)+'</button>'}
 function route(){var h=(location.hash||"").replace("#","");
   if(h.indexOf("aula-")===0&&BY[h.slice(5)])return{v:"aula",id:h.slice(5)};
   if(h.indexOf("area-")===0){var k=h.slice(5).toUpperCase();if(AN[k])return{v:"area",k:k}}
+  if(h.indexOf("esp-")===0){var e=h.slice(4);if(DATA.some(function(a){return espId(a)===e}))return{v:"esp",e:e}}
   return{v:"inicio"}}
 function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 
@@ -432,41 +450,47 @@ function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.i
   h+=painelJogo()+cartaoPlantao()+salaDeEspera();
   h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
   h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das '+DATA.length+' aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
-  if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei</span><br><b>'+esc(L.t)+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
-  h+='<input class="search" id="busca" type="search" placeholder="Buscar aula ou tema bônus" value="'+esc(ui.q)+'" aria-label="Buscar aula ou tema bônus">';
+  if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei · '+esc(L.esp)+'</span><br><b>'+esc(rotulo(L))+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
+  h+='<input class="search" id="busca" type="search" placeholder="Buscar especialidade, tema ou paciente" value="'+esc(ui.q)+'" aria-label="Buscar especialidade, tema ou paciente">';
   h+='<div id="lista">'+listaInicio()+'</div>';
   h+='<p class="foot">'+(PUB?'O conteúdo foi escrito para revisão ativa, com base no que cai nas provas de residência e nas diretrizes vigentes em '+LIDO+'.':'Situação das aulas no planner lida em '+LIDO+'. O conteúdo foi escrito para revisão ativa, com base no que cai nas provas de residência e nas diretrizes vigentes nessa data.')+' Ele não substitui as apostilas.</p></div>';
   return h}
 function listaInicio(){var q=norm(ui.q.trim());
-  if(q){var res=DATA.filter(function(a){return norm(a.t+" "+a.esp+" "+a.bonus.map(function(b){return b[0]}).join(" ")).indexOf(q)>=0});
-    return res.length?'<div class="col">'+res.map(lessonRow).join("")+'</div>':'<p class="muted">Nenhuma aula encontrada para essa busca.</p>'}
+  if(q){var res=DATA.filter(function(a){return norm(a.t+" "+a.esp+" "+(a.sim?a.sim.p.n:"")+" "+a.bonus.map(function(b){return b[0]}).join(" ")).indexOf(q)>=0});
+    return res.length?'<div class="col">'+res.map(function(a){return lessonRow(a,true)}).join("")+'</div>':'<p class="muted">Nenhuma aula encontrada para essa busca.</p>'}
   var h='<section class="card col"><div><h2 style="font-size:22px">Mapa das '+DATA.length+' aulas</h2><p class="small muted">Cada quadrado é uma aula. Toque para abrir.</p></div><div class="map">';
   AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k});
     h+='<div class="lane a-'+A.k+'"><header><b>'+A.n+'</b><span class="small muted">'+pct(avg(ls))+'%</span></header><div class="cells">'+
-      ls.map(function(a){return '<button class="cell'+(a.mp[0]?" seen":"")+'" style="--m:'+mast(a.id).toFixed(2)+'" data-go="aula-'+a.id+'" title="'+esc(a.t)+'" aria-label="'+esc(a.t)+", "+pct(mast(a.id))+'% de domínio"></button>'}).join("")+'</div></div>'});
+      ls.map(function(a){return '<button class="cell'+(a.mp[0]?" seen":"")+'" style="--m:'+mast(a.id).toFixed(2)+'" data-go="aula-'+a.id+'" title="'+esc(a.esp+": "+rotulo(a))+'" aria-label="'+esc(a.esp+", "+rotulo(a))+", "+pct(mast(a.id))+'% de domínio"></button>'}).join("")+'</div></div>'});
   h+='</div><div class="legend"><span><i></i>ainda não estudada</span><span><i style="background:var(--ink)"></i>quanto mais cheia, maior o domínio</span>'+(PUB?'':'<span><i style="border:2px solid var(--ink)"></i>borda forte: assistida no planner</span>')+'</div></section>';
-  h+='<section class="areas">';
-  AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k}),es={};ls.forEach(function(a){es[a.esp]=1});
-    h+='<button class="card area a-'+A.k+'" data-go="area-'+A.k.toLowerCase()+'"><span class="bar"></span><span><h3>'+A.n+'</h3><span class="small muted">'+ls.length+' aulas em '+Object.keys(es).length+' especialidades</span><span class="meter" style="--m:'+avg(ls).toFixed(3)+'"><i></i></span></span>'+ring(avg(ls),52,6)+'</button>'});
+  h+='<section class="col" style="gap:10px"><h2 style="font-size:22px">Por especialidade</h2>';
+  AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k}),es=especialidades(ls);
+    h+='<section class="card espbox a-'+A.k+'"><button class="esphead" data-go="area-'+A.k.toLowerCase()+'"><b>'+A.n+'</b><span class="small muted">'+ls.length+' casos · '+pct(avg(ls))+'% ›</span></button><div class="espchips">'+
+      es.map(function(e){return '<button class="chip" data-go="esp-'+espId(e[1][0])+'">'+esc(e[0])+' <small>'+e[1].length+'</small></button>'}).join("")+'</div></section>'});
   return h+'</section>'}
+function especialidades(ls){var o=[],m={};ls.forEach(function(a){if(!m[a.esp]){m[a.esp]=[];o.push([a.esp,m[a.esp]])}m[a.esp].push(a)});return o}
 
 /* ---------- área ---------- */
 function vArea(k){var ls=DATA.filter(function(a){return a.area===k}),f=ui.filter;
   var h='<div class="wrap a-'+k+'"><div><button class="back" data-go="inicio">‹ Início</button></div><section class="areahead"><div class="stripe"></div><div class="row"><div class="grow"><h1>'+AN[k]+'</h1><p class="muted">'+ls.length+' aulas, '+pct(avg(ls))+'% de domínio</p></div>'+ring(avg(ls),64,7)+'</div></section>';
+  h+='<section class="areas">';
+  especialidades(ls).forEach(function(e){var it=e[1],at=it.filter(feito).length;
+    h+='<button class="card area a-'+k+'" data-go="esp-'+espId(it[0])+'"><span class="bar"></span><span><h3>'+esc(e[0])+'</h3><span class="small muted">'+it.length+(it.length>1?' casos':' caso')+', '+at+(at===1?' atendido':' atendidos')+'</span><span class="meter" style="--m:'+avg(it).toFixed(3)+'"><i></i></span></span>'+ring(avg(it),52,6)+'</button>'});
+  return h+'</section></div>'}
+function vEsp(e){var ls=DATA.filter(function(a){return espId(a)===e}),k=ls[0].area,f=ui.filter;
+  var h='<div class="wrap a-'+k+'"><div><button class="back" data-go="area-'+k.toLowerCase()+'">‹ '+AN[k]+'</button></div><section class="areahead"><div class="stripe"></div><div class="row"><div class="grow"><span class="eyebrow">'+AN[k]+'</span><h1>'+esc(ls[0].esp)+'</h1><p class="muted">'+ls.length+(ls.length>1?' casos':' caso')+', '+pct(avg(ls))+'% de domínio</p></div>'+ring(avg(ls),64,7)+'</div></section>';
   if(PUB)f="todas";else h+='<div class="filters">'+[["todas","Todas"],["vistas","Já assisti"],["novas","Ainda não assisti"]].map(function(x){return '<button class="chip'+(f===x[0]?" on":"")+'" data-filter="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
-  var esps=[];ls.forEach(function(a){if(esps.indexOf(a.esp)<0)esps.push(a.esp)});
-  var n=0;esps.forEach(function(e){var it=ls.filter(function(a){return a.esp===e&&(f==="todas"||(f==="vistas")===!!a.mp[0])});if(!it.length)return;n+=it.length;
-    h+='<section class="esp"><h2>'+esc(e)+'</h2>'+it.map(lessonRow).join("")+'</section>'});
-  if(!n)h+='<p class="muted">Nenhuma aula neste filtro.</p>';
+  var it=ls.filter(function(a){return f==="todas"||(f==="vistas")===!!a.mp[0]});
+  h+=it.length?'<section class="esp">'+it.map(function(a){return lessonRow(a)}).join("")+'</section>':'<p class="muted">Nenhum caso neste filtro.</p>';
   return h+'</div>'}
 
 /* ---------- aula ---------- */
-function vAula(id){var a=BY[id],p=pr(id),pa=parts(id),t=ui.tab[id]||"ideia";
+function vAula(id){var a=BY[id],p=pr(id),pa=parts(id),t=ui.tab[id]||(BY[id].sim?"atendimento":"ideia");
   var tabs=[["ideia","Ideia",""],["cartoes","Cartões",p.c.filter(function(x){return x===1}).length+"/6"],["pratica","Prática",pct(pa.g)+"%"],["questoes","Questões",p.q.filter(function(x){return x===1}).length+"/3"]];
-  if(a.sim)tabs.splice(1,0,["atendimento","Atendimento",p.s?pct(p.s)+"%":""]);
+  if(a.sim)tabs.unshift(["atendimento","Atendimento",p.s?pct(p.s)+"%":""]);
   if(a.bonus.length)tabs.push(["bonus","Bônus",String(a.bonus.length)]);
-  var h='<div class="wrap a-'+a.area+'"><div class="backrow"><button class="back" data-go="area-'+a.area.toLowerCase()+'">‹ '+AN[a.area]+'</button><button class="back" data-go="inicio">Plantão ›</button></div>';
-  h+='<section class="lhead row"><div class="grow col" style="gap:6px"><span class="eyebrow">'+esc(a.esp)+' · '+sem(a)+'</span><h1>'+esc(a.t)+'</h1></div>'+ring(pa.m,60,7)+'</section>';
+  var h='<div class="wrap a-'+a.area+'"><div class="backrow"><button class="back" data-go="esp-'+espId(a)+'">‹ '+esc(a.esp)+'</button><button class="back" data-go="inicio">Plantão ›</button></div>';
+  h+='<section class="lhead row"><div class="grow col" style="gap:6px"><span class="eyebrow">'+esc(AN[a.area]+' · '+a.esp)+'</span><h1>'+esc(rotulo(a))+'</h1>'+(a.sim&&feito(a)?'<span class="small muted">'+esc(quem(a))+'</span>':'')+'</div>'+ring(pa.m,60,7)+'</section>';
   h+='<nav class="tabs" role="tablist">'+tabs.map(function(x){return '<button class="tab" role="tab" aria-selected="'+(t===x[0])+'" data-tab="'+x[0]+'">'+x[1]+(x[2]?' <small>'+x[2]+'</small>':'')+'</button>'}).join("")+'</nav>';
   h+='<div id="pane">'+pane(a,t)+'</div></div>';
   if(askFn)h+='<button class="fab" data-ask="1">Perguntar ao professor</button>';
@@ -589,9 +613,9 @@ function pQuiz(a){var s=qs(a),h='<div class="col" style="gap:14px">';
     h+='<section class="card step"><span class="qn">Questão '+(k+1)+'</span><p style="font-weight:700">'+esc(q[0])+'</p><div class="pool">'+s.ord[k].map(function(o){var cls="";if(ans!==undefined){if(o===q[2])cls=" ok";else if(o===ans)cls=" no"}
       return '<button class="opt'+cls+'" data-quiz="'+k+'" data-o="'+o+'"'+(ans!==undefined?" disabled":"")+'>'+esc(q[1][o])+'</button>'}).join("")+'</div>'+(ans!==undefined?'<div class="why"><b>'+(ans===q[2]?"Certo.":"Errado.")+'</b> '+esc(q[3])+'</div>':'')+'</section>'});
   if(s.ans.filter(function(x){return x!==undefined}).length===3){var n=s.ans.filter(function(x,k){return x===a.quiz[k][2]}).length;
-    h+='<section class="card prof"><h3>'+n+' de 3 questões</h3><p class="muted" style="margin-top:6px">Domínio da aula: '+pct(mast(a.id))+'%.</p></section><div class="two"><button class="btn" data-quiz-reset="1">Refazer as questões</button>'+(a.bonus.length?'<button class="btn pri" data-tab="bonus">Ver as aulas bônus</button>':'<button class="btn pri" data-go="area-'+a.area.toLowerCase()+'">Voltar para a área</button>')+'</div>'}
+    h+='<section class="card prof"><h3>'+n+' de 3 questões</h3><p class="muted" style="margin-top:6px">Domínio da aula: '+pct(mast(a.id))+'%.</p></section><div class="two"><button class="btn" data-quiz-reset="1">Refazer as questões</button>'+(a.bonus.length?'<button class="btn pri" data-tab="bonus">Ver as aulas bônus</button>':'<button class="btn pri" data-go="esp-'+espId(a)+'">Voltar para '+esc(a.esp)+'</button>')+'</div>'}
   return h+'</div>'}
-function pBonus(a){return '<div class="col" style="gap:12px"><p class="muted">O essencial de cada aula bônus ligada a este tema.</p>'+a.bonus.map(function(b){return '<section class="card bonus"><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p></section>'}).join("")+'<button class="btn block" data-go="area-'+a.area.toLowerCase()+'">Voltar para '+AN[a.area]+'</button></div>'}
+function pBonus(a){return '<div class="col" style="gap:12px"><p class="muted">O essencial de cada aula bônus ligada a este tema.</p>'+a.bonus.map(function(b){return '<section class="card bonus"><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p></section>'}).join("")+'<button class="btn block" data-go="esp-'+espId(a)+'">Voltar para '+esc(a.esp)+'</button></div>'}
 
 /* professor por IA */
 function openAsk(a){sheetEl.innerHTML='<div class="sheet" data-close="1"><div class="box a-'+a.area+'" role="dialog" aria-label="Perguntar ao professor"><div class="row"><h2 class="grow" style="font-size:22px">Perguntar ao professor</h2><button class="back" data-close="1">Fechar</button></div><p class="small muted">Tire uma dúvida sobre '+esc(a.t)+'. A resposta é gerada por IA na hora e não passou pela mesma revisão do restante do conteúdo. Confira na apostila antes de levar para a prova.</p><label class="small" for="duvida">Sua dúvida</label><textarea id="duvida" placeholder="Por exemplo: por que não se inicia insulina com potássio baixo?"></textarea><button class="btn pri block" id="enviar">Perguntar</button><div class="answer" id="resp" hidden></div></div></div>';
@@ -1014,8 +1038,8 @@ function salaCena(pick){var g='<rect class="wall w-consulta" width="360" height=
 
 /* ---------- render e eventos ---------- */
 function render(){var r=route(),h;
-  if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?BY[r.id].t+" · Pronto-socorro":"Pronto-socorro"}
+  if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else if(r.v==="esp")h=vEsp(r.e);else h=vInicio();
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro"}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
 document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;

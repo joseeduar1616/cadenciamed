@@ -2127,6 +2127,13 @@ A aba se chama **Pronto-socorro** no menu (o id continua `ativo`, e o endereço
 - **Voltar uma etapa** dentro do atendimento: o que já foi respondido fica
   travado, e refazer o caminho não conta o paciente duas vezes.
 - `juntaM` junta o plantão e os recordes do aparelho com os da conta.
+- **Por especialidade, sem entregar o tema.** O início mostra cada área com
+  as especialidades em botões (rota `#esp-<área>-<especialidade>`, de
+  `espId`). A área lista as especialidades, e a especialidade lista os
+  pacientes: nome, idade, a queixa e a ficha. O nome do tema e a semana não
+  aparecem nas listas nem no topo da aula, porque entregam o diagnóstico. O
+  tema aparece depois que o caso é atendido (`feito`), ou quando a pessoa
+  busca por ele. A aula abre no Atendimento.
 
 O `data.json` continua como chegou: os 90 casos são os de origem. Caso novo
 é conteúdo médico e só entra depois de revisado por médico.

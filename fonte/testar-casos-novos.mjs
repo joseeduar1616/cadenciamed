@@ -38,7 +38,9 @@ for (const a of AULAS) {
   try {
     await p.evaluate((x) => { window.location.hash = '#aula-' + x; }, a.id);
     await p.waitForSelector('[data-tab]');
-    if (!(await p.textContent('body')).includes(a.t)) throw new Error('título não aparece');
+    /* Antes do atendimento, o topo mostra o paciente, e não o tema. */
+    const topo = await p.textContent('.lhead h1');
+    if (!topo.includes(m.p.n) || topo.includes(a.t)) throw new Error('o topo entrega o tema antes do atendimento: ' + topo);
     for (const tab of await p.$$eval('[data-tab]', (xs) => xs.map((x) => x.dataset.tab))) {
       await p.locator(`[data-tab="${tab}"]`).first().click();
     }
@@ -62,6 +64,8 @@ for (const a of AULAS) {
     await p.waitForSelector('.result', { timeout: 6000 });
     const txt = await p.textContent('.licao');
     if (!txt.includes(m.licao.slice(0, 40))) throw new Error('a lição não aparece no resultado');
+    /* Depois do atendimento, o tema aparece. */
+    if (!(await p.textContent('.lhead h1')).includes(a.t)) throw new Error('o tema não aparece depois do atendimento');
     ok += 1;
   } catch (e) { falha(`${a.id}: ${String(e).split('\n')[0]}`); }
 }
