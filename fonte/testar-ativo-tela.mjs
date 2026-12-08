@@ -233,9 +233,29 @@ try {
     confere(gravacoes.length === 0 && banco.size === 0, 'sem login, nada é gravado no banco');
 
     const aviso = await a.pag.locator('[data-teste="aviso-ativo"]').textContent();
-    confere(/Conteúdo de revisão escrito com IA e revisado\./.test(aviso), 'o aviso aparece no rodapé da aba');
+    confere(/Conteúdo de revisão baseado nas diretrizes vigentes\./.test(aviso) && !/IA/.test(aviso), 'o aviso aparece no rodapé da aba, sem falar em IA');
     const caixa = await a.pag.locator('[data-teste="aba-ativo"] iframe').boundingBox();
     confere(!!caixa && caixa.height >= 560 && caixa.width >= 700, `o quadro ocupa a tela (${caixa && Math.round(caixa.width)}×${caixa && Math.round(caixa.height)})`);
+
+    /* Tela cheia: a moldura cobre a tela e o jogo não recarrega. */
+    await q.evaluate(() => { window.__mesmoJogo = 1; });
+    await a.pag.locator('[data-teste="ps-tela-cheia"]').click();
+    await a.pag.waitForTimeout(400);
+    const vp = a.pag.viewportSize();
+    const cheio = await a.pag.locator('[data-teste="aba-ativo"] iframe').boundingBox();
+    confere(!!cheio && cheio.width >= vp.width - 2 && cheio.height >= vp.height - 80,
+      `em tela cheia, o jogo ocupa a tela toda (${cheio && Math.round(cheio.width)}×${cheio && Math.round(cheio.height)} de ${vp.width}×${vp.height})`);
+    confere(await q.evaluate(() => window.__mesmoJogo === 1), 'entrar na tela cheia não recarrega o jogo');
+    await a.pag.locator('[data-teste="ps-tela-cheia"]').click();
+    await a.pag.waitForTimeout(400);
+    const volta = await a.pag.locator('[data-teste="aba-ativo"] iframe').boundingBox();
+    confere(!!volta && Math.abs(volta.height - caixa.height) < 4 && await q.evaluate(() => window.__mesmoJogo === 1),
+      'sair da tela cheia volta ao tamanho de antes, com o mesmo jogo');
+    await a.pag.locator('[data-teste="ps-tela-cheia"]').click();
+    await a.pag.waitForTimeout(300);
+    await a.pag.keyboard.press('Escape');
+    await a.pag.waitForTimeout(400);
+    confere(await a.pag.locator('[data-teste="ps-palco"][style*="fixed"]').count() === 0, 'o Esc sai da tela cheia');
 
     /* trocar o tema no Cadência troca no Ativo */
     const antes = await a.pag.evaluate(() => JSON.parse(localStorage.getItem('cadencia:v3')).theme);

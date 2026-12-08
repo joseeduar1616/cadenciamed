@@ -19,7 +19,7 @@
  * O conteúdo das aulas é arquivo estático: quem tiver o endereço abre.
  * Por isso a aba é de todos, e não promete uma trava que não existiria.
  */
-const AVISO_DO_ATIVO = "Conteúdo de revisão escrito com IA e revisado. Não é material oficial de nenhum curso preparatório.";
+const AVISO_DO_ATIVO = "Conteúdo de revisão baseado nas diretrizes vigentes. Não é material oficial de nenhum curso preparatório.";
 const TETO_PROGRESSO_ATIVO = 200000;
 const ROTA_PRONTO_SOCORRO = "/api/pronto-socorro";
 
@@ -98,7 +98,10 @@ function DestaqueDoProntoSocorro({ today, onAbrir }) {
 function AbaAtivo({ nuvem, tema, estreita }) {
   const quadro = useRef(null);
   const caixa = useRef(null);
+  const palco = useRef(null);
   const [pronto, setPronto] = useState(false);
+  const [cheia, setCheia] = useState(false);
+  const nativa = useRef(false);
   const [altura, setAltura] = useState(640);
   const deArquivo = typeof window !== "undefined" && window.location.protocol === "file:";
 
@@ -151,9 +154,82 @@ function AbaAtivo({ nuvem, tema, estreita }) {
     return () => { window.removeEventListener("resize", medir); if (olho) olho.disconnect(); };
   }, [estreita]);
 
+  /* Tela cheia. O quadro não sai do lugar: mudar o iframe de pai (um
+     portal, por exemplo) recarregaria o jogo e perderia o atendimento em
+     andamento. Quem cresce é a moldura em volta dele, que pede a tela cheia
+     do navegador quando ele deixa. No iPhone, que não deixa, a moldura cobre
+     a página. Sair pelo Esc do navegador também sai daqui. */
+  const entrarNaTelaCheia = () => {
+    setCheia(true);
+    try {
+      const el = palco.current;
+      const pedir = el && (el.requestFullscreen || el.webkitRequestFullscreen);
+      if (pedir && !document.fullscreenElement) {
+        const r = pedir.call(el);
+        if (r && r.then) r.then(() => { nativa.current = true; }, () => { nativa.current = false; });
+        else nativa.current = true;
+      }
+    } catch (e) { /* sem suporte: fica a tela cheia da página */ }
+  };
+  const sairDaTelaCheia = () => {
+    setCheia(false);
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const r = document.exitFullscreen();
+        if (r && r.catch) r.catch(() => {});
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) { /* segue */ }
+    nativa.current = false;
+  };
+  useEffect(() => {
+    if (!cheia) return undefined;
+    const saiu = () => {
+      if (nativa.current && !document.fullscreenElement && !document.webkitFullscreenElement) { nativa.current = false; setCheia(false); }
+    };
+    const esc = (e) => { if (e.key === "Escape") sairDaTelaCheia(); };
+    let janela = null;
+    try { janela = quadro.current && quadro.current.contentWindow; } catch (e) { janela = null; }
+    document.addEventListener("fullscreenchange", saiu);
+    document.addEventListener("webkitfullscreenchange", saiu);
+    window.addEventListener("keydown", esc);
+    try { if (janela) janela.addEventListener("keydown", esc); } catch (e) { /* outra origem */ }
+    const rolagem = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("fullscreenchange", saiu);
+      document.removeEventListener("webkitfullscreenchange", saiu);
+      window.removeEventListener("keydown", esc);
+      try { if (janela) janela.removeEventListener("keydown", esc); } catch (e) { /* idem */ }
+      document.body.style.overflow = rolagem;
+    };
+  }, [cheia]);
+
+  const botaoTelaCheia = (
+    <button type="button" data-teste="ps-tela-cheia" onClick={cheia ? sairDaTelaCheia : entrarNaTelaCheia}
+      aria-label={cheia ? "Sair da tela cheia" : "Abrir o Pronto-socorro em tela cheia"}
+      style={{ height: 36, borderRadius: 99, padding: "0 14px", border: `1px solid ${T.line}`, background: T.card2, color: T.ink, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14, fontWeight: 600 }}>
+      {cheia ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+      {cheia ? "Sair da tela cheia" : "Tela cheia"}
+    </button>
+  );
+
   return (
     <div data-teste="aba-ativo">
-      <div ref={caixa} style={{
+      {deArquivo ? null : <div className="flex justify-end" style={{ marginBottom: 10 }}>{cheia ? null : botaoTelaCheia}</div>}
+      <div ref={palco} data-teste="ps-palco" style={cheia ? {
+        position: "fixed", inset: 0, zIndex: 95, display: "flex", flexDirection: "column",
+        background: tema === "light" ? "#EDF1EF" : "#0D1413",
+        paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)",
+      } : undefined}>
+      {cheia ? (
+        <div className="flex items-center justify-between gap-3" style={{ padding: "8px 12px", borderBottom: `1px solid ${T.line}`, flexShrink: 0 }}>
+          <span style={{ fontWeight: 800, color: T.ink, fontSize: 15 }}>Pronto-socorro</span>
+          {botaoTelaCheia}
+        </div>
+      ) : null}
+      <div ref={caixa} style={cheia ? {
+        flex: 1, minHeight: 0, overflow: "hidden", background: tema === "light" ? "#EDF1EF" : "#0D1413",
+      } : {
         height: altura, borderRadius: 18, overflow: "hidden",
         border: `1px solid ${T.line}`, background: tema === "light" ? "#EDF1EF" : "#0D1413",
       }}>
@@ -166,6 +242,7 @@ function AbaAtivo({ nuvem, tema, estreita }) {
             onLoad={() => { pintar(); setPronto(true); }}
             style={{ display: "block", width: "100%", height: "100%", border: 0, opacity: pronto ? 1 : 0, transition: "opacity .2s" }} />
         )}
+      </div>
       </div>
       <div data-teste="aviso-ativo" className="text-center" style={{ marginTop: 12 }}>
         <Mini style={{ lineHeight: 1.6 }}>{AVISO_DO_ATIVO}</Mini>
