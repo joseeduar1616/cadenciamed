@@ -2155,9 +2155,11 @@ O `testar-casos-novos.mjs` abre cada aula nova no navegador, passa por todas
 as abas, atende o caso inteiro com as respostas certas e confere a lição do
 fim.
 
-**Publicação.** O `publicar.py` só copia o que está na lista `ATIVO`. O
-`casos-novos.json` só entra nela depois da revisão médica. Ao publicar, troque
-também o número de casos em `worker/api/_site.js`.
+**Publicação.** O `publicar.py` copia o que está na lista `ATIVO`, que já
+inclui o `casos-novos.json`: as 200 aulas foram publicadas com a aprovação do
+dono do site. Aula nova que vier depois segue a mesma regra: só entra depois
+de revisada por médico. Para quem usa o site, o texto do assistente
+(`worker/api/_site.js`) fala em "mais de 250 casos", sem o número exato.
 
 ## Painel de desempenho
 

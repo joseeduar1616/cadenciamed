@@ -108,9 +108,9 @@ for f in ARQUIVOS:
 shutil.copytree('comecar', os.path.join(DESTINO, 'comecar'))
 total += sum(os.path.getsize(os.path.join('comecar', f)) for f in os.listdir('comecar'))
 
-# O Estudo ativo (aba Ativo): página única e o arquivo das aulas, servidos
+# O Estudo ativo (aba Ativo): página única e os arquivos das aulas, servidos
 # como estão em /ativo/. A aba os mostra num quadro de mesma origem.
-ATIVO = ['index.html', 'data.json']
+ATIVO = ['index.html', 'data.json', 'casos-novos.json']
 faltando = [f for f in ATIVO if not os.path.exists(os.path.join('ativo', f))]
 if faltando:
     raise SystemExit('faltam arquivos do Ativo: ' + ', '.join(faltando))
