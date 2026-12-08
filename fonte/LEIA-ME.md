@@ -2134,6 +2134,13 @@ A aba se chama **Pronto-socorro** no menu (o id continua `ativo`, e o endereço
   aparecem nas listas nem no topo da aula, porque entregam o diagnóstico. O
   tema aparece depois que o caso é atendido (`feito`), ou quando a pessoa
   busca por ele. A aula abre no Atendimento.
+- **Resumo do caso** (`resumo()`): da anamnese ao desfecho, cada etapa mostra
+  a queixa, um monitor compacto com os sinais vitais e o prontuário do que já
+  foi feito, separado em anamnese, exame físico, exames e hipótese. O monitor
+  grande tem a curva da oximetria e o aviso de alarme quando há sinal
+  alterado, e o monitor da parede fica vermelho. Cada exame ganha um ícone
+  pelo nome (`tipoExame`): traçado, imagem, ultrassom, sangue, urina,
+  endoscopia, punção ou prancheta.
 - **Ranking com apelido** (`cartaoRanking`, na tela inicial do jogo). Só entra
   quem escolhe um apelido, e o ranking mostra só o apelido, os pontos, as
   estrelas e os casos atendidos. Quem faz tudo é o servidor,

@@ -46,6 +46,11 @@ for (const a of AULAS) {
     }
     await p.locator('[data-tab="atendimento"]').first().click();
     await p.locator('[data-sim="start"]').click();
+    const temResumo = async (etapa) => {
+      const r = await p.textContent('.resumo');
+      if (!r || !r.includes(m.fala.slice(0, 30))) throw new Error('o resumo do caso não aparece na etapa ' + etapa);
+    };
+    await temResumo('anamnese');
     for (const i of m.h.map((x, k) => (x[2] ? k : -1)).filter((k) => k >= 0)) await p.locator(`[data-hq="${i}"]`).click();
     await p.locator('[data-sim="next"]').click();
     if (m.ex) {
@@ -59,6 +64,8 @@ for (const a of AULAS) {
     await p.locator('[data-sim="next"]').click();
     await p.locator(`[data-sq="dx"][data-o="${m.dx[2]}"]`).click();
     await p.locator('[data-sim="next"]').click();
+    await temResumo('conduta');
+    if (!(await p.textContent('.resumo')).includes(m.dx[1][m.dx[2]])) throw new Error('a hipótese escolhida não entra no prontuário');
     await p.locator(`[data-sq="cd"][data-o="${m.cd[2]}"]`).click();
     await p.locator('[data-sim="next"]').click();
     await p.waitForSelector('.result', { timeout: 6000 });
