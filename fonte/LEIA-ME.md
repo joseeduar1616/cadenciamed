@@ -2133,6 +2133,32 @@ O `data.json` continua como chegou: os 90 casos são os de origem. Caso novo
 
 Para atualizar as aulas: trocar `fonte/ativo/data.json` e montar de novo.
 
+### Aulas novas (`casos-novos.json`)
+
+As aulas novas ficam fora do `data.json`, para ele continuar igual ao de
+origem. Moram em `fonte/casos-novos/`:
+
+- `temario.txt`: uma linha por aula (`id|área|especialidade|semana|título|caso`).
+  São 200, pensadas para cobrir o que faltava do conteúdo da residência.
+- `lote-NN.json`: as aulas, no mesmo formato do `data.json`, cinco por arquivo.
+- `montar.py`: confere o formato de cada aula (cartões, quiz, jogos, caso
+  clínico, travessão, ponto e vírgula), troca a posição da alternativa certa
+  de um jeito fixo para não ficar sempre na mesma letra e grava
+  `fonte/ativo/casos-novos.json`. Com `--conferir`, só confere.
+- `revisao.md`: lista para o médico revisar, com o diagnóstico, a conduta
+  certa e a lição de cada caso.
+
+O `index.html` busca `casos-novos.json` junto com o `data.json` e soma os
+dois. Se o arquivo não existir, o jogo segue só com os 90.
+
+O `testar-casos-novos.mjs` abre cada aula nova no navegador, passa por todas
+as abas, atende o caso inteiro com as respostas certas e confere a lição do
+fim.
+
+**Publicação.** O `publicar.py` só copia o que está na lista `ATIVO`. O
+`casos-novos.json` só entra nela depois da revisão médica. Ao publicar, troque
+também o número de casos em `worker/api/_site.js`.
+
 ## Painel de desempenho
 
 O topo da aba **Desempenho** (`parte44.jsx`) é um painel: quatro números com a

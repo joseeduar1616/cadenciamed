@@ -36,6 +36,8 @@ npx esbuild main.jsx --bundle --minify --format=iife --loader:.jsx=jsx \
 echo "── css e html ──────────────────────────────────────"
 python3 gerar_css.py
 python3 montar.py
+# aulas novas do Pronto-socorro: confere e grava ativo/casos-novos.json
+python3 casos-novos/montar.py
 
 if [ "${1:-}" != "--sem-teste" ]; then
   python3 extrair_leitor.py

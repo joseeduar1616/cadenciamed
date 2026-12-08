@@ -1,0 +1,201 @@
+# id | área | especialidade | semana | título | caso (diagnóstico do caso)
+cm48|CM|Cardiologia|30|Síndrome Coronariana Aguda sem Supra de ST|IAM sem supra de alto risco
+cm49|CM|Cardiologia|30|IAM com Supra de ST: Reperfusão|IAM anterior longe da hemodinâmica, trombólise
+cm50|CM|Cardiologia|30|Complicações Mecânicas do Infarto|ruptura de músculo papilar
+cm51|CM|Cardiologia|26|Fibrilação Atrial: Anticoagulação e Controle|FA estável com CHA2DS2-VASc alto
+cm52|CM|Cardiologia|28|Pericardite Aguda e Tamponamento|tamponamento cardíaco
+cm53|CM|Cardiologia|29|Hipertensão Arterial: Diagnóstico e Tratamento|HAS estágio 2 sem tratamento
+cm54|CM|Cardiologia|28|Insuficiência Cardíaca Crônica: Tratamento|ICFEr ambulatorial
+cm55|CM|Cardiologia|30|Dislipidemia e Risco Cardiovascular|LDL alto em diabético
+cm56|CM|Emergência|40|Sepse e Choque Séptico|choque séptico de foco urinário
+cm57|CM|Emergência|40|Anafilaxia|anafilaxia por picada de abelha
+cm58|CM|Emergência|40|Intoxicação por Paracetamol|ingestão intencional de paracetamol
+cm59|CM|Emergência|40|Intoxicação por Organofosforado|síndrome colinérgica
+cm60|CM|Emergência|40|Acidentes por Animais Peçonhentos|acidente botrópico moderado
+cm61|CM|Emergência|40|Síndrome de Abstinência Alcoólica|abstinência com delirium tremens
+cm62|CM|Pneumologia|35|Crise de Asma no Pronto-socorro|crise grave
+cm63|CM|Pneumologia|35|Exacerbação da DPOC|exacerbação com acidose respiratória
+cm64|CM|Pneumologia|37|Derrame Pleural|empiema
+cm65|CM|Pneumologia|36|Tromboembolismo Pulmonar|TEP de alto risco
+cm66|CM|Pneumologia|36|Nódulo Pulmonar|nódulo sólido em tabagista
+cm67|CM|Pneumologia|36|Doenças Pulmonares Intersticiais e Sarcoidose|síndrome de Löfgren
+cm68|CM|Endocrinologia|34|Estado Hiperglicêmico Hiperosmolar|EHH em idoso
+cm69|CM|Endocrinologia|34|Hipoglicemia|hipoglicemia por sulfonilureia
+cm70|CM|Endocrinologia|34|Tratamento do Diabetes Tipo 2|DM2 com doença cardiovascular
+cm71|CM|Endocrinologia|32|Hipotireoidismo e Coma Mixedematoso|coma mixedematoso
+cm72|CM|Endocrinologia|32|Tireoidites|tireoidite subaguda
+cm73|CM|Endocrinologia|33|Hipercalcemia e Hiperparatireoidismo|hiperparatireoidismo primário
+cm74|CM|Endocrinologia|33|Síndrome de Cushing|Cushing por adenoma hipofisário
+cm75|CM|Endocrinologia|33|Insuficiência Adrenal|crise adrenal
+cm76|CM|Nefrologia|4|Hipercalemia|hipercalemia com alteração no ECG
+cm77|CM|Nefrologia|5|Doença Renal Crônica e Diálise|uremia com indicação de diálise
+cm78|CM|Nefrologia|5|Rabdomiólise|rabdomiólise por esforço
+cm79|CM|Nefrologia|4|Hipernatremia|hipernatremia em idosa
+cm80|CM|Gastroenterologia|20|Hemorragia Digestiva Alta não Varicosa|úlcera péptica sangrante
+cm81|CM|Gastroenterologia|19|Doença do Refluxo Gastroesofágico|esôfago de Barrett
+cm82|CM|Gastroenterologia|20|Doença Inflamatória Intestinal|retocolite ulcerativa grave
+cm83|CM|Hepatologia|24|Doença Hepática Gordurosa|esteatose metabólica
+cm84|CM|Hepatologia|24|Hepatite Alcoólica|hepatite alcoólica grave
+cm85|CM|Hepatologia|25|Encefalopatia Hepática|encefalopatia precipitada por constipação e infecção
+cm86|CM|Hepatologia|25|Carcinoma Hepatocelular|CHC em cirrótico
+cm87|CM|Hematologia|18|Púrpura Trombocitopênica Imune|PTI do adulto com sangramento
+cm88|CM|Hematologia|18|Microangiopatias Trombóticas: PTT e SHU|PTT
+cm89|CM|Hematologia|18|Trombose Venosa Profunda|TVP proximal
+cm90|CM|Hematologia|17|Hemoterapia e Reações Transfusionais|reação hemolítica aguda
+cm91|CM|Hematologia|16|Neutropenia Febril|neutropenia febril pós-quimioterapia
+cm92|CM|Hematologia|16|Síndrome de Lise Tumoral|lise tumoral
+cm93|CM|Infectologia|40|Leptospirose|doença de Weil
+cm94|CM|Infectologia|40|Malária|malária por P. vivax
+cm95|CM|Infectologia|38|HIV: Diagnóstico e Início da TARV|HIV recém-diagnosticado
+cm96|CM|Infectologia|38|Profilaxia Pós-Exposição ao HIV|exposição sexual de risco
+cm97|CM|Infectologia|38|Neurotoxoplasmose e Criptococose|neurotoxoplasmose
+cm98|CM|Infectologia|40|Leishmaniose Visceral|calazar
+cm99|CM|Infectologia|40|Doença de Chagas|Chagas aguda por transmissão oral
+cm100|CM|Neurologia|41|Estado de Mal Epiléptico|estado de mal convulsivo
+cm101|CM|Neurologia|42|Miastenia Gravis|crise miastênica
+cm102|CM|Neurologia|42|Esclerose Múltipla|neurite óptica e surto
+cm103|CM|Neurologia|41|Vertigem|VPPB
+cm104|CM|Psiquiatria|43|Primeiro Episódio Psicótico|esquizofrenia
+cm105|CM|Psiquiatria|43|Transtorno Bipolar|episódio maníaco
+cm106|CM|Psiquiatria|43|Transtornos de Ansiedade e Pânico|transtorno de pânico
+cm107|CM|Psiquiatria|43|Risco de Suicídio|tentativa de suicídio
+cm108|CM|Reumatologia|10|Gota|crise de gota
+cm109|CM|Reumatologia|12|Arterite de Células Gigantes|arterite temporal
+cm110|CM|Reumatologia|12|Esclerose Sistêmica|crise renal esclerodérmica
+cm111|CM|Dermatologia|45|Câncer de Pele|melanoma
+cm112|CM|Dermatologia|45|Farmacodermias Graves|necrólise epidérmica tóxica
+cm113|CM|Geriatria|42|Delirium|delirium hipoativo por infecção
+cr13|CIR|Trauma e Queimaduras|3|Via Aérea no Trauma|via aérea cirúrgica
+cr14|CIR|Trauma e Queimaduras|3|Hemotórax Maciço|hemotórax maciço
+cr15|CIR|Trauma e Queimaduras|3|Trauma Esplênico|lesão esplênica em paciente estável
+cr16|CIR|Trauma e Queimaduras|3|Trauma Abdominal Penetrante|ferimento por arma de fogo
+cr17|CIR|Trauma e Queimaduras|3|Traumatismo Cranioencefálico|hematoma epidural
+cr18|CIR|Trauma e Queimaduras|3|Trauma de Uretra|lesão de uretra posterior
+cr19|CIR|Cirurgia Geral|23|Colecistite Aguda|colecistite calculosa
+cr20|CIR|Cirurgia Geral|23|Coledocolitíase|coledocolitíase
+cr21|CIR|Cirurgia Geral|22|Diverticulite Aguda|diverticulite com abscesso
+cr22|CIR|Cirurgia Geral|21|Volvo de Sigmoide|volvo de sigmoide
+cr23|CIR|Cirurgia Geral|21|Isquemia Mesentérica Aguda|embolia mesentérica
+cr24|CIR|Cirurgia Geral|20|Úlcera Péptica Perfurada|úlcera perfurada
+cr25|CIR|Cirurgia Geral|18|Hérnia Encarcerada e Estrangulada|hérnia femoral estrangulada
+cr26|CIR|Cirurgia Oncológica|22|Câncer de Reto|adenocarcinoma de reto baixo
+cr27|CIR|Cirurgia Oncológica|20|Câncer Gástrico|adenocarcinoma gástrico
+cr28|CIR|Cirurgia Oncológica|23|Tumores Periampulares|câncer de cabeça de pâncreas
+cr29|CIR|Cirurgia Oncológica|32|Nódulo de Tireoide|carcinoma papilífero
+cr30|CIR|Cirurgia Geral|23|Colelitíase e Pólipo de Vesícula|pólipo de vesícula de 12 mm
+cr31|CIR|Coloproctologia|44|Doença Hemorroidária|hemorroidas internas grau III
+cr32|CIR|Coloproctologia|44|Fissura Anal|fissura anal crônica
+cr33|CIR|Cirurgia Vascular|44|Aneurisma de Aorta Abdominal|AAA roto
+cr34|CIR|Cirurgia Vascular|44|Doença Arterial Obstrutiva Periférica|claudicação intermitente
+cr35|CIR|Cirurgia Vascular|44|Doença Carotídea|estenose carotídea sintomática
+cr36|CIR|Cirurgia Vascular|44|Pé Diabético|pé diabético infectado
+cr37|CIR|Cirurgia Torácica|36|Pneumotórax Espontâneo|pneumotórax espontâneo primário
+cr38|CIR|Urologia|8|Cólica Renal|cálculo ureteral sem complicação
+cr39|CIR|Urologia|8|Escroto Agudo|torção testicular
+cr40|CIR|Urologia|8|Hiperplasia Prostática Benigna|HPB sintomática
+cr41|CIR|Urologia|8|Câncer de Bexiga|hematúria indolor em tabagista
+cr42|CIR|Cirurgia Pediátrica|13|Invaginação Intestinal|intussuscepção
+cr43|CIR|Cirurgia Pediátrica|13|Atresia de Vias Biliares|atresia biliar
+cr44|CIR|Cirurgia Pediátrica|13|Criptorquidia|testículo não palpável
+cr45|CIR|Ortopedia|46|Fratura Exposta|fratura exposta de tíbia
+cr46|CIR|Ortopedia|46|Síndrome Compartimental|síndrome compartimental aguda
+cr47|CIR|Ortopedia|46|Fratura do Colo do Fêmur|fratura desviada em idosa
+cr48|CIR|Ortopedia|46|Epifisiólise Proximal do Fêmur|escorregamento epifisário
+cr49|CIR|Oftalmologia|43|Trauma Ocular Químico|queimadura por álcali
+cr50|CIR|Cirurgia Geral|17|Hipertermia Maligna|hipertermia maligna
+cr51|CIR|Cirurgia Geral|17|Infecção de Sítio Cirúrgico|infecção superficial de ferida
+cr52|CIR|Cirurgia Geral|18|Cirurgia Bariátrica|indicação de cirurgia bariátrica
+go14|GO|Obstetrícia|35|Eclâmpsia|eclâmpsia
+go15|GO|Obstetrícia|35|Síndrome HELLP|HELLP
+go16|GO|Obstetrícia|21|Descolamento Prematuro de Placenta|DPP com feto vivo
+go17|GO|Obstetrícia|21|Placenta Prévia|placenta prévia sangrando
+go18|GO|Obstetrícia|11|Rotura Prematura de Membranas|RPMO pré-termo
+go19|GO|Obstetrícia|11|Trabalho de Parto Prematuro|TPP com 30 semanas
+go20|GO|Obstetrícia|39|Hemorragia Pós-parto|atonia uterina
+go21|GO|Obstetrícia|22|Doença Trofoblástica Gestacional|mola hidatiforme completa
+go22|GO|Obstetrícia|21|Abortamento|aborto infectado
+go23|GO|Obstetrícia|4|Infecção Urinária na Gestação|pielonefrite na gestação
+go24|GO|Obstetrícia|4|Sífilis na Gestação|sífilis latente na gestante
+go25|GO|Obstetrícia|4|HIV na Gestação|gestante com HIV e carga viral alta
+go26|GO|Obstetrícia|4|Toxoplasmose na Gestação|soroconversão para toxoplasmose
+go27|GO|Obstetrícia|11|Indução do Parto e Gestação Prolongada|41 semanas com colo desfavorável
+go28|GO|Obstetrícia|39|Cardiotocografia|desacelerações tardias
+go29|GO|Obstetrícia|11|Distocia de Ombro|distocia de ombro
+go30|GO|Obstetrícia|35|Colestase Intra-hepática da Gestação|colestase gestacional
+go31|GO|Obstetrícia|35|Gestação Gemelar|síndrome de transfusão feto-fetal
+go32|GO|Obstetrícia|11|Estreptococo do Grupo B|profilaxia intraparto
+go33|GO|Obstetrícia|39|Mastite Puerperal|mastite lactacional
+go34|GO|Ginecologia|40|Vulvovaginites|vaginose bacteriana
+go35|GO|Ginecologia|40|Doença Inflamatória Pélvica|DIP
+go36|GO|Ginecologia|28|Torção Anexial|torção de ovário
+go37|GO|Ginecologia|19|Endometriose|endometriose profunda
+go38|GO|Ginecologia|28|Câncer de Ovário|tumor epitelial de ovário
+go39|GO|Ginecologia|31|Câncer de Endométrio|sangramento pós-menopausa
+go40|GO|Ginecologia|31|Lesões Precursoras do Colo|HSIL na citologia
+go41|GO|Ginecologia|28|Nódulos Benignos da Mama|fibroadenoma
+go42|GO|Ginecologia|1|Anticoncepção de Emergência|relação desprotegida
+go43|GO|Ginecologia|40|Atendimento à Violência Sexual|violência sexual recente
+go44|GO|Ginecologia|2|Hiperprolactinemia|prolactinoma
+go45|GO|Ginecologia|25|Osteoporose na Pós-menopausa|fratura vertebral por fragilidade
+go46|GO|Ginecologia|19|Infertilidade Conjugal|investigação do casal
+go47|GO|Ginecologia|2|Amenorreia Primária|síndrome de Mayer-Rokitansky
+pe12|PED|Neonatologia|6|Icterícia Neonatal|icterícia com indicação de fototerapia
+pe13|PED|Neonatologia|6|Sepse Neonatal|sepse neonatal precoce
+pe14|PED|Neonatologia|6|Reanimação Neonatal|RN que não respira ao nascer
+pe15|PED|Neonatologia|6|Taquipneia Transitória do Recém-nascido|TTRN
+pe16|PED|Neonatologia|9|Hipoglicemia Neonatal|filho de mãe diabética
+pe17|PED|Neonatologia|9|Enterocolite Necrosante|ECN em prematuro
+pe18|PED|Neonatologia|9|Triagem Neonatal|hipotireoidismo congênito
+pe19|PED|Neonatologia|6|Síndrome de Aspiração de Mecônio|aspiração de mecônio
+pe20|PED|Infectologia e Pneumologia Pediátrica|34|Bronquiolite|bronquiolite viral
+pe21|PED|Infectologia e Pneumologia Pediátrica|33|Crupe Viral|laringotraqueíte
+pe22|PED|Infectologia e Pneumologia Pediátrica|34|Coqueluche|coqueluche no lactente
+pe23|PED|Infectologia e Pneumologia Pediátrica|33|Meningite Bacteriana na Infância|meningite pneumocócica
+pe24|PED|Infectologia e Pneumologia Pediátrica|33|Otite Média Aguda|OMA
+pe25|PED|Infectologia e Pneumologia Pediátrica|34|Asma na Infância|crise de asma moderada
+pe26|PED|Infectologia e Pneumologia Pediátrica|42|Doença de Kawasaki|Kawasaki
+pe27|PED|Infectologia e Pneumologia Pediátrica|33|Febre sem Sinais Localizatórios|lactente de 6 semanas com febre
+pe28|PED|Infectologia e Pneumologia Pediátrica|34|Tuberculose na Infância|TB pulmonar infantil
+pe29|PED|Gastroenterologia Pediátrica|30|Alergia à Proteína do Leite de Vaca|APLV
+pe30|PED|Gastroenterologia Pediátrica|30|Constipação Intestinal|constipação funcional
+pe31|PED|Gastroenterologia Pediátrica|30|Refluxo no Lactente|regurgitação fisiológica
+pe32|PED|Puericultura|26|Obesidade Infantil|obesidade com acantose
+pe33|PED|Puericultura|26|Anemia Ferropriva na Infância|anemia por leite de vaca
+pe34|PED|Nefrologia Pediátrica|36|Síndrome Nefrótica na Infância|doença por lesão mínima
+pe35|PED|Nefrologia Pediátrica|36|Síndrome Hemolítico-Urêmica|SHU típica
+pe36|PED|Emergências Pediátricas|34|Aspiração de Corpo Estranho|corpo estranho brônquico
+pe37|PED|Emergências Pediátricas|41|Crise Febril|crise febril simples
+pe38|PED|Emergências Pediátricas|15|Maus-tratos na Infância|trauma craniano abusivo
+pe39|PED|Emergências Pediátricas|34|Cetoacidose Diabética na Criança|CAD com edema cerebral
+pe40|PED|Emergências Pediátricas|34|Sepse na Criança|choque séptico pediátrico
+pe41|PED|Puericultura|15|Transtorno do Espectro Autista|sinais de alerta aos 18 meses
+pe42|PED|Puericultura|15|TDAH|TDAH em escolar
+pe43|PED|Hematologia e Oncologia Pediátrica|16|Leucemia Linfoide Aguda|LLA
+pe44|PED|Hematologia e Oncologia Pediátrica|16|Tumores Abdominais na Infância|tumor de Wilms
+pe45|PED|Hematologia e Oncologia Pediátrica|16|Anemia Falciforme na Criança|sequestro esplênico
+pe46|PED|Cardiologia Pediátrica|28|Cardiopatias Congênitas Cianóticas|crise hipoxêmica na tetralogia
+pe47|PED|Cardiologia Pediátrica|28|Cardiopatias Congênitas Acianóticas|CIV com insuficiência cardíaca
+pe48|PED|Endocrinologia Pediátrica|33|Hiperplasia Adrenal Congênita|crise perdedora de sal
+pe49|PED|Ortopedia Pediátrica|46|Displasia do Desenvolvimento do Quadril|DDQ
+pv08|PREV|Epidemiologia|8|Ensaio Clínico e NNT|ensaio clínico
+pv09|PREV|Epidemiologia|8|Estudo de Coorte|coorte e risco relativo
+pv10|PREV|Epidemiologia|8|Estudo Caso-controle|caso-controle e odds ratio
+pv11|PREV|Epidemiologia|10|Vieses e Confundimento|confundimento
+pv12|PREV|Epidemiologia|10|Níveis de Prevenção|prevenção quaternária
+pv13|PREV|Epidemiologia|10|Rastreamento|viés de tempo de antecipação
+pv14|PREV|Epidemiologia|10|Testes de Hipótese e Intervalo de Confiança|erro tipo II
+pv15|PREV|Epidemiologia|6|Indicadores de Saúde|mortalidade infantil
+pv16|PREV|Vigilância da Saúde|12|Investigação de Surto|surto de toxinfecção alimentar
+pv17|PREV|Vigilância da Saúde|27|Imunização do Adulto e da Gestante|vacinas na gestação
+pv18|PREV|Vigilância da Saúde|27|Profilaxia do Tétano em Ferimentos|ferimento sujo
+pv19|PREV|Vigilância da Saúde|37|Infecção Latente por Tuberculose|contato de tuberculose
+pv20|PREV|Vigilância da Saúde|45|Controle da Hanseníase|contatos de hanseníase
+pv21|PREV|SUS e Atenção Primária|32|Atributos da Atenção Primária|longitudinalidade
+pv22|PREV|SUS e Atenção Primária|32|Abordagem Familiar|ciclo de vida e genograma
+pv23|PREV|SUS e Atenção Primária|32|Cuidados Paliativos|paciente em fim de vida
+pv24|PREV|Saúde do Trabalhador e Ética|13|Acidente com Material Biológico|perfurocortante em profissional
+pv25|PREV|Saúde do Trabalhador e Ética|13|LER e DORT|tendinite ocupacional
+pv26|PREV|Saúde do Trabalhador e Ética|13|Declaração de Óbito|morte violenta
+pv27|PREV|Saúde do Trabalhador e Ética|13|Sigilo Médico|adolescente e sigilo
+pv28|PREV|Saúde do Trabalhador e Ética|13|Autonomia e Recusa de Tratamento|recusa de transfusão
+pv29|PREV|Epidemiologia|6|Transição Demográfica e Epidemiológica|pirâmide etária
