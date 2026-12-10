@@ -429,7 +429,7 @@ function parts(id){var p=P[id];if(!p)return{c:0,g:0,q:0,s:0,m:0,on:false};
   var c=p.c.filter(function(x){return x===1}).length/6,q=p.q.filter(function(x){return x===1}).length/3;
   var g=p.g.length?p.g.reduce(function(s,x){return s+(x||0)},0)/BY[id].jogos.length:0;
   var sim=p.s||0,on=p.c.some(Boolean)||p.q.some(Boolean)||p.g.some(Boolean)||sim>0;
-  return{c:c,g:g,q:q,s:sim,m:BY[id].sim?(c+g+q+sim)/4:(c+g+q)/3,on:on}}
+  return{c:c,g:g,q:q,s:sim,m:BY[id].extra?sim:BY[id].sim?(c+g+q+sim)/4:(c+g+q)/3,on:on}}
 function mast(id){return parts(id).m}
 function avg(list){return list.length?list.reduce(function(s,a){return s+mast(a.id)},0)/list.length:0}
 function save(){diaDeEstudo();persist()}
@@ -499,7 +499,7 @@ function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.i
   var h='<div class="wrap"><div class="brand"><b>Pronto-socorro</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
   h+=painelJogo()+cartaoPlantao()+salaDeEspera()+cartaoRanking();
   h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
-  h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das '+DATA.length+' aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
+  h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio dos '+DATA.length+' casos</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
   if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei · '+esc(L.esp)+'</span><br><b>'+esc(rotulo(L))+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
   h+='<input class="search" id="busca" type="search" placeholder="Buscar especialidade, tema ou paciente" value="'+esc(ui.q)+'" aria-label="Buscar especialidade, tema ou paciente">';
   h+='<div id="lista">'+listaInicio()+'</div>';
@@ -508,7 +508,7 @@ function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.i
 function listaInicio(){var q=norm(ui.q.trim());
   if(q){var res=DATA.filter(function(a){return norm(a.t+" "+a.esp+" "+(a.sim?a.sim.p.n:"")+" "+a.bonus.map(function(b){return b[0]}).join(" ")).indexOf(q)>=0});
     return res.length?'<div class="col">'+res.map(function(a){return lessonRow(a,true)}).join("")+'</div>':'<p class="muted">Nenhuma aula encontrada para essa busca.</p>'}
-  var h='<section class="card col"><div><h2 style="font-size:22px">Mapa das '+DATA.length+' aulas</h2><p class="small muted">Cada quadrado é uma aula. Toque para abrir.</p></div><div class="map">';
+  var h='<section class="card col"><div><h2 style="font-size:22px">Mapa dos '+DATA.length+' casos</h2><p class="small muted">Cada quadrado é uma aula. Toque para abrir.</p></div><div class="map">';
   AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k});
     h+='<div class="lane a-'+A.k+'"><header><b>'+A.n+'</b><span class="small muted">'+pct(avg(ls))+'%</span></header><div class="cells">'+
       ls.map(function(a){return '<button class="cell'+(a.mp[0]?" seen":"")+'" style="--m:'+mast(a.id).toFixed(2)+'" data-go="aula-'+a.id+'" title="'+esc(a.esp+": "+rotulo(a))+'" aria-label="'+esc(a.esp+", "+rotulo(a))+", "+pct(mast(a.id))+'% de domínio"></button>'}).join("")+'</div></div>'});
@@ -522,7 +522,7 @@ function especialidades(ls){var o=[],m={};ls.forEach(function(a){if(!m[a.esp]){m
 
 /* ---------- área ---------- */
 function vArea(k){var ls=DATA.filter(function(a){return a.area===k}),f=ui.filter;
-  var h='<div class="wrap a-'+k+'"><div><button class="back" data-go="inicio">‹ Início</button></div><section class="areahead"><div class="stripe"></div><div class="row"><div class="grow"><h1>'+AN[k]+'</h1><p class="muted">'+ls.length+' aulas, '+pct(avg(ls))+'% de domínio</p></div>'+ring(avg(ls),64,7)+'</div></section>';
+  var h='<div class="wrap a-'+k+'"><div><button class="back" data-go="inicio">‹ Início</button></div><section class="areahead"><div class="stripe"></div><div class="row"><div class="grow"><h1>'+AN[k]+'</h1><p class="muted">'+ls.length+' casos, '+pct(avg(ls))+'% de domínio</p></div>'+ring(avg(ls),64,7)+'</div></section>';
   h+='<section class="areas">';
   especialidades(ls).forEach(function(e){var it=e[1],at=it.filter(feito).length;
     h+='<button class="card area a-'+k+'" data-go="esp-'+espId(it[0])+'"><span class="bar"></span><span><h3>'+esc(e[0])+'</h3><span class="small muted">'+it.length+(it.length>1?' casos':' caso')+', '+at+(at===1?' atendido':' atendidos')+'</span><span class="meter" style="--m:'+avg(it).toFixed(3)+'"><i></i></span></span>'+ring(avg(it),52,6)+'</button>'});
@@ -538,11 +538,12 @@ function vEsp(e){var ls=DATA.filter(function(a){return espId(a)===e}),k=ls[0].ar
 function vAula(id){var a=BY[id],p=pr(id),pa=parts(id),t=ui.tab[id]||(BY[id].sim?"atendimento":"ideia");
   var tabs=[["ideia","Ideia",""],["cartoes","Cartões",p.c.filter(function(x){return x===1}).length+"/6"],["pratica","Prática",pct(pa.g)+"%"],["questoes","Questões",p.q.filter(function(x){return x===1}).length+"/3"]];
   if(a.sim)tabs.unshift(["atendimento","Atendimento",p.s?pct(p.s)+"%":""]);
+  if(a.extra){tabs=[tabs[0]];t="atendimento"}
   if(a.bonus.length)tabs.push(["bonus","Bônus",String(a.bonus.length)]);
   var h='<div class="wrap a-'+a.area+'"><div class="backrow"><button class="back" data-go="esp-'+espId(a)+'">‹ '+esc(a.esp)+'</button><button class="back" data-go="inicio">Plantão ›</button></div>';
   h+='<section class="lhead row"><div class="grow col" style="gap:6px"><span class="eyebrow">'+esc(AN[a.area]+' · '+a.esp)+'</span><h1>'+esc(rotulo(a))+'</h1>'+(a.sim&&feito(a)?'<span class="small muted">'+esc(quem(a))+'</span>':'')+'</div>'+ring(pa.m,60,7)+'</section>';
   h+='<nav class="tabs" role="tablist">'+tabs.map(function(x){return '<button class="tab" role="tab" aria-selected="'+(t===x[0])+'" data-tab="'+x[0]+'">'+x[1]+(x[2]?' <small>'+x[2]+'</small>':'')+'</button>'}).join("")+'</nav>';
-  h+='<div id="pane">'+pane(a,t)+'</div></div>';
+  h+='<div id="pane">'+pane(a,t)+'</div>'+(a.extra&&BY[a.de]&&feito(a)?'<button class="btn block" data-go="aula-'+a.de+'" style="margin-top:14px">Estudar o tema: '+esc(BY[a.de].t)+'</button>':'')+'</div>';
   if(askFn)h+='<button class="fab" data-ask="1">Perguntar ao professor</button>';
   return h}
 function pane(a,t){if(t==="atendimento")return pSim(a);if(t==="cartoes")return pCards(a);if(t==="pratica")return pPratica(a);if(t==="questoes")return pQuiz(a);if(t==="bonus")return pBonus(a);return pIdeia(a)}
@@ -622,7 +623,7 @@ function gOrdem(a,gi,g,s){var done=s.ok!==null,h="",n=g.i.length;
     var ok=done?x===k:null;return '<button class="slot'+(ok===true?" ok":ok===false?" no":"")+'" data-unseq="'+k+'"'+(done?" disabled":"")+'><span>'+esc(g.i[x][0])+(done&&!ok?'<br><span class="small" style="color:var(--bad)">Aqui entra: '+esc(g.i[k][0])+'</span>':'')+(done?'<br><span class="small muted">'+esc(g.i[k][1])+'</span>':'')+'</span></button>'}).join("")+'</div>';
   if(!done&&s.pool.length)h+='<div class="col" style="gap:8px"><span class="eyebrow">Passos disponíveis</span><div class="pool">'+s.pool.map(function(x){return '<button class="opt" data-seq="'+x+'">'+esc(g.i[x][0])+'</button>'}).join("")+'</div></div>';
   if(!done&&!s.pool.length)h+='<button class="btn pri block" data-g="check">Chamar o professor</button>';
-  if(done)h+=again(s.seq.some(function(x,k){return x!==k}),a).replace('data-g="retry"','data-g="reset"').replace("Refazer os que errei","Tentar de novo").replace('<button class="btn" data-g="reset">Recomeçar</button>','<button class="btn" data-tab="questoes">Ir para as questões</button>');
+  if(done)h+=again(s.seq.some(function(x,k){return x!==k}),a).replace('data-g="retry"','data-g="reset"').replace("Refazer os que errei","Tentar de novo").replace('<button class="btn" data-g="reset">Recomeçar</button>',''+(a.extra?(BY[a.de]?'<button class="btn" data-go="aula-'+a.de+'">Estudar o tema</button>':''):'<button class="btn" data-tab="questoes">Ir para as questões</button>')+'');
   return h}
 function gCaso(a,gi,g,s){var h='<section class="card scenario"><span class="eyebrow">Cenário</span><p style="margin-top:6px">'+esc(g.q)+'</p></section>';
   g.e.forEach(function(e,k){if(k>s.step)return;var ans=s.ans[k];
@@ -847,7 +848,7 @@ function pSim(a){var m=a.sim;if(!m)return '<p class="muted">Esta aula ainda não
     var pp=pl(),ix=pp.ids.indexOf(a.id),fechou=plFechado();
     if(ui.subiu){h+='<section class="card soft"><span class="eyebrow">Novo nível</span><p style="margin-top:6px;font-size:18px">Você subiu para <b>'+esc(ui.subiu)+'</b>.</p></section>';ui.subiu=null}
     if(ix>=0)h+='<section class="card shift"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Plantão: '+pp.ids.length+' de '+metaPl()+' pacientes</b><span class="small muted">+'+pp.pts[ix]+' pontos neste caso</span></div><div class="bar"><i style="width:'+Math.round(pp.ids.length*100/metaPl())+'%"></i></div>'+(fechou&&!pp.fim?'<p class="muted">Era o último paciente. Plantão fechado.</p>':'')+'</section>';
-    h+=(fechou&&!pp.fim&&ix>=0?'<button class="btn pri block" data-go="inicio">Ver o fim do plantão</button>':'<button class="btn pri block" data-sim="outro">Atender o próximo paciente</button>')+'<div class="two"><button class="btn" data-sim="reset">Atender de novo</button><button class="btn" data-tab="questoes">Ir para as questões</button></div>';
+    h+=(fechou&&!pp.fim&&ix>=0?'<button class="btn pri block" data-go="inicio">Ver o fim do plantão</button>':'<button class="btn pri block" data-sim="outro">Atender o próximo paciente</button>')+'<div class="two"><button class="btn" data-sim="reset">Atender de novo</button>'+(a.extra?(BY[a.de]?'<button class="btn" data-go="aula-'+a.de+'">Estudar o tema</button>':''):'<button class="btn" data-tab="questoes">Ir para as questões</button>')+'</div>';
     if(askFn)h+='<button class="btn block" data-chat="1">Conversar livremente com o paciente (IA)</button>'}
   return h+'</div>'}
 function proximoPaciente(skip){var dp=proximoDoPlantao(skip);if(dp&&!plFechado())return dp;var c=DATA.filter(function(a){return a.sim&&a.id!==skip}),n=c.filter(function(a){return !(P[a.id]&&P[a.id].s)}),v=n.filter(function(a){return a.mp[0]}),pool=v.length?v:n.length?n:c;
@@ -1229,7 +1230,10 @@ window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
 function start(snap){loadLocal();if(snap&&snap.P)merge(snap.P);
   /* data.json é o conteúdo original. casos-novos.json traz as aulas novas, num arquivo separado. */
   var novos=fetch("casos-novos.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
-  fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){return novos.then(function(n){return d.concat(n)})}).then(function(d){
+  /* casos-extras.json: pacientes a mais, só com o atendimento, ligados a uma aula (de) */
+  var extras=fetch("casos-extras.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
+  fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){return Promise.all([novos,extras]).then(function(v){
+      return d.concat(v[0],v[1].map(function(x){return{id:x.id,area:x.area,esp:x.esp,sem:0,t:x.t,mp:[0,"",""],ideia:"",cards:[],quiz:[],bonus:[],jogos:[],sim:x.sim,extra:true,de:x.de}}))})}).then(function(d){
     DATA=d;d.forEach(function(a){if(PUB)a.mp=[0,"",""];BY[a.id]=a});Object.keys(P).forEach(function(id){if(!BY[id])delete P[id];else pr(id)});
     render();initCloud()}).catch(function(){app.innerHTML='<div class="wrap"><section class="card"><h2>Não foi possível carregar as aulas</h2><p class="muted" style="margin-top:8px">O arquivo de conteúdo não abriu. Recarregue a página.'+(PUB?'':' Se continuar, avise o Claude nesta conversa.')+'</p></section></div>'})}
 var hot=window.claude&&window.claude.hot;

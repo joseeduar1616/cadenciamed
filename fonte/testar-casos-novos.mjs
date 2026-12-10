@@ -10,8 +10,11 @@ import path from 'node:path';
 const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), 'ativo');
 const NOVAS = JSON.parse(fs.readFileSync(path.join(DIR, 'casos-novos.json'), 'utf-8'));
 const ORIGINAL = JSON.parse(fs.readFileSync(path.join(DIR, 'data.json'), 'utf-8'));
+/* os casos extras (só atendimento) entram no mesmo teste */
+const EXTRAS = fs.existsSync(path.join(DIR, 'casos-extras.json')) ? JSON.parse(fs.readFileSync(path.join(DIR, 'casos-extras.json'), 'utf-8')) : [];
 const pedidas = process.argv.slice(2);
-const AULAS = pedidas.length ? NOVAS.filter((a) => pedidas.includes(a.id)) : NOVAS;
+const TODAS = NOVAS.concat(EXTRAS);
+const AULAS = pedidas.length ? TODAS.filter((a) => pedidas.includes(a.id)) : TODAS;
 
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.json': 'application/json' };
 const srv = http.createServer((req, res) => {
@@ -30,8 +33,8 @@ const falha = (m) => { falhas += 1; console.log('FALHOU', m); };
 
 await p.goto(`http://127.0.0.1:${srv.address().port}/`);
 await p.waitForSelector('.brand');
-const total = ORIGINAL.length + NOVAS.length;
-if ((await p.textContent('body')).includes(`Domínio das ${total} aulas`)) ok += 1; else falha(`a entrada não mostra "Domínio das ${total} aulas"`);
+const total = ORIGINAL.length + NOVAS.length + EXTRAS.length;
+if ((await p.textContent('body')).includes(`Domínio dos ${total} casos`)) ok += 1; else falha(`a entrada não mostra "Domínio dos ${total} casos"`);
 
 for (const a of AULAS) {
   const m = a.sim;

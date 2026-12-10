@@ -1,0 +1,212 @@
+# Casos extras do Pronto-socorro: id|aula de origem (de)|área|especialidade|tema|diagnóstico do caso
+# Cada um é um paciente diferente do caso que a aula já tem. Nível de prova: distratores plausíveis.
+x001|cm01|CM|Nefrologia|Glomerulonefrite pós-estreptocócica|Glomerulonefrite difusa aguda pós-estreptocócica
+x002|cm02|CM|Nefrologia|Síndrome nefrótica no adulto|Nefropatia membranosa com trombose de veia renal
+x003|cm03|CM|Nefrologia|Hiponatremia grave sintomática|Hiponatremia hipotônica grave por polidipsia e tiazídico
+x004|cm04|CM|Nefrologia|Lesão renal aguda por contraste e AINE|Necrose tubular aguda
+x005|cm05|CM|Nefrologia|Alcalose metabólica|Alcalose metabólica por vômitos, responsiva a cloro
+x006|cm06|CM|Reumatologia|Artrite reumatoide|Artrite reumatoide inicial
+x007|cm07|CM|Reumatologia|Artrite séptica no adulto|Artrite séptica gonocócica
+x008|cm08|CM|Reumatologia|Síndrome antifosfolípide|Síndrome antifosfolípide
+x009|cm09|CM|Hematologia|Anemia megaloblástica|Deficiência de vitamina B12 por anemia perniciosa
+x010|cm10|CM|Hematologia|Anemia hemolítica autoimune|Anemia hemolítica autoimune por anticorpo quente
+x011|cm11|CM|Hematologia|Leucemia mieloide aguda|Leucemia promielocítica aguda com CIVD
+x012|cm12|CM|Hematologia|Mieloma múltiplo|Mieloma múltiplo
+x013|cm13|CM|Hematologia|CIVD|Coagulação intravascular disseminada por sepse
+x014|cm14|CM|Gastroenterologia|Acalasia|Acalasia
+x015|cm15|CM|Gastroenterologia|Câncer gástrico precoce e sinais de alarme|Dispepsia com sinais de alarme
+x016|cm16|CM|Gastroenterologia|Diarreia crônica|Síndrome do intestino irritável com predomínio de diarreia
+x017|cm17|CM|Gastroenterologia|Obstrução intestinal maligna|Obstrução de cólon por adenocarcinoma de sigmoide
+x018|cm18|CM|Gastroenterologia|Hemorragia digestiva baixa|Hemorragia diverticular
+x019|cm19|CM|Gastroenterologia|Icterícia obstrutiva|Colangiocarcinoma hilar
+x020|cm20|CM|Gastroenterologia|Pancreatite crônica|Pancreatite crônica alcoólica com insuficiência exócrina
+x021|cm21|CM|Hepatologia|Hepatite C crônica|Hepatite C crônica com fibrose avançada
+x022|cm22|CM|Hepatologia|Hemocromatose|Hemocromatose hereditária
+x023|cm23|CM|Hepatologia|Síndrome hepatorrenal|Síndrome hepatorrenal
+x024|cm24|CM|Cardiologia|Taquicardia supraventricular|Taquicardia por reentrada nodal estável
+x025|cm25|CM|Cardiologia|PCR em ritmo chocável|Fibrilação ventricular
+x026|cm26|CM|Cardiologia|Edema agudo de pulmão hipertensivo|Edema agudo de pulmão hipertensivo
+x027|cm27|CM|Cardiologia|Emergência hipertensiva|Encefalopatia hipertensiva
+x028|cm28|CM|Cardiologia|Estenose aórtica|Estenose aórtica grave sintomática
+x029|cm29|CM|Cardiologia|Angina estável|Angina estável
+x030|cm30|CM|Endocrinologia|Crise tireotóxica|Crise tireotóxica
+x031|cm31|CM|Endocrinologia|Hiperaldosteronismo primário|Hiperaldosteronismo primário
+x032|cm32|CM|Endocrinologia|Diabetes tipo 1 no adulto|Diabetes autoimune latente do adulto (LADA)
+x033|cm33|CM|Pneumologia|DPOC estável|DPOC grupo E pela GOLD
+x034|cm34|CM|Pneumologia|Síndrome da veia cava superior|Síndrome da veia cava superior por câncer de pulmão
+x035|cm35|CM|Pneumologia|Pneumonia aspirativa e abscesso|Abscesso pulmonar
+x036|cm36|CM|Pneumologia|Tuberculose pleural|Tuberculose pleural
+x037|cm37|CM|Infectologia|Criptococose no HIV|Meningite criptocócica com hipertensão intracraniana
+x038|cm38|CM|Infectologia|Esquistossomose|Esquistossomose hepatoesplênica
+x039|cm39|CM|Infectologia|Meningite bacteriana no adulto|Meningite meningocócica com meningococcemia
+x040|cm40|CM|Infectologia|Febre amarela|Febre amarela grave
+x041|cm41|CM|Neurologia|Cefaleia em salvas|Cefaleia em salvas
+x042|cm42|CM|Neurologia|AVE hemorrágico|Hemorragia intraparenquimatosa hipertensiva
+x043|cm43|CM|Neurologia|Doença de Parkinson|Doença de Parkinson
+x044|cm44|CM|Psiquiatria|Síndrome serotoninérgica|Síndrome serotoninérgica
+x045|cm45|CM|Psiquiatria|Síndrome neuroléptica maligna|Síndrome neuroléptica maligna
+x046|cm46|CM|Dermatologia|Hanseníase virchowiana e eritema nodoso|Eritema nodoso hansênico
+x047|cm47|CM|Dermatologia|Penfigoide bolhoso|Penfigoide bolhoso
+x048|cm48|CM|Cardiologia|Dor torácica de baixo risco|Dor torácica musculoesquelética com HEART baixo
+x049|cm49|CM|Cardiologia|Infarto e marcapasso|Infarto com supra e bloqueio de ramo esquerdo novo
+x050|cm50|CM|Cardiologia|Ruptura de septo interventricular|Comunicação interventricular pós-infarto
+x051|cm51|CM|Cardiologia|Flutter atrial|Flutter atrial típico
+x052|cm52|CM|Cardiologia|Pericardite constritiva|Pericardite constritiva
+x053|cm53|CM|Cardiologia|Hipertensão secundária|Estenose de artéria renal fibromuscular
+x054|cm54|CM|Cardiologia|Miocardiopatia hipertrófica|Cardiomiopatia hipertrófica obstrutiva
+x055|cm55|CM|Cardiologia|Hipertrigliceridemia grave|Hipertrigliceridemia grave com pancreatite
+x056|cm56|CM|Emergência|Infecção necrosante de partes moles|Fasceíte necrosante
+x057|cm57|CM|Emergência|Angioedema por IECA|Angioedema por bradicinina
+x058|cm58|CM|Emergência|Intoxicação por tricíclico|Intoxicação por antidepressivo tricíclico
+x059|cm59|CM|Emergência|Intoxicação por monóxido de carbono|Intoxicação por monóxido de carbono
+x060|cm60|CM|Emergência|Acidente escorpiônico|Escorpionismo grave
+x061|cm61|CM|Emergência|Intoxicação por benzodiazepínico e opioide|Intoxicação por opioide
+x062|cm62|CM|Pneumologia|Asma quase fatal|Crise de asma com sinais de risco de vida
+x063|cm63|CM|Pneumologia|Pneumotórax na DPOC|Pneumotórax espontâneo secundário
+x064|cm64|CM|Pneumologia|Derrame pleural maligno|Derrame pleural neoplásico recidivante
+x065|cm65|CM|Pneumologia|TEP na gestação e risco intermediário|TEP de risco intermediário-alto
+x066|cm66|CM|Pneumologia|Apneia obstrutiva do sono|Apneia obstrutiva do sono grave
+x067|cm67|CM|Pneumologia|Fibrose pulmonar idiopática|Fibrose pulmonar idiopática
+x068|cm68|CM|Endocrinologia|Cetoacidose euglicêmica|Cetoacidose euglicêmica por iSGLT2
+x069|cm69|CM|Endocrinologia|Insulinoma|Insulinoma
+x070|cm70|CM|Endocrinologia|Diabetes com doença renal|Doença renal do diabetes com albuminúria
+x071|cm71|CM|Endocrinologia|Hipotireoidismo subclínico|Hipotireoidismo subclínico
+x072|cm72|CM|Endocrinologia|Tireoidite pós-parto|Tireoidite pós-parto (fase tireotóxica)
+x073|cm73|CM|Endocrinologia|Hipercalcemia maligna|Hipercalcemia da malignidade
+x074|cm74|CM|Endocrinologia|Incidentaloma adrenal|Incidentaloma adrenal não funcionante
+x075|cm75|CM|Endocrinologia|Hipopituitarismo|Apoplexia hipofisária
+x076|cm76|CM|Nefrologia|Hipocalemia grave|Hipocalemia grave com paralisia
+x077|cm77|CM|Nefrologia|Indicações de diálise de urgência|Hipervolemia refratária com edema pulmonar na DRC
+x078|cm78|CM|Nefrologia|Nefrite intersticial aguda|Nefrite intersticial aguda por medicamento
+x079|cm79|CM|Nefrologia|Diabetes insípido|Diabetes insípido nefrogênico por lítio
+x080|cm113|CM|Geriatria|Quedas no idoso|Queda por hipotensão ortostática medicamentosa
+x081|cr13|CIR|Trauma e Queimaduras|Tórax instável e contusão pulmonar|Tórax instável
+x082|cr14|CIR|Trauma e Queimaduras|Tamponamento cardíaco no trauma|Tamponamento cardíaco traumático
+x083|cr15|CIR|Trauma e Queimaduras|Trauma hepático|Lesão hepática com instabilidade
+x084|cr16|CIR|Trauma e Queimaduras|Trauma por arma branca|Ferimento por arma branca em transição toracoabdominal
+x085|cr17|CIR|Trauma e Queimaduras|Hematoma subdural|Hematoma subdural agudo
+x086|cr18|CIR|Trauma e Queimaduras|Trauma raquimedular|Choque neurogênico por lesão medular cervical
+x087|cr03|CIR|Trauma e Queimaduras|Lesão inalatória|Queimadura de via aérea com lesão inalatória
+x088|cr19|CIR|Cirurgia Geral|Colecistite alitiásica|Colecistite aguda alitiásica
+x089|cr20|CIR|Cirurgia Geral|Pancreatite biliar|Pancreatite aguda biliar leve
+x090|cr21|CIR|Cirurgia Geral|Diverticulite não complicada|Diverticulite aguda não complicada
+x091|cr22|CIR|Cirurgia Geral|Síndrome de Ogilvie|Pseudo-obstrução colônica aguda
+x092|cr23|CIR|Cirurgia Geral|Colite isquêmica|Colite isquêmica
+x093|cr24|CIR|Cirurgia Geral|Síndrome de Boerhaave|Perfuração espontânea de esôfago
+x094|cr25|CIR|Cirurgia Geral|Hérnia umbilical encarcerada no cirrótico|Hérnia umbilical encarcerada em cirrótico com ascite
+x095|cr26|CIR|Cirurgia Oncológica|Câncer de cólon direito|Adenocarcinoma de cólon direito
+x096|cr27|CIR|Cirurgia Oncológica|GIST|Tumor estromal gastrointestinal gástrico
+x097|cr28|CIR|Cirurgia Oncológica|Neoplasia cística de pâncreas|IPMN de ducto principal
+x098|cr29|CIR|Cirurgia Oncológica|Carcinoma medular de tireoide|Carcinoma medular de tireoide com NEM 2A
+x099|cr30|CIR|Cirurgia Geral|Síndrome de Mirizzi|Síndrome de Mirizzi
+x100|cr31|CIR|Coloproctologia|Trombose hemorroidária|Trombose hemorroidária externa
+x101|cr32|CIR|Coloproctologia|Fístula anal|Fístula anal transesfincteriana
+x102|cr33|CIR|Cirurgia Vascular|Aneurisma de aorta assintomático|Aneurisma de aorta abdominal de 5,8 cm
+x103|cr34|CIR|Cirurgia Vascular|Isquemia crítica de membro|Isquemia crônica com ameaça ao membro
+x104|cr35|CIR|Cirurgia Vascular|Dissecção de aorta tipo B|Dissecção aguda de aorta tipo B não complicada
+x105|cr36|CIR|Cirurgia Vascular|Insuficiência venosa crônica|Úlcera venosa
+x106|cr37|CIR|Cirurgia Torácica|Empiema pleural|Empiema pleural em fase fibrinopurulenta
+x107|cr38|CIR|Urologia|Retenção urinária aguda|Retenção urinária aguda
+x108|cr39|CIR|Urologia|Epididimite|Orquiepididimite aguda
+x109|cr40|CIR|Urologia|Câncer de próstata|Adenocarcinoma de próstata de risco intermediário
+x110|cr41|CIR|Urologia|Câncer de rim|Carcinoma de células renais
+x111|cr42|CIR|Cirurgia Pediátrica|Má rotação com volvo|Volvo de intestino médio
+x112|cr43|CIR|Cirurgia Pediátrica|Doença de Hirschsprung|Doença de Hirschsprung
+x113|cr44|CIR|Cirurgia Pediátrica|Hérnia inguinal na criança|Hérnia inguinal encarcerada no lactente
+x114|cr07|CIR|Cirurgia Pediátrica|Apendicite na criança|Apendicite aguda perfurada na criança
+x115|cr45|CIR|Ortopedia|Luxação de ombro|Luxação anterior de ombro
+x116|cr46|CIR|Ortopedia|Fratura supracondiliana|Fratura supracondiliana do úmero com lesão vascular
+x117|cr47|CIR|Ortopedia|Fratura de rádio distal|Fratura de Colles
+x118|cr48|CIR|Ortopedia|Osteomielite na criança|Osteomielite hematogênica aguda
+x119|cr49|CIR|Oftalmologia|Descolamento de retina|Descolamento de retina regmatogênico
+x120|cr50|CIR|Cirurgia Geral|Deiscência e evisceração|Evisceração no pós-operatório
+x121|go14|GO|Obstetrícia|Pré-eclâmpsia com sinais de gravidade|Pré-eclâmpsia com sinais de gravidade
+x122|go15|GO|Obstetrícia|Hipertensão crônica na gestação|Hipertensão crônica com pré-eclâmpsia sobreposta
+x123|go16|GO|Obstetrícia|Rotura uterina|Rotura uterina
+x124|go17|GO|Obstetrícia|Vasa prévia|Vasa prévia rota
+x125|go18|GO|Obstetrícia|Corioamnionite|Corioamnionite
+x126|go19|GO|Obstetrícia|Colo curto|Colo curto assintomático no segundo trimestre
+x127|go20|GO|Obstetrícia|Retenção placentária e acretismo|Placenta acreta
+x128|go21|GO|Obstetrícia|Gravidez ectópica|Gravidez ectópica rota
+x129|go22|GO|Obstetrícia|Ameaça de abortamento|Ameaça de abortamento
+x130|go23|GO|Obstetrícia|Bacteriúria assintomática|Bacteriúria assintomática na gestação
+x131|go24|GO|Obstetrícia|Tratamento da sífilis na gestante|Reação de Jarisch-Herxheimer
+x132|go25|GO|Obstetrícia|Hepatite B na gestação|Gestante HBsAg positivo com carga viral alta
+x133|go26|GO|Obstetrícia|Diabetes pré-gestacional|Cetoacidose diabética na gestação
+x134|go27|GO|Obstetrícia|Restrição de crescimento fetal|Restrição de crescimento fetal com diástole zero
+x135|go28|GO|Obstetrícia|Partograma e parada de progressão|Parada secundária da dilatação
+x136|go29|GO|Obstetrícia|Apresentação pélvica|Apresentação pélvica a termo
+x137|go30|GO|Obstetrícia|Esteatose aguda da gestação|Esteatose hepática aguda da gestação
+x138|go31|GO|Obstetrícia|Aloimunização Rh|Aloimunização Rh com anemia fetal
+x139|go32|GO|Obstetrícia|Hemorragia pós-parto por laceração|Hemorragia pós-parto por laceração de trajeto
+x140|go33|GO|Obstetrícia|Depressão pós-parto|Depressão pós-parto
+x141|go34|GO|Ginecologia|Candidíase recorrente|Candidíase vulvovaginal recorrente
+x142|go35|GO|Ginecologia|Abscesso tubo-ovariano|Abscesso tubo-ovariano
+x143|go36|GO|Ginecologia|Cisto hemorrágico roto|Cisto de corpo lúteo hemorrágico roto
+x144|go37|GO|Ginecologia|Adenomiose|Adenomiose
+x145|go38|GO|Ginecologia|Massa anexial na pós-menopausa|Tumor de ovário suspeito de malignidade
+x146|go39|GO|Ginecologia|Sangramento pós-menopausa|Hiperplasia endometrial com atipia
+x147|go40|GO|Ginecologia|Rastreamento alterado do colo|ASC-US em mulher de 30 anos
+x148|go41|GO|Ginecologia|Derrame papilar|Papiloma intraductal
+x149|go42|GO|Ginecologia|Anticoncepção no puerpério|Lactante: progestágeno isolado ou DIU
+x150|go44|GO|Ginecologia|Hiperandrogenismo de início rápido|Tumor ovariano produtor de androgênio
+x151|go44|GO|Ginecologia|Amenorreia secundária|Insuficiência ovariana prematura
+x152|go45|GO|Ginecologia|Climatério|Síndrome do climatério com indicação de terapia hormonal
+x153|go46|GO|Ginecologia|Sangramento intermenstrual|Pólipo endometrial
+x154|go47|GO|Ginecologia|Prolapso genital|Prolapso uterino
+x155|go04|GO|Ginecologia|Incontinência de urgência|Bexiga hiperativa
+x156|pe12|PED|Neonatologia|Icterícia do leite materno|Icterícia do aleitamento materno insuficiente
+x157|pe13|PED|Neonatologia|Sepse neonatal tardia|Sepse neonatal tardia por cateter
+x158|pe14|PED|Neonatologia|Reanimação neonatal com massagem|Recém-nascido que precisa de massagem cardíaca
+x159|pe15|PED|Neonatologia|Canal arterial no prematuro|Persistência do canal arterial hemodinamicamente significativa
+x160|pe16|PED|Neonatologia|Policitemia neonatal|Policitemia neonatal sintomática
+x161|pe17|PED|Neonatologia|Atresia de esôfago|Atresia de esôfago com fístula distal
+x162|pe18|PED|Neonatologia|Fenilcetonúria|Fenilcetonúria
+x163|pe19|PED|Neonatologia|Hérnia diafragmática congênita|Hérnia diafragmática congênita
+x164|pe20|PED|Infectologia e Pneumologia Pediátrica|Pneumonia atípica|Pneumonia por Mycoplasma pneumoniae
+x165|pe21|PED|Infectologia e Pneumologia Pediátrica|Epiglotite|Epiglotite aguda
+x166|pe22|PED|Infectologia e Pneumologia Pediátrica|Varicela complicada|Varicela com infecção bacteriana secundária
+x167|pe23|PED|Infectologia e Pneumologia Pediátrica|Meningite viral|Meningite viral
+x168|pe24|PED|Infectologia e Pneumologia Pediátrica|Abscesso periamigdaliano|Abscesso periamigdaliano
+x169|pe25|PED|Infectologia e Pneumologia Pediátrica|Fibrose cística|Fibrose cística
+x170|pe26|PED|Infectologia e Pneumologia Pediátrica|Escarlatina|Escarlatina
+x171|pe10|PED|Nefrologia Pediátrica|Uropatia obstrutiva no menino|Válvula de uretra posterior
+x172|pe28|PED|Infectologia e Pneumologia Pediátrica|Mononucleose|Mononucleose infecciosa
+x173|pe29|PED|Gastroenterologia Pediátrica|Diarreia persistente|Intolerância à lactose secundária
+x174|pe30|PED|Gastroenterologia Pediátrica|Doença celíaca na criança|Doença celíaca
+x175|pe31|PED|Gastroenterologia Pediátrica|DRGE patológica no lactente|Doença do refluxo gastroesofágico com esofagite
+x176|pe32|PED|Puericultura|Baixa estatura|Baixa estatura familiar
+x177|pe33|PED|Puericultura|Calendário vacinal|Atualização do calendário vacinal
+x178|pe34|PED|Nefrologia Pediátrica|Glomerulonefrite na criança|Nefropatia por IgA
+x179|pe35|PED|Nefrologia Pediátrica|Púrpura de Henoch-Schönlein|Vasculite por IgA
+x180|pe36|PED|Emergências Pediátricas|Ingestão de bateria|Ingestão de bateria de lítio
+x181|pe37|PED|Emergências Pediátricas|Crise febril complexa e meningite|Crise febril complexa
+x182|pe38|PED|Emergências Pediátricas|Afogamento|Afogamento
+x183|pe39|PED|Emergências Pediátricas|Edema cerebral na cetoacidose|Edema cerebral na cetoacidose diabética
+x184|pe40|PED|Emergências Pediátricas|Choque hipovolêmico na criança|Choque hipovolêmico por desidratação
+x185|pe41|PED|Puericultura|Marcos do desenvolvimento|Atraso global do desenvolvimento
+x186|pe43|PED|Hematologia e Oncologia Pediátrica|Linfoma de Hodgkin no adolescente|Linfoma de Hodgkin
+x187|pe44|PED|Hematologia e Oncologia Pediátrica|Neuroblastoma|Neuroblastoma
+x188|pe46|PED|Cardiologia Pediátrica|Transposição das grandes artérias|Transposição das grandes artérias
+x189|pe47|PED|Cardiologia Pediátrica|Coarctação de aorta|Coarctação de aorta
+x190|pe49|PED|Ortopedia Pediátrica|Doença de Legg-Calvé-Perthes|Doença de Legg-Calvé-Perthes
+x191|pv08|PREV|Epidemiologia|Razão de verossimilhança|Razão de verossimilhança positiva
+x192|pv09|PREV|Epidemiologia|Curva ROC e ponto de corte|Escolha do ponto de corte na curva ROC
+x193|pv10|PREV|Epidemiologia|Estudo ecológico|Falácia ecológica
+x194|pv11|PREV|Epidemiologia|Viés de aferição|Viés de informação diferencial
+x195|pv12|PREV|Epidemiologia|Medidas de frequência|Incidência acumulada e densidade de incidência
+x196|pv13|PREV|Epidemiologia|Rastreamento do câncer de colo|Rastreamento do câncer de colo do útero
+x197|pv14|PREV|Epidemiologia|Metanálise|Heterogeneidade em metanálise
+x198|pv15|PREV|Epidemiologia|Mortalidade proporcional|Curva de Nelson de Moraes
+x199|pv16|PREV|Vigilância da Saúde|Vigilância do óbito materno|Óbito materno por causa obstétrica direta
+x200|pv17|PREV|Vigilância da Saúde|Profilaxia da raiva|Profilaxia pós-exposição da raiva
+x201|pv18|PREV|Vigilância da Saúde|Vigilância de arboviroses|Alerta de epidemia de dengue
+x202|pv19|PREV|Vigilância da Saúde|Contato de meningite|Quimioprofilaxia de contatos de doença meningocócica
+x203|pv20|PREV|Vigilância da Saúde|Esquema de tratamento da tuberculose|Abandono de tratamento da tuberculose
+x204|pv21|PREV|SUS e Atenção Primária|Princípios do SUS|Equidade
+x205|pv22|PREV|SUS e Atenção Primária|Método clínico centrado na pessoa|Método clínico centrado na pessoa
+x206|pv23|PREV|SUS e Atenção Primária|Financiamento e redes|Regulação do acesso pela atenção primária
+x207|pv24|PREV|Saúde do Trabalhador e Ética|Pneumoconiose|Silicose
+x208|pv25|PREV|Saúde do Trabalhador e Ética|PAIR|Perda auditiva induzida por ruído
+x209|pv26|PREV|Saúde do Trabalhador e Ética|Atestado médico|Atestado médico e sigilo
+x210|pv27|PREV|Saúde do Trabalhador e Ética|Publicidade médica|Publicidade médica e ética
