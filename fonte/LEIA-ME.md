@@ -2225,6 +2225,28 @@ também atende os extras.
 Os 210 extras foram publicados porque o dono do site pediu 500 casos no ar.
 A revisão por médico pode ser feita depois pelo `revisao.md`.
 
+### Questões de prova (ENARE)
+
+O cartão "Questões de prova" no início do Pronto-socorro abre `#provas`,
+com questões oficiais do ENARE (Ebserh), prova de acesso direto de
+2020/2021 e 2021/2022, com o texto original, as cinco alternativas e o
+gabarito oficial (pós-recursos em 2020, definitivo em 2021). Ficam de fora
+as anuladas e as que dependem de imagem ou tabela. São 181 questões.
+
+- O arquivo é `fonte/ativo/provas.json`, que o jogo só busca quando a tela
+  abre. Como ele foi montado, e como refazer, está em
+  `fonte/provas-enare/LEIA-ME.md`.
+- O texto não é reescrito nem comentado. A banca não publica comentário, e
+  a tela diz isso. Cada questão mostra a fonte (edição, prova, número e qual
+  gabarito).
+- Filtros por ano e área (a área é a seção da própria prova), dez questões
+  por página. As respostas ficam só no aparelho (`mpa1:enare`).
+- 2022/2023 e 2023/2024 não entraram porque o site oficial só tem o
+  gabarito preliminar delas.
+
+Teste: `testar-provas-enare-tela.mjs` (arquivo, filtros, gabarito, resposta
+guardada, páginas e 360 px).
+
 ### O 3D do Pronto-socorro
 
 A cena do atendimento e o corpo do exame físico têm uma versão em 3D, feita

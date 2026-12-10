@@ -490,6 +490,7 @@ function route(){var h=(location.hash||"").replace("#","");
   if(h.indexOf("aula-")===0&&BY[h.slice(5)])return{v:"aula",id:h.slice(5)};
   if(h.indexOf("area-")===0){var k=h.slice(5).toUpperCase();if(AN[k])return{v:"area",k:k}}
   if(h.indexOf("esp-")===0){var e=h.slice(4);if(DATA.some(function(a){return espId(a)===e}))return{v:"esp",e:e}}
+  if(h==="provas")return{v:"provas"};
   return{v:"inicio"}}
 function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 
@@ -497,7 +498,7 @@ function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.id).on}).length,
   dom=DATA.filter(function(a){return mast(a.id)>=.8}).length,seen=DATA.filter(function(a){return a.mp[0]}).length;
   var h='<div class="wrap"><div class="brand"><b>Pronto-socorro</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
-  h+=painelJogo()+cartaoPlantao()+salaDeEspera()+cartaoRanking();
+  h+=painelJogo()+cartaoPlantao()+salaDeEspera()+cartaoRanking()+cartaoProvas();
   h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
   h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio dos '+DATA.length+' casos</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
   if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei · '+esc(L.esp)+'</span><br><b>'+esc(rotulo(L))+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
@@ -519,6 +520,45 @@ function listaInicio(){var q=norm(ui.q.trim());
       es.map(function(e){return '<button class="chip" data-go="esp-'+espId(e[1][0])+'">'+esc(e[0])+' <small>'+e[1].length+'</small></button>'}).join("")+'</div></section>'});
   return h+'</section>'}
 function especialidades(ls){var o=[],m={};ls.forEach(function(a){if(!m[a.esp]){m[a.esp]=[];o.push([a.esp,m[a.esp]])}m[a.esp].push(a)});return o}
+
+/* ---------- questões de prova (ENARE) ---------- */
+/* O texto e o gabarito são os oficiais (provas.json, montado por
+   fonte/provas-enare/). As respostas ficam só neste aparelho. */
+var PROVAS=null,PV={ano:"todas",area:"todas",pag:0,r:{},erro:false},PV_POR=10;
+try{PV.r=JSON.parse(localStorage.getItem("mpa1:enare")||"{}")||{}}catch(e){PV.r={}}
+function pvSalvar(){try{localStorage.setItem("mpa1:enare",JSON.stringify(PV.r))}catch(e){}}
+function pvCarregar(){if(PROVAS!==null)return;PROVAS=false;PV.erro=false;
+  fetch("provas.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){PROVAS=d;if(route().v==="provas")render()})
+  .catch(function(){PROVAS=null;PV.erro=true;if(route().v==="provas")render()})}
+function pvLista(){return(PROVAS||[]).filter(function(q){return(PV.ano==="todas"||String(q.ano)===PV.ano)&&(PV.area==="todas"||q.area===PV.area)})}
+function cartaoProvas(){return '<button class="card row soft" data-go="provas" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Questões de prova</span><br><b>ENARE 2020 e 2021, com o texto e o gabarito oficiais</b></span><span class="small muted">Abrir ›</span></button>'}
+function vProvas(){if(PROVAS===null&&!PV.erro)pvCarregar();
+  var h='<div class="wrap"><div><button class="back" data-go="inicio">‹ Início</button></div><section class="areahead"><div class="row"><div class="grow"><h1>Questões de prova</h1><p class="muted">ENARE, prova de acesso direto, com o texto original e o gabarito oficial.</p></div></div></section>';
+  if(PV.erro)return h+'<section class="card col"><p>Não deu para carregar as questões. Confira a internet e tente de novo.</p><button class="btn pri" data-pv="tentar">Tentar de novo</button></section></div>';
+  if(!PROVAS)return h+'<p class="muted">Carregando as questões…</p></div>';
+  var ls=pvLista(),feitas=ls.filter(function(q){return PV.r[q.id]!==undefined}),certas=feitas.filter(function(q){return PV.r[q.id]===q.c}).length,
+    paginas=Math.max(1,Math.ceil(ls.length/PV_POR));if(PV.pag>=paginas)PV.pag=paginas-1;
+  var chip=function(tipo,v,n){var on=(tipo==="ano"?PV.ano:PV.area)===v;return '<button class="chip'+(on?" on":"")+'" data-pv="'+tipo+':'+v+'" aria-pressed="'+on+'">'+esc(n)+'</button>'};
+  h+='<section class="card col" style="gap:10px"><div class="espchips">'+chip("ano","todas","Todos os anos")+chip("ano","2020","2020")+chip("ano","2021","2021")+'</div><div class="espchips">'+chip("area","todas","Todas as áreas")+AREAS.map(function(A){return chip("area",A.k,A.n)}).join("")+'</div>'+
+    '<p class="small muted">'+ls.length+' questões neste filtro. '+feitas.length+' respondidas, '+certas+' certas'+(feitas.length?' ('+Math.round(100*certas/feitas.length)+'%)':'')+'.</p></section>';
+  h+='<div class="col" style="gap:14px">';
+  ls.slice(PV.pag*PV_POR,(PV.pag+1)*PV_POR).forEach(function(q){var ans=PV.r[q.id];
+    h+='<section class="card step a-'+q.area+'"><span class="qn">ENARE '+q.ano+' · questão '+q.n+' · '+esc(AN[q.area])+'</span><p style="font-weight:700;white-space:pre-line">'+esc(q.e)+'</p><div class="pool">'+q.o.map(function(o,k){var cls="";if(ans!==undefined){if(k===q.c)cls=" ok";else if(k===ans)cls=" no"}
+      return '<button class="opt'+cls+'" data-pv="r:'+q.id+':'+k+'"'+(ans!==undefined?" disabled":"")+'><b>'+"ABCDE"[k]+')</b> '+esc(o)+'</button>'}).join("")+'</div>'+
+      (ans!==undefined?'<div class="why"><b>'+(ans===q.c?"Certo.":"Errado.")+'</b> Gabarito oficial: '+"ABCDE"[q.c]+'.<br><span class="small muted">'+esc(q.f)+'</span></div>':'')+'</section>'});
+  h+='</div>';
+  if(paginas>1)h+='<div class="two"><button class="btn" data-pv="pag:-1"'+(PV.pag?'':' disabled')+'>‹ Anteriores</button><button class="btn pri" data-pv="pag:1"'+(PV.pag<paginas-1?'':' disabled')+'>Próximas ›</button></div><p class="small muted" style="text-align:center">Página '+(PV.pag+1)+' de '+paginas+'</p>';
+  if(feitas.length)h+='<div class="row" style="justify-content:center"><button class="btn" data-pv="zerar">Apagar as respostas deste filtro</button></div>';
+  h+='<p class="foot">Questões reproduzidas das provas oficiais do ENARE (Ebserh), publicadas em gov.br. O gabarito é o oficial: pós-recursos em 2020 e definitivo em 2021. Ficaram de fora as questões anuladas e as que dependem de imagem ou tabela. A banca não publica comentário das questões.</p></div>';
+  return h}
+function acaoProvas(v){var p=v.split(":"),y=window.scrollY;
+  if(p[0]==="tentar"){PV.erro=false;PROVAS=null;pvCarregar();render();return}
+  if(p[0]==="ano"){PV.ano=p[1];PV.pag=0}
+  else if(p[0]==="area"){PV.area=p[1];PV.pag=0}
+  else if(p[0]==="pag"){PV.pag=Math.max(0,PV.pag+(+p[1]));render();window.scrollTo(0,0);return}
+  else if(p[0]==="r"){var q=(PROVAS||[]).filter(function(x){return x.id===p[1]})[0],o=+p[2];if(!q||PV.r[q.id]!==undefined)return;PV.r[q.id]=o;pvSalvar();sfx(o===q.c?"certo":"errado")}
+  else if(p[0]==="zerar"){if(!window.confirm("Apagar suas respostas das questões deste filtro?"))return;pvLista().forEach(function(q){delete PV.r[q.id]});pvSalvar()}
+  render();window.scrollTo(0,y)}
 
 /* ---------- área ---------- */
 function vArea(k){var ls=DATA.filter(function(a){return a.area===k}),f=ui.filter;
@@ -1191,10 +1231,10 @@ function ligar3D(){var es=document.querySelector(".palco3d"),ec=document.querySe
     document.querySelectorAll(".carrega3d").forEach(function(x){x.remove()})
   }catch(e){ESTADO3D=false;render()}}
 function render(){var r=route(),h;
-  if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else if(r.v==="esp")h=vEsp(r.e);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro";ligar3D()}
+  if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else if(r.v==="esp")h=vEsp(r.e);else if(r.v==="provas")h=vProvas();else h=vInicio();
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":r.v==="provas"?"Questões de prova · Pronto-socorro":"Pronto-socorro";ligar3D()}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
-document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk],[data-3d]");if(!el)return;
+document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk],[data-3d],[data-pv]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;
   if(d.close!==undefined){if(ev.target===el||el.tagName==="BUTTON")sheetEl.innerHTML="";return}
   if(d.go){ui.q="";go(d.go);window.scrollTo(0,0);return}
@@ -1210,6 +1250,7 @@ document.addEventListener("click",function(ev){var el=ev.target.closest("[data-g
     if(k==="mais"){RK.mais=!RK.mais;render();return}
     if(k==="recarregar"){RK.em=0;RK.erro="";rkCarregar();render();return}
     return}
+  if(d.pv){acaoProvas(d.pv);return}
   if(d.sala){sfx("passo");ui.tab[d.sala]="atendimento";ui.q="";go("aula-"+d.sala);window.scrollTo(0,0);return}
   if(!a)return;
   if(d.ask){openAsk(a);return}
