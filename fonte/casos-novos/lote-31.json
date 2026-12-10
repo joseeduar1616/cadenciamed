@@ -27,7 +27,7 @@
 "ex":{"cabeca":["Fontanela abaulada e tensa.",1],"neuro":["Irritável, chora ao ser manipulado, hipotonia, sem déficit focal.",1],"geral":["Sem petéquias. Enchimento capilar de 2 segundos.",1],"abdome":["Sem alterações.",0]},
 "t":[["Hemocultura e líquor","Líquor turvo, 1.800 células com 85% de neutrófilos, glicose 18, proteína 160 e Gram com diplococos gram-positivos.",1],["Glicemia e eletrólitos","Normais.",1],["Hemograma e PCR","Leucocitose e PCR alta.",1],["Esperar a cultura para iniciar o antibiótico","Atraso aumenta mortalidade e sequelas.",0],["Ressonância antes da punção sem sinais de risco","Atraso desnecessário.",0]],
 "dx":["Qual o diagnóstico?",["Infecção urinária","Meningite bacteriana, provável pneumococo","Meningite viral","Crise febril simples"],1,"Febre, irritabilidade paradoxal, fontanela abaulada, convulsão e líquor bacteriano com diplococos gram-positivos."],
-"cd":["Qual a conduta?",["Antitérmico e observação","Ceftriaxona (com vancomicina conforme o protocolo), dexametasona antes ou junto da primeira dose, suporte e notificação","Aciclovir isolado","Só hidratação"],1,"Tratamento imediato. A dexametasona reduz a surdez no pneumococo."],
+"cd":["Qual a conduta?",["Antitérmico e observação","Ceftriaxona com dexametasona","Aciclovir isolado","Só hidratação venosa"],1,"Tratamento imediato. A dexametasona reduz a surdez no pneumococo."],
 "fim":"Lucas melhorou em 72 horas. Fez audiometria antes da alta, com resultado normal, e completou as vacinas.",
 "licao":"Lactente febril irritável com fontanela abaulada é meningite até prova em contrário. Líquor se possível, mas ceftriaxona sem atraso, com dexametasona. Faça audiometria depois."}},
 
@@ -59,7 +59,7 @@
 "ex":{"cabeca":["Otoscopia: as duas membranas timpânicas abauladas, opacas e vermelhas.",1],"torax":["Pulmões limpos.",1],"geral":["Irritada, hidratada.",1],"abdome":["Sem alterações.",0]},
 "t":[["Otoscopia bilateral","Otite média aguda bilateral.",1],["Avaliação de sinais de complicação","Sem abaulamento retroauricular.",1],["Avaliação da dor","Dor moderada.",1],["Hemograma","Não é necessário.",0],["Tomografia de mastoide","Sem sinais de complicação.",0]],
 "dx":["Qual o diagnóstico?",["Otite externa","Otite média aguda bilateral","Otite média com efusão","Mastoidite"],1,"Dor de ouvido aguda com febre após resfriado e membranas abauladas e opacas dos dois lados."],
-"cd":["Qual a conduta?",["Só observar","Amoxicilina em dose alta por 10 dias e analgésico","Ciprofloxacino tópico","Azitromicina por 3 dias"],1,"Bilateral abaixo de 2 anos com febre de 39 indica antibiótico."],
+"cd":["Qual a conduta?",["Só observar por 72 horas","Amoxicilina em dose alta por 10 dias","Ciprofloxacino tópico otológico","Azitromicina por 3 dias"],1,"Bilateral abaixo de 2 anos com febre de 39 indica antibiótico."],
 "fim":"Sofia melhorou em 48 horas. Na revisão, as membranas estavam melhores.",
 "licao":"Otite média aguda: membrana abaulada e opaca. Antibiótico (amoxicilina) se abaixo de 6 meses, grave, com otorreia ou bilateral abaixo de 2 anos. Nos outros casos, pode-se observar."}},
 
@@ -88,11 +88,11 @@
 "sim":{"p":{"n":"Gustavo","i":"7 anos","s":"m","t":"cri","a":"dispneico"},"local":"Pronto-socorro","quem":"Mãe",
 "fala":"Doutor, meu filho tem asma. Desde ontem está com chiado e cansado. Usei a bombinha em casa, mas não melhorou.",
 "sv":{"fc":128,"fr":34,"sat":92,"t":"37,4"},"al":["fc","fr"],
-"h":[["Quantas vezes usou a bombinha e com espaçador?","Duas vezes, sem espaçador.",1],["Ele usa algum remédio todo dia?","Usava corticoide inalatório, mas parou há 3 meses.",1],["Teve gripe ou contato com algo que piora a asma?","Está gripado.",1],["Ele gosta de futebol?","Muito.",0],["Em que série está?","Segundo ano.",0]],
+"h":[["Quantas vezes usou a bombinha e com espaçador?","Duas vezes, sem espaçador.",1],["Ele usa algum remédio todo dia?","Usava corticoide inalatório, mas parou há 3 meses.",1],["Teve gripe ou contato com algo que piora a asma?","Está gripado.",1],["Ele já ficou internado antes?","Nunca.",0],["Em que série está?","Segundo ano.",0]],
 "ex":{"torax":["Sibilos difusos, tiragem intercostal, expiração prolongada.",1],"geral":["Fala frases curtas, alerta.",1],"cabeca":["Coriza.",1],"abdome":["Sem alterações.",0]},
 "t":[["Oximetria","92%, depois 96% após o tratamento.",1],["Reavaliação após 1 hora de tratamento","Sibilos leves, sem tiragem.",1],["Pico de fluxo, se colabora","55% do previsto antes, 80% depois.",1],["Radiografia de tórax de rotina","Sem suspeita de complicação.",0],["Antibiótico","Sem sinais de infecção bacteriana.",0]],
-"dx":["Qual o diagnóstico?",["Pneumonia","Crise de asma moderada desencadeada por infecção viral","Bronquiolite","Corpo estranho"],1,"Asmático sem manutenção, com sibilos, tiragem e saturação de 92% após resfriado."],
-"cd":["Qual a conduta?",["Antibiótico e alta","Salbutamol com espaçador a cada 20 minutos e ipratrópio na primeira hora, prednisolona oral e, na alta, plano de ação e retorno do corticoide inalatório","Xarope de salbutamol","Só oxigênio"],1,"Ele também precisa voltar à manutenção, que tinha parado."],
+"dx":["Qual o diagnóstico?",["Pneumonia bacteriana","Crise de asma moderada","Bronquiolite viral","Corpo estranho brônquico"],1,"Asmático sem manutenção, com sibilos, tiragem e saturação de 92% após resfriado."],
+"cd":["Qual a conduta?",["Antibiótico oral e alta","Salbutamol com espaçador e prednisolona","Xarope de salbutamol","Só oxigênio e observar"],1,"Ele também precisa voltar à manutenção, que tinha parado."],
 "fim":"Gustavo melhorou em uma hora e foi para casa com prednisolona, espaçador e corticoide inalatório de volta.",
 "licao":"Crise de asma na criança: salbutamol com espaçador repetido, ipratrópio na moderada a grave e corticoide oral precoce. Na alta, plano de ação e manutenção."}},
 
@@ -125,7 +125,7 @@
 "ex":{"cabeca":["Conjuntivite bilateral sem secreção, lábios rachados, língua em framboesa, linfonodo cervical de 2 cm à direita.",1],"geral":["Exantema maculopapular no tronco.",1],"membros":["Edema e vermelhidão de mãos e pés.",1],"abdome":["Sem alterações.",0]},
 "t":[["PCR, VHS, hemograma e albumina","PCR e VHS altos, leucocitose, plaquetas 480 mil e albumina baixa.",1],["Ecocardiograma","Coronárias com dilatação leve.",1],["Urina tipo 1","Piúria estéril.",1],["Biópsia de linfonodo","Desnecessária.",0],["Sorologia para sarampo antes de tratar","Atrasaria o tratamento de um quadro típico.",0]],
 "dx":["Qual o diagnóstico?",["Escarlatina","Doença de Kawasaki","Sarampo","Reação ao antibiótico"],1,"Febre por 6 dias com 5 critérios e dilatação de coronária."],
-"cd":["Qual a conduta?",["Trocar o antibiótico","Imunoglobulina venosa 2 g/kg e AAS, com ecocardiogramas seriados","Só antitérmico","Corticoide isolado"],1,"Dentro dos 10 dias, a imunoglobulina reduz a progressão dos aneurismas."],
+"cd":["Qual a conduta?",["Trocar o antibiótico","Imunoglobulina venosa e AAS","Só antitérmico","Corticoide isolado"],1,"Dentro dos 10 dias, a imunoglobulina reduz a progressão dos aneurismas."],
 "fim":"Mateus ficou sem febre um dia depois da imunoglobulina. As coronárias voltaram ao normal no eco de 6 semanas.",
 "licao":"Febre por 5 dias com conjuntivite sem secreção, boca, exantema, extremidades e linfonodo: Kawasaki. Imunoglobulina nos primeiros 10 dias, AAS e ecocardiograma."}},
 
@@ -156,8 +156,8 @@
 "h":[["Ele nasceu a termo e sem problemas?","Nasceu de 39 semanas, sem intercorrências.",1],["Alguém em casa está doente?","Ninguém.",1],["Ele tomou vacina nas últimas 48 horas?","Não, tomou com 1 mês.",1],["Ele dorme bem?","Acorda para mamar.",0],["Tem irmãos?","Não.",0]],
 "ex":{"geral":["Ativo, corado, bem perfundido, sem toxemia.",1],"cabeca":["Fontanela normal, sem otite.",1],"torax":["Pulmões limpos.",1],"abdome":["Sem alterações.",0]},
 "t":[["Urina tipo 1 e urocultura por sondagem","Leucocitúria e nitrito positivo. Cultura com E. coli depois.",1],["Hemograma, PCR e hemocultura","Leucocitose leve e PCR moderada.",1],["Líquor","Normal.",1],["Radiografia de tórax sem sintomas respiratórios","Não é necessária.",0],["Saco coletor para urocultura","Contamina muito.",0]],
-"dx":["Qual o diagnóstico?",["Infecção viral sem importância","Febre sem foco em lactente pequeno, com infecção urinária","Meningite","Pneumonia"],1,"Febre sem foco aparente com urina alterada colhida por sondagem."],
-"cd":["Qual a conduta?",["Antitérmico e retorno","Internação e antibiótico venoso para infecção urinária, com ultrassom de rins e vias urinárias","Antibiótico oral e alta","Só observar"],1,"Lactente de 6 semanas com infecção urinária e marcadores alterados é tratado com antibiótico venoso inicialmente."],
+"dx":["Qual o diagnóstico?",["Infecção viral sem importância","Febre sem foco com infecção urinária","Meningite bacteriana","Pneumonia"],1,"Febre sem foco aparente com urina alterada colhida por sondagem."],
+"cd":["Qual a conduta?",["Antitérmico e retorno","Internar e antibiótico venoso","Antibiótico oral e alta","Só observar"],1,"Lactente de 6 semanas com infecção urinária e marcadores alterados é tratado com antibiótico venoso inicialmente."],
 "fim":"Pedro ficou sem febre em 48 horas, passou para antibiótico oral e o ultrassom renal foi normal.",
 "licao":"Lactente pequeno com febre sem foco: abaixo de 1 mês, interne e investigue tudo. De 1 a 3 meses, estratifique o risco. Sempre colha urina por sondagem: infecção urinária é a causa mais comum."}}
 ]

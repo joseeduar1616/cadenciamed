@@ -22,11 +22,11 @@
 "sim":{"p":{"n":"Clara","i":"12 dias","s":"f","t":"rn","a":"icterico"},"local":"Ambulatório","quem":"Mãe",
 "fala":"Doutor, me ligaram dizendo que o teste do pezinho da minha filha deu alterado na tireoide. Ela ainda está amarelinha e dorme muito.",
 "sv":{"fc":118,"fr":38,"sat":98,"t":"36,2"},"al":[],
-"h":[["Ela está mamando bem?","Mama pouco, dorme muito.",1],["Ela está evacuando?","Pouco, a cada dois dias.",1],["Você tomou algum remédio para tireoide na gravidez?","Não.",1],["Ela tem irmãos?","Um irmão.",0],["Qual o nome do pai?","Lucas.",0]],
+"h":[["Ela está mamando bem?","Mama pouco, dorme muito.",1],["Ela está evacuando?","Pouco, a cada dois dias.",1],["Você tomou algum remédio para tireoide na gravidez?","Não.",1],["Ela tem irmãos?","Um irmão.",0],["Ela tem alergia a algum remédio?","Não que eu saiba.",0]],
 "ex":{"geral":["Icterícia leve, hipoativa, pele seca.",1],"cabeca":["Fontanela posterior aberta e língua grande.",1],"abdome":["Hérnia umbilical.",1],"torax":["Sem alterações.",0]},
 "t":[["TSH e T4 livre séricos","TSH de 85 e T4 livre baixo.",1],["Bilirrubinas","Predomínio indireto.",1],["Ultrassom de tireoide, sem atrasar o tratamento","Tireoide ausente na posição habitual.",1],["Cintilografia antes de iniciar o remédio","O tratamento não pode esperar.",0],["Repetir o teste do pezinho daqui a um mês","Atrasaria o tratamento.",0]],
 "dx":["Qual o diagnóstico?",["Icterícia fisiológica","Hipotireoidismo congênito","Hipotireoidismo central","Atresia de vias biliares"],1,"TSH muito alto com T4 livre baixo, icterícia prolongada, hipoatividade, hérnia umbilical, língua grande e fontanela posterior aberta."],
-"cd":["Qual a conduta?",["Esperar a cintilografia","Levotiroxina 10 a 15 mcg/kg por dia já, com controle de TSH e T4 e acompanhamento do desenvolvimento","Repetir o pezinho","Só fototerapia"],1,"Tratar nas primeiras semanas permite desenvolvimento normal."],
+"cd":["Qual a conduta?",["Esperar a cintilografia","Levotiroxina 10 a 15 mcg/kg já","Repetir o teste do pezinho","Só fototerapia"],1,"Tratar nas primeiras semanas permite desenvolvimento normal."],
 "fim":"Clara começou levotiroxina no mesmo dia. Em duas semanas o T4 normalizou e ela ficou ativa e mamando bem.",
 "licao":"Teste do pezinho entre o 3º e o 5º dia. TSH alterado: confirme no sangue e inicie levotiroxina na hora, sem esperar imagem."}},
 
@@ -57,8 +57,8 @@
 "h":[["Houve sofrimento fetal no parto?","Sim, desacelerações tardias na cardiotocografia.",1],["Ele precisou de reanimação?","Precisou de ventilação com máscara.",1],["A mãe teve febre ou bolsa rota longa?","Não.",1],["Qual o peso?","3,6 kg.",0],["É o primeiro filho?","É.",0]],
 "ex":{"torax":["Tórax em barril, tiragem intensa, estertores difusos.",1],"geral":["Unhas e cordão tingidos de mecônio. Cianose.",1],"membros":["Saturação na mão direita de 93% e no pé de 82%.",1],"abdome":["Sem alterações.",0]},
 "t":[["Radiografia de tórax","Infiltrados grosseiros bilaterais, hiperinsuflação, sem pneumotórax.",1],["Gasometria arterial","Hipoxemia grave com acidose.",1],["Ecocardiograma","Hipertensão pulmonar com shunt da direita para a esquerda, coração estruturalmente normal.",1],["Lavagem gástrica","Sem indicação.",0],["Furosemida","Não trata o problema.",0]],
-"dx":["Qual o diagnóstico?",["Taquipneia transitória","Síndrome de aspiração de mecônio com hipertensão pulmonar persistente","Cardiopatia congênita cianótica","Sepse"],1,"Pós-termo com mecônio espesso, radiografia típica e diferença pré e pós-ductal confirmada no eco com coração normal."],
-"cd":["Qual a conduta?",["Oxigênio em cateter e observar","Intubação e ventilação, surfactante, suporte hemodinâmico e óxido nítrico inalatório","Furosemida e restrição hídrica","Alta com oxigênio"],1,"Tratamento intensivo da insuficiência respiratória e da hipertensão pulmonar."],
+"dx":["Qual o diagnóstico?",["Taquipneia transitória","Aspiração de mecônio com hipertensão pulmonar","Cardiopatia cianótica","Sepse neonatal"],1,"Pós-termo com mecônio espesso, radiografia típica e diferença pré e pós-ductal confirmada no eco com coração normal."],
+"cd":["Qual a conduta?",["Oxigênio em cateter e observar","Ventilação, surfactante e óxido nítrico","Furosemida e restrição hídrica","Alta com oxigênio domiciliar"],1,"Tratamento intensivo da insuficiência respiratória e da hipertensão pulmonar."],
 "fim":"Davi usou óxido nítrico por quatro dias. Saiu da ventilação na segunda semana e foi para casa mamando.",
 "licao":"Pós-termo com mecônio e desconforto grave: aspiração de mecônio. Diferença de saturação entre mão direita e pé indica hipertensão pulmonar. Suporte, surfactante e óxido nítrico."}},
 
@@ -91,7 +91,7 @@
 "ex":{"torax":["Tiragem subcostal e intercostal, sibilos e crepitações difusos.",1],"geral":["Mucosas secas, coriza abundante.",1],"cabeca":["Batimento de asa de nariz.",1],"abdome":["Sem alterações.",0]},
 "t":[["Oximetria","89% em ar ambiente.",1],["Avaliação da hidratação","Desidratação leve.",1],["Pesquisa de vírus respiratório, se disponível","Vírus sincicial respiratório positivo.",1],["Radiografia de tórax de rotina","Não muda a conduta no quadro típico.",0],["Hemograma e PCR de rotina","Não ajudam no quadro típico.",0]],
 "dx":["Qual o diagnóstico?",["Asma","Bronquiolite viral aguda","Pneumonia bacteriana","Coqueluche"],1,"Lactente de 3 meses, pródromo de coriza e depois sibilos, crepitações e taquipneia, com VSR positivo."],
-"cd":["Qual a conduta?",["Salbutamol e corticoide e alta","Internação, oxigênio, lavagem nasal, hidratação e alimentação por sonda se não conseguir mamar","Antibiótico venoso","Fisioterapia respiratória e alta"],1,"Saturação baixa e pouca ingestão indicam internação para suporte."],
+"cd":["Qual a conduta?",["Salbutamol, corticoide e alta","Internar, oxigênio e hidratação","Antibiótico venoso","Fisioterapia respiratória e alta"],1,"Saturação baixa e pouca ingestão indicam internação para suporte."],
 "fim":"Antonella precisou de oxigênio por três dias e de sonda para alimentação por dois. Teve alta no quinto dia.",
 "licao":"Lactente com coriza que evolui com sibilos e crepitações: bronquiolite. Trate com suporte (lavagem nasal, hidratação e oxigênio). Sem broncodilatador, corticoide ou antibiótico de rotina."}},
 
@@ -121,11 +121,11 @@
 "sim":{"p":{"n":"Theo","i":"2 anos","s":"m","t":"cri","a":"dispneico"},"local":"Pronto-socorro","quem":"Pai",
 "fala":"Doutor, meu filho acordou de madrugada com uma tosse de cachorro, rouco, e fazendo um barulho para puxar o ar.",
 "sv":{"fc":142,"fr":40,"sat":95,"t":"37,9"},"al":["fc","fr"],
-"h":[["Ele estava resfriado?","Estava com coriza há dois dias.",1],["Ele está babando ou com dificuldade para engolir?","Não, até tomou leite.",1],["As vacinas estão em dia?","Todas.",1],["Ele vai à creche?","Vai.",0],["Gosta de desenho animado?","Muito.",0]],
+"h":[["Ele estava resfriado?","Estava com coriza há dois dias.",1],["Ele está babando ou com dificuldade para engolir?","Não, até tomou leite.",1],["As vacinas estão em dia?","Todas.",1],["Ele vai à creche?","Vai.",0],["Ele já ficou internado antes?","Nunca.",0]],
 "ex":{"torax":["Estridor inspiratório em repouso, tiragem supraesternal e intercostal.",1],"cabeca":["Rouquidão, sem salivação, sem posição de tripé.",1],"geral":["Agitado, corado, sem toxemia.",1],"abdome":["Sem alterações.",0]},
 "t":[["Oximetria","95%.",1],["Reavaliação 20 minutos após a adrenalina","Sem estridor em repouso.",1],["Observação por 3 horas após a adrenalina","Sem retorno do estridor.",1],["Radiografia cervical","Não é necessária.",0],["Examinar a garganta com espátula à força","Agita a criança e piora o estridor.",0]],
 "dx":["Qual o diagnóstico?",["Epiglotite","Crupe viral (laringotraqueíte) moderado","Corpo estranho","Asma"],1,"Pródromo viral, tosse ladrante, rouquidão e estridor em repouso, sem toxemia nem salivação."],
-"cd":["Qual a conduta?",["Antibiótico e alta","Dexametasona e adrenalina nebulizada, com observação de 2 a 4 horas antes da alta","Intubação imediata","Salbutamol"],1,"Estridor em repouso indica adrenalina além do corticoide."],
+"cd":["Qual a conduta?",["Antibiótico oral e alta","Dexametasona e adrenalina nebulizada","Intubação imediata","Salbutamol inalatório"],1,"Estridor em repouso indica adrenalina além do corticoide."],
 "fim":"Theo melhorou em 20 minutos com a adrenalina. Após 3 horas sem estridor, foi para casa com orientações.",
 "licao":"Tosse de cachorro, rouquidão e estridor é crupe: dexametasona para todos e adrenalina nebulizada se houver estridor em repouso. Criança toxemiada com salivação e tripé é epiglotite."}},
 
@@ -155,7 +155,7 @@
 "ex":{"torax":["Pulmões limpos entre as crises. Durante o acesso, cianose e pausa respiratória.",1],"cabeca":["Hemorragia subconjuntival pequena.",1],"geral":["Bom estado entre as crises.",1],"abdome":["Sem alterações.",0]},
 "t":[["Hemograma","Leucócitos de 32 mil com 75% de linfócitos.",1],["PCR para Bordetella pertussis em nasofaringe","Positivo.",1],["Radiografia de tórax","Sem consolidação.",1],["Teste do suor","Sem relação com o quadro.",0],["Broncoscopia","Sem indicação.",0]],
 "dx":["Qual o diagnóstico?",["Bronquiolite","Coqueluche","Pneumonia bacteriana","Aspiração de corpo estranho"],1,"Acessos de tosse com cianose e apneia em lactente de 2 meses sem vacina, mãe sem dTpa, contato com tossidor crônico e linfocitose."],
-"cd":["Qual a conduta?",["Tratamento em casa com xarope","Internação, monitorização, azitromicina, notificação, quimioprofilaxia dos contatos e atualização das vacinas","Só observar","Corticoide"],1,"Lactente pequeno com apneia precisa de internação. O avô e os outros contatos recebem azitromicina."],
+"cd":["Qual a conduta?",["Tratamento em casa com xarope","Internar, azitromicina e profilaxia dos contatos","Só observar","Corticoide oral por 5 dias"],1,"Lactente pequeno com apneia precisa de internação. O avô e os outros contatos recebem azitromicina."],
 "fim":"Benjamin ficou internado uma semana. O avô também foi tratado. Ele saiu com as vacinas atualizadas.",
 "licao":"Lactente com acessos de tosse, cianose e apneia: pense em coqueluche. Azitromicina, internação nos pequenos, quimioprofilaxia dos contatos e dTpa em toda gestação."}}
 ]

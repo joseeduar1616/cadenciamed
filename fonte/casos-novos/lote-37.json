@@ -25,7 +25,7 @@
 "h":[["Quem toma mais café fuma mais?","Sim, a maioria dos grandes bebedores de café fuma.",1],["O estudo ajustou para tabagismo?","Na análise principal, não.",1],["Que desenho foi usado?","Coorte com 10 mil adultos.",1],["Qual a marca do café?","Não diz.",0],["O artigo é em inglês?","É.",0]],
 "t":[["Análise estratificada por tabagismo","Entre fumantes e entre não fumantes, o risco é igual com e sem café.",1],["Análise multivariada ajustada","Razão de risco do café perto de 1.",1],["Risco bruto sem estratificar","Mostra o dobro, mas é distorcido.",0],["Opinião dos autores na discussão","Não substitui os dados.",0]],
 "dx":["Qual o papel do tabagismo?",["Modificador de efeito","Fator de confusão","Desfecho","Viés de memória"],1,"Está associado ao café e causa câncer de pulmão. Ao separar ou ajustar, a associação desaparece."],
-"cd":["O que apresentar?",["Que a associação bruta é explicada pelo cigarro e que café não mostrou efeito após o ajuste","Que café causa câncer","Que o estudo é inválido por ser coorte","Que fumar protege"],0,"Sempre procure fatores de confusão antes de falar em causa."],
+"cd":["O que apresentar?",["O cigarro explica a associação bruta","Que café causa câncer de pulmão","Que o estudo é inválido por ser coorte","Que fumar protege contra o câncer"],0,"Sempre procure fatores de confusão antes de falar em causa."],
 "fim":"Rafael refez a apresentação mostrando o efeito do ajuste, e a discussão rendeu.",
 "licao":"Fator de confusão se associa à exposição e causa o desfecho. Desconfie, estratifique e ajuste. Só a randomização controla o que não se conhece."}},
 
@@ -55,11 +55,11 @@
 "sim":{"p":{"n":"Ricardo","i":"42 anos","s":"m","t":"adu","a":"ansioso"},"local":"UBS",
 "fala":"Doutor, estou ótimo, mas quero fazer todos os exames: tomografia do corpo inteiro, marcadores de câncer e teste de esforço. Pago no particular se precisar.",
 "sv":{"fc":72,"pa":"124 x 78","fr":14,"t":"36,4"},"al":[],
-"h":[["Você tem algum sintoma?","Nenhum.",1],["Você fuma ou bebe?","Não fumo, bebo pouco.",1],["Tem caso de câncer ou doença do coração cedo na família?","Não.",1],["Qual seu time?","Prefiro não dizer.",0],["Você trabalha com quê?","Sou professor.",0]],
+"h":[["Você tem algum sintoma?","Nenhum.",1],["Você fuma ou bebe?","Não fumo, bebo pouco.",1],["Tem caso de câncer ou doença do coração cedo na família?","Não.",1],["Tem algum problema de visão?","Uso óculos para ler.",0],["Você trabalha com quê?","Sou professor.",0]],
 "ex":{"geral":["Bom estado, IMC 26.",1],"torax":["Sem alterações.",1],"abdome":["Sem alterações.",0],"cabeca":["Sem alterações.",0]},
 "t":[["Pressão arterial, peso e cintura","Pressão normal, sobrepeso leve.",1],["Glicemia e perfil lipídico conforme idade e risco","Indicados para avaliar risco cardiovascular.",1],["Sorologias para HIV, sífilis e hepatites","Oferecidas na rotina do adulto.",1],["Tomografia de corpo inteiro","Sem indicação e com risco de achados incidentais.",0],["Marcadores tumorais","Não servem para rastrear pessoas sem sintomas.",0]],
 "dx":["Qual o princípio envolvido ao não pedir tomografia e marcadores?",["Prevenção primária","Prevenção secundária","Prevenção terciária","Prevenção quaternária"],3,"Evitar exames sem benefício protege de falsos positivos, sobrediagnóstico e procedimentos desnecessários."],
-"cd":["Qual a conduta?",["Pedir todos os exames","Explicar riscos e benefícios, fazer o rastreamento indicado para idade e risco e orientar hábitos","Negar qualquer exame","Encaminhar a especialistas"],1,"Decisão compartilhada, com o que tem evidência."],
+"cd":["Qual a conduta?",["Pedir todos os exames disponíveis","Explicar e rastrear o indicado para a idade","Negar qualquer exame","Encaminhar a especialistas"],1,"Decisão compartilhada, com o que tem evidência."],
 "fim":"Ricardo entendeu por que a tomografia poderia trazer mais problema que benefício. Saiu com os exames indicados e um plano para perder peso.",
 "licao":"Primária evita, secundária detecta cedo, terciária reduz sequelas e quaternária protege do excesso. Exame sem indicação também faz mal."}},
 
@@ -88,8 +88,8 @@
 "rot":{"h":"O que você pergunta?","t":"Que evidência você pede?"},
 "h":[["Há ensaio randomizado mostrando menos mortes por câncer de pâncreas?","Não, só comparação de sobrevida entre casos achados e não achados.",1],["Qual a frequência de falsos positivos?","Não informaram.",1],["O tratamento precoce muda a evolução?","Dizem que sim, mas sem estudo comparativo.",1],["O laboratório é perto?","Fica na capital.",0],["Quantos funcionários tem a secretaria?","Uns cinquenta.",0]],
 "t":[["Mortalidade pela doença em ensaio clínico","Não existe estudo com esse desfecho.",1],["Valor preditivo positivo na população geral","Muito baixo, porque a doença é rara.",1],["Sobrevida em 5 anos dos rastreados","Afetada por vieses.",0],["Depoimentos de pacientes","Não são evidência.",0]],
-"dx":["Por que a sobrevida maior não basta?",["Porque pode refletir tempo de antecipação, duração e sobrediagnóstico","Porque sobrevida nunca importa","Porque o exame é caro","Porque o câncer é raro"],0,"Antecipar o diagnóstico aumenta a sobrevida medida sem adiar a morte."],
-"cd":["Qual a recomendação?",["Não implantar o rastreamento populacional sem evidência de redução de mortalidade e explicar os danos dos falsos positivos","Comprar para todos","Comprar só para idosos","Implantar e avaliar depois pela sobrevida"],0,"Sem redução de mortalidade, o rastreamento expõe pessoas a danos sem benefício provado."],
+"dx":["Por que a sobrevida maior não basta?",["Antecipação, duração e sobrediagnóstico","Porque sobrevida nunca importa","Porque o exame é caro","Porque o câncer é raro"],0,"Antecipar o diagnóstico aumenta a sobrevida medida sem adiar a morte."],
+"cd":["Qual a recomendação?",["Não implantar sem redução de mortalidade","Comprar o exame para todos","Comprar só para os idosos","Implantar e avaliar pela sobrevida"],0,"Sem redução de mortalidade, o rastreamento expõe pessoas a danos sem benefício provado."],
 "fim":"A secretaria manteve os recursos nos rastreamentos com benefício comprovado.",
 "licao":"Rastreamento só vale com redução de mortalidade comprovada. Sobrevida maior engana: tempo de antecipação, duração e sobrediagnóstico."}},
 
@@ -116,10 +116,10 @@
 "sim":{"p":{"n":"Dra. Camila","i":"pesquisadora","s":"f","t":"pro","a":"triste"},"local":"Grupo de pesquisa",
 "fala":"Doutor, testei um novo curativo em 40 pacientes com úlcera venosa e não deu diferença. Vou escrever que o curativo não funciona.",
 "rot":{"h":"O que você pergunta?","t":"O que você confere?"},
-"h":[["Quantos pacientes em cada grupo?","20 em cada.",1],["Qual foi o resultado e o valor de p?","Cicatrizou 60% com o novo curativo e 40% com o comum, p = 0,20.",1],["Vocês calcularam o tamanho da amostra antes?","Não, usamos os pacientes que tínhamos.",1],["Qual a cor do curativo?","Verde.",0],["Onde foi publicado o estudo anterior?","Não sei.",0]],
+"h":[["Quantos pacientes em cada grupo?","20 em cada.",1],["Qual foi o resultado e o valor de p?","Cicatrizou 60% com o novo curativo e 40% com o comum, p = 0,20.",1],["Vocês calcularam o tamanho da amostra antes?","Não, usamos os pacientes que tínhamos.",1],["Existe protocolo local sobre isso?","Ainda não temos.",0],["Onde foi publicado o estudo anterior?","Não sei.",0]],
 "t":[["Intervalo de confiança da diferença","Vai de menos 10 a mais 50 pontos percentuais.",1],["Cálculo de poder","Poder estimado baixo para detectar 20 pontos de diferença.",1],["Valor de p isolado","Não diz se o efeito é pequeno ou se faltou amostra.",0],["Número de autores","Irrelevante.",0]],
-"dx":["Qual a interpretação correta?",["Prova que o curativo não funciona","Resultado inconclusivo, com risco de erro tipo II por amostra pequena","Erro tipo I","O curativo é pior"],1,"O intervalo largo inclui tanto nenhum efeito quanto um benefício grande."],
-"cd":["O que escrever?",["Que não houve diferença significativa, o intervalo é amplo e é preciso um estudo maior com cálculo de amostra","Que o curativo não funciona","Que o curativo funciona porque 60 é maior que 40","Não publicar"],0,"Ausência de evidência não é evidência de ausência."],
+"dx":["Qual a interpretação correta?",["Prova que o curativo não funciona","Inconclusivo, com risco de erro tipo II","Erro tipo I","O curativo é pior"],1,"O intervalo largo inclui tanto nenhum efeito quanto um benefício grande."],
+"cd":["O que escrever?",["Sem diferença e intervalo amplo, pede estudo maior","Que o curativo não funciona","Que funciona porque 60 é maior que 40","Que não deve ser publicado"],0,"Ausência de evidência não é evidência de ausência."],
 "fim":"Camila descreveu o estudo como piloto e usou os dados para calcular a amostra do próximo.",
 "licao":"Estudo pequeno sem diferença pode ser erro tipo II. Olhe o intervalo de confiança: largo e cruzando o nulo quer dizer inconclusivo."}},
 
@@ -150,7 +150,7 @@
 "h":[["Quantos nascidos vivos?","3.000 no ano.",1],["Quantos óbitos de menores de 1 ano?","36.",1],["Com que idade morreram?","18 na primeira semana, 6 entre 7 e 27 dias e 12 depois de 28 dias.",1],["Quantos hospitais tem o município?","Dois.",0],["Qual a população total?","Uns 200 mil.",0]],
 "t":[["Óbitos no SIM","36 óbitos de menores de 1 ano.",1],["Nascidos vivos no SINASC","3.000.",1],["População de menores de 5 anos","Não é o denominador.",0],["Internações pediátricas","Não entram no cálculo.",0]],
 "dx":["Qual a taxa e o componente principal?",["12 por mil, com predomínio neonatal","12 por mil, com predomínio pós-neonatal","36 por mil, com predomínio neonatal","1,2 por mil, com predomínio pós-neonatal"],0,"36 dividido por 3.000 vezes mil dá 12. São 24 óbitos neonatais (18 precoces e 6 tardios) e 12 pós-neonatais."],
-"cd":["Onde investir primeiro?",["Pré-natal, assistência ao parto e ao recém-nascido","Só saneamento","Só vacinação de adultos","Construir um estádio"],0,"Dois terços dos óbitos foram neonatais, sobretudo na primeira semana."],
+"cd":["Onde investir primeiro?",["Pré-natal, parto e cuidado ao recém-nascido","Só saneamento básico","Só vacinação de adultos","Construir um estádio municipal"],0,"Dois terços dos óbitos foram neonatais, sobretudo na primeira semana."],
 "fim":"O município montou um plano para o pré-natal de risco e para a sala de parto.",
 "licao":"Mortalidade infantil: óbitos de menores de 1 ano por mil nascidos vivos. Neonatal reflete pré-natal e parto. Pós-neonatal reflete condições de vida."}}
 ]

@@ -28,7 +28,7 @@
 "ex":{"geral":["Gemente, pele marmórea, enchimento capilar de 4 segundos.",1],"torax":["Tiragem e batimento de asa de nariz.",1],"neuro":["Hipoativo, sucção fraca.",1],"abdome":["Sem distensão.",0]},
 "t":[["Hemocultura antes do antibiótico","Colhida.",1],["Hemograma, PCR e glicemia","Leucócitos 3.800, relação de imaturos alta, PCR alta, glicemia 42.",1],["Radiografia de tórax","Infiltrado difuso bilateral.",1],["Esperar o resultado da hemocultura para tratar","O bebê está grave.",0],["Urocultura na sepse precoce","Pouco útil nas primeiras 72 horas.",0]],
 "dx":["Qual o diagnóstico?",["Taquipneia transitória","Sepse neonatal precoce","Cardiopatia congênita","Hipoglicemia isolada"],1,"Fatores maternos (febre, bolsa rota há 24 horas, sem profilaxia) e bebê com desconforto, má perfusão, febre, leucopenia e PCR alta."],
-"cd":["Qual a conduta?",["Observar por 24 horas","Hemocultura, ampicilina com gentamicina já, suporte respiratório e hemodinâmico e correção da glicemia","Ceftriaxona isolada","Só oxigênio"],1,"O antibiótico não espera os resultados. O líquor entra quando o bebê estiver estável."],
+"cd":["Qual a conduta?",["Observar por 24 horas","Hemocultura e ampicilina com gentamicina","Ceftriaxona isolada","Só oxigênio por cateter"],1,"O antibiótico não espera os resultados. O líquor entra quando o bebê estiver estável."],
 "fim":"Benício melhorou em 48 horas. A hemocultura cresceu estreptococo B e ele completou 10 dias de antibiótico.",
 "licao":"Recém-nascido com sinais inespecíficos e fatores de risco maternos: sepse precoce. Hemocultura e ampicilina com gentamicina já. Culturas negativas e bebê bem: suspender em 48 horas."}},
 
@@ -56,11 +56,11 @@
 "sim":{"p":{"n":"Recém-nascido de Joana","i":"ao nascer","s":"f","t":"rn","a":"sonolento"},"local":"Sala de parto","quem":"Obstetra",
 "fala":"Doutor, nasceu agora, de parto vaginal, a termo, com líquido claro. Não chorou e está molinha.",
 "sv":{"fc":80},"al":["fc"],
-"h":[["Qual a idade gestacional?","39 semanas.",1],["A mãe recebeu opioide ou sedativo no trabalho de parto?","Não.",1],["O líquido tinha mecônio?","Não, claro.",1],["É o primeiro filho?","É o segundo.",0],["Qual o nome?","Ainda não decidiram.",0]],
+"h":[["Qual a idade gestacional?","39 semanas.",1],["A mãe recebeu opioide ou sedativo no trabalho de parto?","Não.",1],["O líquido tinha mecônio?","Não, claro.",1],["É o primeiro filho?","É o segundo.",0],["Ela já ficou internada antes?","Nunca.",0]],
 "ex":{"geral":["Hipotônica, cianótica, sem respirar.",1],"torax":["FC de 80 pela ausculta, sem movimentos respiratórios.",1],"neuro":["Sem resposta a estímulo após secar.",1],"abdome":["Sem alterações.",0]},
 "t":[["Oxímetro no punho direito","Saturação de 60%, esperada baixa nos primeiros minutos.",1],["Monitor cardíaco","Confirma FC de 80.",1],["Reavaliação após 30 segundos de ventilação","FC de 140 e respiração espontânea.",1],["Gasometria de cordão antes de agir","Não pode atrasar a ventilação.",0],["Aspiração gástrica de rotina","Sem indicação.",0]],
 "dx":["Qual a situação?",["Recém-nascido vigoroso","Recém-nascido que precisa de ventilação com pressão positiva","Parada cardíaca com indicação de adrenalina","Recém-nascido inviável"],1,"Apneia e FC abaixo de 100 após os passos iniciais."],
-"cd":["Qual a conduta?",["Mais estímulo tátil por 2 minutos","Ventilação com pressão positiva com máscara em ar ambiente, no primeiro minuto de vida","Massagem cardíaca","Adrenalina"],1,"A maioria responde só com ventilação adequada."],
+"cd":["Qual a conduta?",["Mais estímulo tátil por 2 minutos","Ventilação com máscara em ar ambiente","Massagem cardíaca imediata","Adrenalina endotraqueal"],1,"A maioria responde só com ventilação adequada."],
 "fim":"Com 30 segundos de ventilação, a bebê chorou e a FC subiu para 140. Foi para o colo da mãe.",
 "licao":"Bebê que não respira ou com FC abaixo de 100 após os passos iniciais: ventile no primeiro minuto, em ar ambiente a partir de 34 semanas. Massagem só se FC abaixo de 60 com ventilação adequada."}},
 
@@ -93,7 +93,7 @@
 "ex":{"torax":["Taquipneia com tiragem leve, sem gemido, murmúrio presente.",1],"geral":["Corado, bem perfundido.",1],"neuro":["Ativo e reativo.",1],"abdome":["Sem alterações.",0]},
 "t":[["Radiografia de tórax","Congestão peri-hilar e líquido na cisura horizontal.",1],["Glicemia capilar","58 mg/dL.",1],["Hemograma e PCR","Normais.",1],["Ecocardiograma de rotina","Sem sopro nem sinais cardíacos.",0],["Antibiótico empírico","Sem fatores de risco nem sinais de sepse.",0]],
 "dx":["Qual o diagnóstico?",["Sepse neonatal","Taquipneia transitória do recém-nascido","Doença da membrana hialina","Cardiopatia congênita"],1,"Termo precoce, cesárea sem trabalho de parto, taquipneia com pouco esforço e radiografia com líquido nas cisuras."],
-"cd":["Qual a conduta?",["Antibiótico e intubação","Suporte com oxigênio se preciso, monitorização e alimentação por sonda enquanto a frequência estiver muito alta","Surfactante","Alta para casa"],1,"Melhora sozinha em 24 a 72 horas."],
+"cd":["Qual a conduta?",["Antibiótico e intubação","Oxigênio se preciso e dieta por sonda","Surfactante endotraqueal","Alta para casa"],1,"Melhora sozinha em 24 a 72 horas."],
 "fim":"Lorenzo precisou de oxigênio por 18 horas. No segundo dia estava mamando no peito.",
 "licao":"Taquipneia nas primeiras horas após cesárea eletiva, com líquido nas cisuras, é taquipneia transitória: suporte e paciência. Piora ou fatores de risco pedem pensar em sepse ou membrana hialina."}},
 
@@ -121,11 +121,11 @@
 "sim":{"p":{"n":"Bernardo","i":"2 horas de vida","s":"m","t":"rn","a":"normal"},"local":"Alojamento conjunto","quem":"Mãe",
 "fala":"Doutor, meu filho nasceu grandão e está tremendo muito. Eu tive diabetes na gravidez e usei insulina.",
 "sv":{"fc":156,"fr":52,"sat":97,"t":"36,5"},"al":[],
-"h":[["Ele já mamou?","Tentou, mas suga fraco.",1],["Qual o peso dele?","4,4 kg.",1],["Ele ficou roxo ou parou de respirar?","Não vi.",1],["Qual o nome do pai?","Ricardo.",0],["Tem irmãos?","Não.",0]],
+"h":[["Ele já mamou?","Tentou, mas suga fraco.",1],["Qual o peso dele?","4,4 kg.",1],["Ele ficou roxo ou parou de respirar?","Não vi.",1],["Ele já teve otite?","Uma vez, no ano passado.",0],["Tem irmãos?","Não.",0]],
 "ex":{"geral":["Grande para a idade gestacional, pletórico, tremores finos.",1],"neuro":["Hipotonia leve, sucção débil.",1],"torax":["Sem alterações.",1],"abdome":["Sem alterações.",0]},
 "t":[["Glicemia capilar confirmada no sangue","28 mg/dL.",1],["Cálcio e hematócrito","Cálcio normal e hematócrito de 64%.",1],["Glicemias seriadas após o tratamento","62 e 70 mg/dL.",1],["Ultrassom transfontanelar de rotina","Não é o primeiro passo.",0],["Esperar a próxima mamada","Hipoglicemia sintomática não espera.",0]],
-"dx":["Qual o diagnóstico?",["Abstinência","Hipoglicemia neonatal sintomática em filho de mãe diabética","Sepse","Hipocalcemia"],1,"Tremores e sucção fraca com glicemia de 28 em bebê grande de mãe diabética em insulina."],
-"cd":["Qual a conduta?",["Só gel de glicose","Bolus de soro glicosado a 10% de 2 mL/kg e infusão contínua de glicose, com glicemias seriadas e amamentação","Glucagon e alta","Observar"],1,"Sintomático precisa de glicose venosa."],
+"dx":["Qual o diagnóstico?",["Síndrome de abstinência","Hipoglicemia em filho de mãe diabética","Sepse neonatal precoce","Hipocalcemia"],1,"Tremores e sucção fraca com glicemia de 28 em bebê grande de mãe diabética em insulina."],
+"cd":["Qual a conduta?",["Só gel de glicose oral","Bolus de glicose a 10% e infusão contínua","Glucagon e alta","Observar e repetir em 6 horas"],1,"Sintomático precisa de glicose venosa."],
 "fim":"Bernardo recebeu glicose venosa por dois dias, com glicemias normais, e saiu mamando no peito.",
 "licao":"Recém-nascido de risco faz triagem de glicemia. Hipoglicemia sintomática: soro glicosado a 10%, 2 mL/kg, e infusão contínua. Leve e sem sintomas: mamada ou gel de glicose."}},
 
@@ -157,7 +157,7 @@
 "ex":{"abdome":["Distendido, tenso, com alças visíveis e dor à palpação, sem eritema de parede.",1],"geral":["Letárgica, má perfusão.",1],"pelve":["Fezes com sangue vivo.",1],"torax":["Sem alterações.",0]},
 "t":[["Radiografia de abdome","Pneumatose intestinal difusa, sem pneumoperitônio.",1],["Hemograma, PCR, gasometria e hemocultura","Plaquetas 80 mil, PCR alta e acidose metabólica.",1],["Radiografia de controle em 6 a 8 horas","Sem perfuração.",1],["Enema opaco","Contraindicado.",0],["Manter a dieta","Piora a lesão.",0]],
 "dx":["Qual o diagnóstico?",["Intolerância alimentar simples","Enterocolite necrosante confirmada (pneumatose)","Obstrução por mecônio","Refluxo"],1,"Prematura em dieta com fórmula, distensão, resíduo bilioso, sangue nas fezes e pneumatose."],
-"cd":["Qual a conduta?",["Reduzir pela metade a dieta","Jejum, sonda gástrica aberta, nutrição parenteral, antibiótico de amplo espectro, suporte e radiografias seriadas, com cirurgia se perfurar","Cirurgia imediata","Laxante"],1,"Sem perfuração, o tratamento é clínico com vigilância próxima."],
+"cd":["Qual a conduta?",["Reduzir pela metade a dieta","Jejum, sonda aberta e antibiótico","Cirurgia imediata","Laxante e dieta"],1,"Sem perfuração, o tratamento é clínico com vigilância próxima."],
 "fim":"Valentina ficou 10 dias em jejum com antibiótico. Não perfurou e voltou à dieta com leite materno do banco de leite.",
 "licao":"Prematuro com distensão, resíduo bilioso e sangue nas fezes após a dieta: pense em enterocolite. Pneumatose confirma. Jejum, sonda, antibiótico e suporte. Pneumoperitônio é cirurgia."}}
 ]

@@ -27,7 +27,7 @@
 "ex":{"geral":["Desidratado, fontanela deprimida, enchimento capilar de 4 segundos.",1],"pelve":["Genitália masculina típica, escroto hiperpigmentado.",1],"abdome":["Sem oliva palpável, sem distensão.",1],"cabeca":["Sem alterações.",0]},
 "t":[["Sódio, potássio, gasometria e glicemia","Sódio 122, potássio 7,4, acidose metabólica e glicemia 48.",1],["17-hidroxiprogesterona colhida antes do corticoide","Muito alta.",1],["Eletrocardiograma","Ondas T apiculadas.",1],["Ultrassom de piloro como primeiro exame","O quadro laboratorial não é de piloro.",0],["Esperar o teste do pezinho para tratar","Ele está em choque.",0]],
 "dx":["Qual o diagnóstico?",["Estenose hipertrófica de piloro","Crise perdedora de sal por hiperplasia adrenal congênita","Sepse neonatal isolada","Erro alimentar"],1,"Menino na terceira semana com vômitos, desidratação, sódio baixo, potássio alto, acidose, hipoglicemia, escroto escuro e 17-hidroxiprogesterona alta."],
-"cd":["Qual a conduta?",["Hidratação oral e alta","Soro fisiológico em bolus, glicose, hidrocortisona em dose de estresse e tratamento da hipercalemia, depois hidrocortisona e fludrocortisona","Cirurgia de piloro","Só antibiótico"],1,"Volume, glicose e corticoide salvam. Depois, reposição para toda a vida."],
+"cd":["Qual a conduta?",["Hidratação oral e alta","Soro, glicose e hidrocortisona de estresse","Cirurgia de piloro","Só antibiótico"],1,"Volume, glicose e corticoide salvam. Depois, reposição para toda a vida."],
 "fim":"Davi saiu do choque em horas. Recebeu alta com hidrocortisona, fludrocortisona e sal, e a família aprendeu a dobrar a dose em caso de doença.",
 "licao":"Menino com vômitos, sódio baixo e potássio alto na segunda ou terceira semana: hiperplasia adrenal perdedora de sal. Colha 17-hidroxiprogesterona e trate com soro, glicose e hidrocortisona sem esperar."}},
 
@@ -56,8 +56,8 @@
 "h":[["Ela foi o primeiro filho?","Sim, é a primeira.",1],["Ela nasceu sentada?","Sim, nasceu de cesárea porque estava sentada.",1],["Alguém da família teve problema no quadril?","Minha mãe usou aparelho quando bebê.",1],["Ela mama no peito?","Mama.",0],["Ela dorme bem?","Dorme.",0]],
 "ex":{"membros":["Ortolani positivo à esquerda, abdução limitada, prega da coxa assimétrica, joelho esquerdo mais baixo.",1],"pelve":["Genitália normal.",0],"geral":["Bom estado, peso adequado.",1],"neuro":["Tônus e reflexos normais.",1]},
 "t":[["Ultrassom dos quadris","Quadril esquerdo luxado e displásico, direito normal.",1],["Radiografia da bacia como exame principal","Pouco útil antes da ossificação da cabeça femoral.",0],["Encaminhamento à ortopedia pediátrica","Consulta na mesma semana.",1],["Tomografia","Exposição desnecessária.",0]],
-"dx":["Qual o diagnóstico?",["Quadril normal","Displasia do desenvolvimento do quadril esquerdo","Artrite séptica","Paralisia obstétrica"],1,"Menina, primeira filha, pélvica, história familiar, Ortolani positivo e luxação no ultrassom."],
-"cd":["Qual a conduta?",["Observar até andar","Suspensório de Pavlik com controle por ultrassom pela ortopedia","Cirurgia aberta já","Fralda dupla e alta"],1,"Tratar cedo dá o melhor resultado."],
+"dx":["Qual o diagnóstico?",["Quadril normal","Displasia do desenvolvimento do quadril","Artrite séptica","Paralisia obstétrica"],1,"Menina, primeira filha, pélvica, história familiar, Ortolani positivo e luxação no ultrassom."],
+"cd":["Qual a conduta?",["Observar até andar","Suspensório de Pavlik com ultrassom","Cirurgia aberta já","Fralda dupla e alta"],1,"Tratar cedo dá o melhor resultado."],
 "fim":"Maria Clara usou o suspensório por alguns meses. O ultrassom de controle mostrou o quadril normal.",
 "licao":"Menina, primeira filha, pélvica: examine o quadril com Ortolani e Barlow. Peça ultrassom nos primeiros meses e trate cedo com suspensório de Pavlik."}},
 
@@ -84,10 +84,10 @@
 "sim":{"p":{"n":"Dr. Paulo","i":"coordenador da comissão de farmácia","s":"m","t":"pro","a":"ansioso"},"local":"Comissão de farmácia do hospital",
 "fala":"Doutor, um representante disse que um remédio novo reduz em 25% os AVCs em pacientes com fibrilação atrial. Preciso decidir se compramos. Pode me ajudar a ler o estudo?",
 "rot":{"h":"O que você quer saber do estudo?","t":"Que dados você confere?"},
-"h":[["Foi um ensaio clínico randomizado e cego?","Sim, randomizado e duplo-cego, com 4.000 pacientes.",1],["Quantos tiveram AVC em cada grupo?","20% no grupo controle e 15% no grupo do remédio novo, em 2 anos.",1],["A análise foi por intenção de tratar?","Sim.",1],["Quem patrocinou o congresso onde foi apresentado?","Não sei.",0],["O remédio é bonito?","É uma cápsula azul.",0]],
+"h":[["Foi um ensaio clínico randomizado e cego?","Sim, randomizado e duplo-cego, com 4.000 pacientes.",1],["Quantos tiveram AVC em cada grupo?","20% no grupo controle e 15% no grupo do remédio novo, em 2 anos.",1],["A análise foi por intenção de tratar?","Sim.",1],["Quem patrocinou o congresso onde foi apresentado?","Não sei.",0],["Existe protocolo local sobre isso?","Ainda não temos.",0]],
 "t":[["Riscos absolutos em cada grupo","Controle 20%, tratado 15%.",1],["Eventos adversos graves em cada grupo","Sangramento grave semelhante nos dois grupos.",1],["Opinião do representante","Não é dado do estudo.",0],["Número de páginas do artigo","Não ajuda.",0]],
 "dx":["Qual o NNT em 2 anos?",["4","5","20","25"],2,"Redução absoluta de 5 pontos (20% para 15%). 1 dividido por 0,05 dá 20. Os 25% do representante são a redução relativa."],
-"cd":["O que levar à comissão?",["Tratar 20 pacientes por 2 anos evita 1 AVC, sem aumento de sangramento grave. Comparar custo e alternativas","Reduz 25% de todos os AVCs do hospital","Não serve porque o NNT é maior que 1","Comprar porque o representante garantiu"],0,"O NNT traduz o benefício em números de pacientes e ajuda a comparar com custo e danos."],
+"cd":["O que levar à comissão?",["Tratar 20 por 2 anos evita 1 AVC, sem mais sangramento","Reduz 25% de todos os AVCs do hospital","Não serve porque o NNT é maior que 1","Comprar porque o representante garantiu"],0,"O NNT traduz o benefício em números de pacientes e ajuda a comparar com custo e danos."],
 "fim":"A comissão comparou o NNT e o custo com as opções já disponíveis antes de decidir.",
 "licao":"Redução relativa impressiona. Redução absoluta informa. NNT é 1 dividido pela redução absoluta. Sempre olhe também os danos."}},
 
@@ -114,10 +114,10 @@
 "sim":{"p":{"n":"Enfermeira Sandra","i":"coordenadora da UBS","s":"f","t":"pro","a":"normal"},"local":"UBS",
 "fala":"Doutor, acompanhamos por 5 anos os pacientes da nossa área. Quero mostrar à equipe quanto a hipertensão aumenta o risco de AVC.",
 "rot":{"h":"O que você pergunta?","t":"Que dados você usa?"},
-"h":[["Todos estavam sem AVC no início?","Sim, ninguém tinha tido AVC.",1],["Quantos eram hipertensos e quantos não?","1.000 hipertensos e 1.000 sem hipertensão.",1],["Quantos tiveram AVC em cada grupo?","40 entre os hipertensos e 10 entre os normotensos.",1],["Qual a cor do prontuário?","Azul.",0],["Quantos agentes comunitários vocês têm?","Seis.",0]],
+"h":[["Todos estavam sem AVC no início?","Sim, ninguém tinha tido AVC.",1],["Quantos eram hipertensos e quantos não?","1.000 hipertensos e 1.000 sem hipertensão.",1],["Quantos tiveram AVC em cada grupo?","40 entre os hipertensos e 10 entre os normotensos.",1],["Existe protocolo local sobre isso?","Ainda não temos.",0],["Quantos agentes comunitários vocês têm?","Seis.",0]],
 "t":[["Incidência em cada grupo","4% nos hipertensos e 1% nos normotensos.",1],["Perdas de seguimento","Menos de 5%, parecidas nos dois grupos.",1],["Prevalência de AVC no último dia do estudo","Não é a medida da coorte.",0],["Número de consultas por mês","Não muda o cálculo.",0]],
 "dx":["Qual o risco relativo de AVC nos hipertensos?",["3","4","0,25","40"],1,"4% dividido por 1% dá 4. O hipertenso teve risco quatro vezes maior."],
-"cd":["O que mostrar à equipe?",["Risco 4 vezes maior e 3 AVCs a mais a cada 100 hipertensos em 5 anos, para reforçar o controle da pressão","Que a hipertensão causa 40% dos AVCs","Que o estudo não serve porque não é ensaio clínico","Que todos os hipertensos terão AVC"],0,"Risco relativo mostra força. Risco atribuível mostra o excesso de casos que o controle pode evitar."],
+"cd":["O que mostrar à equipe?",["Risco 4 vezes maior e 3 AVCs a mais por 100 em 5 anos","Que a hipertensão causa 40% dos AVCs do país","Que o estudo não serve por não ser ensaio clínico","Que todos os hipertensos terão AVC em 5 anos"],0,"Risco relativo mostra força. Risco atribuível mostra o excesso de casos que o controle pode evitar."],
 "fim":"A equipe usou os números para organizar busca ativa de hipertensos sem acompanhamento.",
 "licao":"Coorte parte da exposição e mede incidência. Risco relativo é a razão das incidências. Risco atribuível é a diferença."}},
 
@@ -147,10 +147,10 @@
 "sim":{"p":{"n":"Dra. Lúcia","i":"epidemiologista da vigilância","s":"f","t":"pro","a":"ansioso"},"local":"Vigilância epidemiológica",
 "fala":"Doutor, apareceram vários casos de um tumor raro numa região agrícola. Quero saber se há relação com o contato com agrotóxico, mas não tenho anos para esperar.",
 "rot":{"h":"O que você pergunta?","t":"Que dados você analisa?"},
-"h":[["Quantos casos vocês têm?","100 casos confirmados.",1],["Como foram escolhidos os controles?","200 pessoas sem o tumor, da mesma região, idade e sexo parecidos.",1],["Como a exposição foi medida?","Entrevista e registros de compra nas cooperativas.",1],["Qual a cor do carro da vigilância?","Branco.",0],["Quantos funcionários tem a vigilância?","Doze.",0]],
+"h":[["Quantos casos vocês têm?","100 casos confirmados.",1],["Como foram escolhidos os controles?","200 pessoas sem o tumor, da mesma região, idade e sexo parecidos.",1],["Como a exposição foi medida?","Entrevista e registros de compra nas cooperativas.",1],["Existe protocolo local sobre isso?","Ainda não temos.",0],["Quantos funcionários tem a vigilância?","Doze.",0]],
 "t":[["Tabela de exposição","Casos: 60 expostos e 40 não. Controles: 40 expostos e 160 não.",1],["Fonte objetiva da exposição","Registros de compra confirmam a maior parte das entrevistas.",1],["Incidência do tumor nos expostos","Não pode ser calculada nesse desenho.",0],["Número de agricultores do estado","Não entra no cálculo.",0]],
 "dx":["Qual a razão de chances da exposição?",["2","3","6","9"],2,"(60 vezes 160) dividido por (40 vezes 40) dá 6. Os casos tiveram chance 6 vezes maior de exposição."],
-"cd":["Como interpretar?",["Associação forte entre exposição e tumor, que exige avaliar vieses e confundimento antes de concluir causa","Prova definitiva de causa","Risco relativo de 6 calculado diretamente","Resultado inválido porque não é coorte"],0,"Caso-controle aponta associação. Causalidade exige afastar vieses, confundimento e somar outros critérios."],
+"cd":["Como interpretar?",["Associação forte, a avaliar quanto a viés","Prova definitiva de causa","Risco relativo de 6 calculado diretamente","Resultado inválido porque não é coorte"],0,"Caso-controle aponta associação. Causalidade exige afastar vieses, confundimento e somar outros critérios."],
 "fim":"A vigilância publicou o alerta e organizou ações de proteção dos trabalhadores, mantendo a investigação.",
 "licao":"Caso-controle parte da doença e olha a exposição no passado. Calcula razão de chances (ad sobre bc). Ótimo para doença rara, cuidado com viés de memória."}}
 ]
