@@ -286,6 +286,21 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.mon .ecg,.mon .v.al b,.hs.live,.mon .alarme i{animation:none}}
 /* ---------- cenário animado ---------- */
 .stage{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#DDE6EA;line-height:0}
+.stagewrap{position:relative}
+.b3d{position:absolute;top:8px;right:8px;z-index:3;min-width:44px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.92);color:#1F2A30;font-weight:800;font-size:14px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+.palco3d{position:relative;width:100%;aspect-ratio:360/240;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#DDE7EC;touch-action:none}
+.palco3d canvas.gl3d,.corpo3d canvas.gl3d{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.palco3d canvas.gl3d:active,.corpo3d canvas.gl3d:active{cursor:grabbing}
+.et3d{position:absolute;top:8px;left:8px;z-index:2;background:rgba(255,255,255,.92);color:#1F2A30;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+.ajuda3d{position:absolute;left:0;right:0;bottom:8px;z-index:2;text-align:center;font-size:12px;font-weight:600;color:#3A4750;opacity:.85;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.carrega3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3A4750;z-index:1}
+.dica3d{position:absolute;left:10px;right:10px;top:48px;z-index:3;background:rgba(20,28,34,.88);color:#fff;border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.dica3d.on{opacity:1;transform:none}
+.exam.e3d{grid-template-columns:1fr}
+.corpo3d{position:relative;width:100%;height:380px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#FFFFFF,#EEE7F1 70%);overflow:hidden;touch-action:none}
+.exam.e3d .regs{grid-template-columns:1fr 1fr}
+[data-theme="dark"] .corpo3d{background:radial-gradient(circle at 50% 35%,#2A2533,#17141D 70%)}
+[data-theme="dark"] .corpo3d .ajuda3d{color:#D9D4E2;text-shadow:none}
 .stage svg{display:block;width:100%;height:auto}
 .wall{fill:color-mix(in srgb,var(--a) 24%,#F7F2E8)} .w-ps,.w-leito{fill:color-mix(in srgb,var(--a) 13%,#EAF2F4)}
 .sala .wall{fill:#E6EEF0}
@@ -414,7 +429,7 @@ function parts(id){var p=P[id];if(!p)return{c:0,g:0,q:0,s:0,m:0,on:false};
   var c=p.c.filter(function(x){return x===1}).length/6,q=p.q.filter(function(x){return x===1}).length/3;
   var g=p.g.length?p.g.reduce(function(s,x){return s+(x||0)},0)/BY[id].jogos.length:0;
   var sim=p.s||0,on=p.c.some(Boolean)||p.q.some(Boolean)||p.g.some(Boolean)||sim>0;
-  return{c:c,g:g,q:q,s:sim,m:BY[id].sim?(c+g+q+sim)/4:(c+g+q)/3,on:on}}
+  return{c:c,g:g,q:q,s:sim,m:BY[id].extra?sim:BY[id].sim?(c+g+q+sim)/4:(c+g+q)/3,on:on}}
 function mast(id){return parts(id).m}
 function avg(list){return list.length?list.reduce(function(s,a){return s+mast(a.id)},0)/list.length:0}
 function save(){diaDeEstudo();persist()}
@@ -484,7 +499,7 @@ function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.i
   var h='<div class="wrap"><div class="brand"><b>Pronto-socorro</b><span class="small muted">'+esc(syncMsg)+'</span></div>';
   h+=painelJogo()+cartaoPlantao()+salaDeEspera()+cartaoRanking();
   h+='<div class="row" style="justify-content:flex-end"><button class="som" data-som="1" aria-pressed="'+SOM.on+'">'+(SOM.on?"Som ligado":"Som desligado")+'</button></div>';
-  h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio das '+DATA.length+' aulas</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
+  h+='<section class="hero">'+ring(all,104,11,pct(all)+"%")+'<div class="col"><h1>Domínio dos '+DATA.length+' casos</h1><p class="muted">'+on+' iniciadas, '+dom+' dominadas.'+(PUB?'':' No planner, '+seen+' já assistidas.')+'</p></div></section>';
   if(ui.last&&BY[ui.last]){var L=BY[ui.last];h+='<button class="card row a-'+L.area+' soft" data-go="aula-'+L.id+'" style="text-align:left;width:100%"><span class="grow"><span class="eyebrow">Continuar de onde parei · '+esc(L.esp)+'</span><br><b>'+esc(rotulo(L))+'</b></span>'+ring(mast(L.id),46,5)+'</button>'}
   h+='<input class="search" id="busca" type="search" placeholder="Buscar especialidade, tema ou paciente" value="'+esc(ui.q)+'" aria-label="Buscar especialidade, tema ou paciente">';
   h+='<div id="lista">'+listaInicio()+'</div>';
@@ -493,7 +508,7 @@ function vInicio(){var all=avg(DATA),on=DATA.filter(function(a){return parts(a.i
 function listaInicio(){var q=norm(ui.q.trim());
   if(q){var res=DATA.filter(function(a){return norm(a.t+" "+a.esp+" "+(a.sim?a.sim.p.n:"")+" "+a.bonus.map(function(b){return b[0]}).join(" ")).indexOf(q)>=0});
     return res.length?'<div class="col">'+res.map(function(a){return lessonRow(a,true)}).join("")+'</div>':'<p class="muted">Nenhuma aula encontrada para essa busca.</p>'}
-  var h='<section class="card col"><div><h2 style="font-size:22px">Mapa das '+DATA.length+' aulas</h2><p class="small muted">Cada quadrado é uma aula. Toque para abrir.</p></div><div class="map">';
+  var h='<section class="card col"><div><h2 style="font-size:22px">Mapa dos '+DATA.length+' casos</h2><p class="small muted">Cada quadrado é uma aula. Toque para abrir.</p></div><div class="map">';
   AREAS.forEach(function(A){var ls=DATA.filter(function(a){return a.area===A.k});
     h+='<div class="lane a-'+A.k+'"><header><b>'+A.n+'</b><span class="small muted">'+pct(avg(ls))+'%</span></header><div class="cells">'+
       ls.map(function(a){return '<button class="cell'+(a.mp[0]?" seen":"")+'" style="--m:'+mast(a.id).toFixed(2)+'" data-go="aula-'+a.id+'" title="'+esc(a.esp+": "+rotulo(a))+'" aria-label="'+esc(a.esp+", "+rotulo(a))+", "+pct(mast(a.id))+'% de domínio"></button>'}).join("")+'</div></div>'});
@@ -507,7 +522,7 @@ function especialidades(ls){var o=[],m={};ls.forEach(function(a){if(!m[a.esp]){m
 
 /* ---------- área ---------- */
 function vArea(k){var ls=DATA.filter(function(a){return a.area===k}),f=ui.filter;
-  var h='<div class="wrap a-'+k+'"><div><button class="back" data-go="inicio">‹ Início</button></div><section class="areahead"><div class="stripe"></div><div class="row"><div class="grow"><h1>'+AN[k]+'</h1><p class="muted">'+ls.length+' aulas, '+pct(avg(ls))+'% de domínio</p></div>'+ring(avg(ls),64,7)+'</div></section>';
+  var h='<div class="wrap a-'+k+'"><div><button class="back" data-go="inicio">‹ Início</button></div><section class="areahead"><div class="stripe"></div><div class="row"><div class="grow"><h1>'+AN[k]+'</h1><p class="muted">'+ls.length+' casos, '+pct(avg(ls))+'% de domínio</p></div>'+ring(avg(ls),64,7)+'</div></section>';
   h+='<section class="areas">';
   especialidades(ls).forEach(function(e){var it=e[1],at=it.filter(feito).length;
     h+='<button class="card area a-'+k+'" data-go="esp-'+espId(it[0])+'"><span class="bar"></span><span><h3>'+esc(e[0])+'</h3><span class="small muted">'+it.length+(it.length>1?' casos':' caso')+', '+at+(at===1?' atendido':' atendidos')+'</span><span class="meter" style="--m:'+avg(it).toFixed(3)+'"><i></i></span></span>'+ring(avg(it),52,6)+'</button>'});
@@ -523,11 +538,12 @@ function vEsp(e){var ls=DATA.filter(function(a){return espId(a)===e}),k=ls[0].ar
 function vAula(id){var a=BY[id],p=pr(id),pa=parts(id),t=ui.tab[id]||(BY[id].sim?"atendimento":"ideia");
   var tabs=[["ideia","Ideia",""],["cartoes","Cartões",p.c.filter(function(x){return x===1}).length+"/6"],["pratica","Prática",pct(pa.g)+"%"],["questoes","Questões",p.q.filter(function(x){return x===1}).length+"/3"]];
   if(a.sim)tabs.unshift(["atendimento","Atendimento",p.s?pct(p.s)+"%":""]);
+  if(a.extra){tabs=[tabs[0]];t="atendimento"}
   if(a.bonus.length)tabs.push(["bonus","Bônus",String(a.bonus.length)]);
   var h='<div class="wrap a-'+a.area+'"><div class="backrow"><button class="back" data-go="esp-'+espId(a)+'">‹ '+esc(a.esp)+'</button><button class="back" data-go="inicio">Plantão ›</button></div>';
   h+='<section class="lhead row"><div class="grow col" style="gap:6px"><span class="eyebrow">'+esc(AN[a.area]+' · '+a.esp)+'</span><h1>'+esc(rotulo(a))+'</h1>'+(a.sim&&feito(a)?'<span class="small muted">'+esc(quem(a))+'</span>':'')+'</div>'+ring(pa.m,60,7)+'</section>';
   h+='<nav class="tabs" role="tablist">'+tabs.map(function(x){return '<button class="tab" role="tab" aria-selected="'+(t===x[0])+'" data-tab="'+x[0]+'">'+x[1]+(x[2]?' <small>'+x[2]+'</small>':'')+'</button>'}).join("")+'</nav>';
-  h+='<div id="pane">'+pane(a,t)+'</div></div>';
+  h+='<div id="pane">'+pane(a,t)+'</div>'+(a.extra&&BY[a.de]&&feito(a)?'<button class="btn block" data-go="aula-'+a.de+'" style="margin-top:14px">Estudar o tema: '+esc(BY[a.de].t)+'</button>':'')+'</div>';
   if(askFn)h+='<button class="fab" data-ask="1">Perguntar ao professor</button>';
   return h}
 function pane(a,t){if(t==="atendimento")return pSim(a);if(t==="cartoes")return pCards(a);if(t==="pratica")return pPratica(a);if(t==="questoes")return pQuiz(a);if(t==="bonus")return pBonus(a);return pIdeia(a)}
@@ -607,7 +623,7 @@ function gOrdem(a,gi,g,s){var done=s.ok!==null,h="",n=g.i.length;
     var ok=done?x===k:null;return '<button class="slot'+(ok===true?" ok":ok===false?" no":"")+'" data-unseq="'+k+'"'+(done?" disabled":"")+'><span>'+esc(g.i[x][0])+(done&&!ok?'<br><span class="small" style="color:var(--bad)">Aqui entra: '+esc(g.i[k][0])+'</span>':'')+(done?'<br><span class="small muted">'+esc(g.i[k][1])+'</span>':'')+'</span></button>'}).join("")+'</div>';
   if(!done&&s.pool.length)h+='<div class="col" style="gap:8px"><span class="eyebrow">Passos disponíveis</span><div class="pool">'+s.pool.map(function(x){return '<button class="opt" data-seq="'+x+'">'+esc(g.i[x][0])+'</button>'}).join("")+'</div></div>';
   if(!done&&!s.pool.length)h+='<button class="btn pri block" data-g="check">Chamar o professor</button>';
-  if(done)h+=again(s.seq.some(function(x,k){return x!==k}),a).replace('data-g="retry"','data-g="reset"').replace("Refazer os que errei","Tentar de novo").replace('<button class="btn" data-g="reset">Recomeçar</button>','<button class="btn" data-tab="questoes">Ir para as questões</button>');
+  if(done)h+=again(s.seq.some(function(x,k){return x!==k}),a).replace('data-g="retry"','data-g="reset"').replace("Refazer os que errei","Tentar de novo").replace('<button class="btn" data-g="reset">Recomeçar</button>',''+(a.extra?(BY[a.de]?'<button class="btn" data-go="aula-'+a.de+'">Estudar o tema</button>':''):'<button class="btn" data-tab="questoes">Ir para as questões</button>')+'');
   return h}
 function gCaso(a,gi,g,s){var h='<section class="card scenario"><span class="eyebrow">Cenário</span><p style="margin-top:6px">'+esc(g.q)+'</p></section>';
   g.e.forEach(function(e,k){if(k>s.step)return;var ans=s.ans[k];
@@ -725,7 +741,7 @@ function prof(mood,size){return boneco({n:"Professor",i:"",s:"m",t:"pro"},{prof:
 /* boneco de corpo inteiro para o exame físico */
 var REGS=[["geral","Aspecto geral e pele"],["cabeca","Cabeça e pescoço"],["torax","Tórax: coração e pulmões"],["abdome","Abdome"],["pelve","Pelve e genital"],["membros","Membros e pulsos"],["neuro","Neurológico"]];
 function regNome(k,p){if(k==="pelve"&&p.t==="ges")return "Exame obstétrico";for(var i=0;i<REGS.length;i++)if(REGS[i][0]===k)return REGS[i][1];return k}
-function corpo(p,seen,live){var baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",hr=baby?30:kid?26:22,hy=baby?40:kid?38:34,leg=baby?232:kid?262:284,
+function corpo2d(p,seen,live){var baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",hr=baby?30:kid?26:22,hy=baby?40:kid?38:34,leg=baby?232:kid?262:284,
   hs=function(k,x,y){var d=seen.indexOf(k)>=0;return '<circle class="hs'+(d?" done":live?" live":" off")+'" data-ex="'+k+'" cx="'+x+'" cy="'+y+'" r="13"><title>'+esc(regNome(k,p))+'</title></circle>'+(d?'<path d="M'+(x-5)+' '+y+' l4 4 l7 -8" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>':'')};
   var s='<svg viewBox="0 0 160 300" role="img" aria-label="Boneco para escolher a região do exame">';
   s+='<path class="body-s" stroke-width="18" d="M42 86 L22 168"/><path class="body-s" stroke-width="18" d="M118 86 L138 168"/><path class="body-s" stroke-width="24" d="M64 176 L60 '+leg+'"/><path class="body-s" stroke-width="24" d="M96 176 L100 '+leg+'"/>';
@@ -806,7 +822,7 @@ function pSim(a){var m=a.sim;if(!m)return '<p class="muted">Esta aula ainda não
     else h+='<button class="btn pri block" data-sim="next">'+(m.ex?"Examinar o paciente":"Seguir")+'</button>';
   }else if(s.st===2){var lf=3-s.ex.length;
     h+=palco(a,s,fx)+simHead(a,s)+'<div><h2 style="font-size:22px;font-weight:800">Exame físico</h2><p class="muted" style="margin-top:4px">'+(lf?"Toque no boneco ou na lista. Escolha as 3 regiões que você examina primeiro. Faltam "+lf+".":"Exame feito.")+'</p></div>'+resumo(a,s,false);
-    h+='<div class="exam">'+corpo(m.p,s.ex,lf>0)+'<div class="regs">'+REGS.map(function(r){var d=s.ex.indexOf(r[0])>=0;return '<button class="opt'+(d?" sel":"")+'" data-ex="'+r[0]+'"'+(d||!lf?" disabled":"")+'>'+esc(regNome(r[0],m.p))+'</button>'}).join("")+'</div></div>';
+    h+='<div class="exam'+(usar3D()?' e3d':'')+'">'+corpo(m.p,s.ex,lf>0)+'<div class="regs">'+REGS.map(function(r){var d=s.ex.indexOf(r[0])>=0;return '<button class="opt'+(d?" sel":"")+'" data-ex="'+r[0]+'"'+(d||!lf?" disabled":"")+'>'+esc(regNome(r[0],m.p))+'</button>'}).join("")+'</div></div>';
     s.ex.forEach(function(k){h+='<div class="qa"><span class="q">'+esc(regNome(k,m.p))+'</span><span>'+esc(m.ex[k]?m.ex[k][0]:"Sem alterações.")+'</span></div>'});
     if(!lf)h+='<button class="btn pri block" data-sim="next">Seguir para os exames</button>';
   }else if(s.st===3){
@@ -832,7 +848,7 @@ function pSim(a){var m=a.sim;if(!m)return '<p class="muted">Esta aula ainda não
     var pp=pl(),ix=pp.ids.indexOf(a.id),fechou=plFechado();
     if(ui.subiu){h+='<section class="card soft"><span class="eyebrow">Novo nível</span><p style="margin-top:6px;font-size:18px">Você subiu para <b>'+esc(ui.subiu)+'</b>.</p></section>';ui.subiu=null}
     if(ix>=0)h+='<section class="card shift"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Plantão: '+pp.ids.length+' de '+metaPl()+' pacientes</b><span class="small muted">+'+pp.pts[ix]+' pontos neste caso</span></div><div class="bar"><i style="width:'+Math.round(pp.ids.length*100/metaPl())+'%"></i></div>'+(fechou&&!pp.fim?'<p class="muted">Era o último paciente. Plantão fechado.</p>':'')+'</section>';
-    h+=(fechou&&!pp.fim&&ix>=0?'<button class="btn pri block" data-go="inicio">Ver o fim do plantão</button>':'<button class="btn pri block" data-sim="outro">Atender o próximo paciente</button>')+'<div class="two"><button class="btn" data-sim="reset">Atender de novo</button><button class="btn" data-tab="questoes">Ir para as questões</button></div>';
+    h+=(fechou&&!pp.fim&&ix>=0?'<button class="btn pri block" data-go="inicio">Ver o fim do plantão</button>':'<button class="btn pri block" data-sim="outro">Atender o próximo paciente</button>')+'<div class="two"><button class="btn" data-sim="reset">Atender de novo</button>'+(a.extra?(BY[a.de]?'<button class="btn" data-go="aula-'+a.de+'">Estudar o tema</button>':''):'<button class="btn" data-tab="questoes">Ir para as questões</button>')+'</div>';
     if(askFn)h+='<button class="btn block" data-chat="1">Conversar livremente com o paciente (IA)</button>'}
   return h+'</div>'}
 function proximoPaciente(skip){var dp=proximoDoPlantao(skip);if(dp&&!plFechado())return dp;var c=DATA.filter(function(a){return a.sim&&a.id!==skip}),n=c.filter(function(a){return !(P[a.id]&&P[a.id].s)}),v=n.filter(function(a){return a.mp[0]}),pool=v.length?v:n.length?n:c;
@@ -1051,7 +1067,7 @@ function coracoes(x,y){var s="";[0,1,2,3,4].forEach(function(i){s+='<g transform
 function toque(x,y){return '<circle class="ping" cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#39424A" stroke="#FFFFFF" stroke-width="1.5"/>'}
 
 /* a cena de cada etapa. fx diz o que acabou de acontecer, para animar só uma vez */
-function palco(a,s,fx){var m=a.sim,p=m.p,tp=tipoCena(m),st=s.st,C=acomp(m),baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",
+function palco2d(a,s,fx){var m=a.sim,p=m.p,tp=tipoCena(m),st=s.st,C=acomp(m),baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",
     lie=!baby&&(tp==="leito"||p.a==="inconsciente"||/trauma/i.test(m.local)||(tp==="ps"&&!!C&&!kid)),
     fim=st===6,ok=fim&&s.cd===m.cd[2],mood=ok?"feliz":null,ent=fx==="enter",step=fx==="step",talk=fx==="talk"?" nod":"",
     quick=p.a==="dispneico"||p.a==="febril"?" fast":"",g="",fr="",hx,hy;
@@ -1124,17 +1140,68 @@ function salaCena(pick){var g='<rect class="wall w-consulta" width="360" height=
   return '<div class="stage sala"><svg viewBox="0 0 360 176" aria-hidden="true">'+g+'</svg></div>'}
 
 /* ---------- render e eventos ---------- */
+/* ================= 3D =================
+   Liga com o botão 3D da cena (guardado em mpa1:3d). O módulo (3d/ps3d.js,
+   com o three.js ao lado) só é baixado quando o 3D está ligado. Sem WebGL,
+   ou se o módulo falhar, o jogo segue no desenho 2D. */
+var PS3D=null,ESTADO3D=null,CENA3D=null,CORPO3D=null;
+var SOFT3D=false;
+function webgl(){if(ESTADO3D===null){try{var c=document.createElement("canvas"),g=window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl"));ESTADO3D=!!g;
+  /* sem placa de vídeo (desenho feito só pelo processador) o 3D fica pesado: começa no 2D, e quem quiser liga */
+  if(g){var ex=g.getExtension("WEBGL_debug_renderer_info"),r=ex?String(g.getParameter(ex.UNMASKED_RENDERER_WEBGL)):"";SOFT3D=/swiftshader|llvmpipe|software|basic render/i.test(r)}}catch(e){ESTADO3D=false}}return ESTADO3D}
+function pref3D(){var v=null;try{v=localStorage.getItem("mpa1:3d")}catch(e){}if(v==="1")return true;if(v==="0")return false;webgl();return !SOFT3D}
+function usar3D(){return webgl()&&pref3D()}
+function aparencia(p,o){o=o||{};var h=hash(p.n+"|"+p.i),t=p.t,a=o.mood||p.a||"normal",fem=p.s==="f",baby=t==="rn"||t==="lac",old=t==="ido",
+  skin=SKIN[h%5],hair=HAIR[(h>>>3)%5],cloth=CLOTH[(h>>>6)%6];
+  if(o.prof){skin=SKIN[2];hair=o.velho?"#C7CCD1":"#3B4046";cloth="#2F9C8F";fem=false}
+  if(old)hair=(h>>>9)%2?"#C7CCD1":"#E3E6E8";
+  if(a==="palido")skin=mix(skin,"#F4F1E8",.58);else if(a==="icterico")skin=mix(skin,"#E6BE2A",.5);else if(a==="cianotico")skin=mix(skin,"#8EA2CC",.42);else if(a==="febril")skin=mix(skin,"#E9896B",.3);
+  var style=baby?(t==="rn"?"cap":"tuft"):old?(fem?((h>>>11)%2?"bun":"curly"):((h>>>11)%2?"sides":"short")):fem?["long","bun","longcurly"][(h>>>11)%3]:["short","curly","short"][(h>>>11)%3];
+  if(o.prof)style="short";
+  return{pele:skin,cabelo:hair,roupa:cloth,estilo:style,fem:fem,idade:baby?"bebe":t==="cri"?"cri":"adu",ges:t==="ges",humor:a,jaleco:!!o.prof,oculos:!!o.velho}}
+function palco(a,s,fx){if(!usar3D())return '<div class="stagewrap">'+palco2d(a,s,fx)+(webgl()?'<button class="b3d" data-3d="1" aria-label="Ver a sala em 3D">3D</button>':'')+'</div>';
+  CENA3D={a:a,s:s,fx:fx};
+  var et=["Chegada","Anamnese","Exame físico","Exames","Diagnóstico","Conduta","Desfecho"][s.st]||"";
+  return '<div class="palco3d" aria-label="Sala do atendimento em 3D. Arraste para girar."><div class="dica3d" aria-live="polite"></div><span class="et3d">'+esc(et)+'</span><button class="b3d" data-3d="0" aria-label="Voltar para o desenho 2D">2D</button><span class="ajuda3d">Arraste para girar · toque no monitor ou no paciente</span></div>'}
+function corpo(p,seen,live){if(!usar3D())return corpo2d(p,seen,live);CORPO3D={p:p,seen:seen,live:live};return '<div class="corpo3d" aria-label="Corpo em 3D. Toque numa região para examinar."><span class="ajuda3d">Gire o corpo e toque na região</span></div>'}
+function cfgSala(a,s,fx){var m=a.sim,p=m.p,tp=tipoCena(m),st=s.st,C=acomp(m),baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",
+    lie=!baby&&(tp==="leito"||p.a==="inconsciente"||/trauma/i.test(m.local)||(tp==="ps"&&!!C&&!kid)),fim=st===6,ok=fim&&s.cd===m.cd[2];
+  var pose=tp==="reuniao"?(st===0?"pe":"sentado"):baby?(st===2?"deitado":"colo"):lie?(ok?"sentado":"deitado"):st===0?"pe":st===2?"deitado":"sentado";
+  var holder=baby?(C&&C.t!=="pro"?C:{n:"Mãe de "+p.n,i:"acompanhante",s:"f",t:"adu",a:"ansioso"}):C;
+  return{chave:a.id,tipo:tp,local:m.local,monitor:m.sv?{sv:m.sv,al:m.al||[]}:null,paciente:aparencia(p,{mood:ok?"feliz":null}),posePaciente:pose,
+    acomp:holder&&holder.t!=="pro"?aparencia(holder,{mood:ok?"feliz":null}):null,medico:tp==="reuniao"&&st===0?null:aparencia(EU,{prof:1}),medicoPose:st===2?"ausculta":"pe",
+    prof:fim?aparencia(PROF,{prof:1,velho:1}):null,festa:ok,fala:fx==="talk"?(C?"aco":"pac"):null,rapido:p.a==="dispneico"||p.a==="febril",
+    aoTocar:function(alvo){dica3d(a,s,alvo)}}}
+function dica3d(a,s,alvo){var el=document.querySelector(".palco3d .dica3d");if(!el)return;var m=a.sim,t="";
+  if(alvo==="monitor"&&m.sv){var lab={fc:"FC",pa:"PA",fr:"FR",sat:"SpO2",t:"Temp"};t=Object.keys(lab).filter(function(k){return m.sv[k]!==undefined}).map(function(k){return lab[k]+" "+String(m.sv[k]).replace(" x ","/")+((m.al||[]).indexOf(k)>=0?" ⚠":"")}).join(" · ")}
+  else if(alvo==="paciente")t=(m.quem?m.p.n+": ":"")+(s.st===0||!s.h.length?m.fala:m.h[s.h[s.h.length-1]][1]);
+  else if(alvo==="acomp")t=(m.quem||"Acompanhante")+": "+m.fala;
+  else if(alvo==="medico")t="Você. Siga as etapas abaixo.";
+  else if(alvo==="prof")t="O professor avaliou o seu atendimento.";
+  else if(alvo==="soro")t="Soro e acesso venoso prontos.";
+  else if(alvo==="maca")t="Maca do "+m.local.toLowerCase()+".";
+  if(!t)return;el.textContent=t;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},5200);sfx("passo")}
+function ligar3D(){var es=document.querySelector(".palco3d"),ec=document.querySelector(".corpo3d");if(!es&&!ec)return;
+  if(!PS3D){if(!ligar3D.indo){ligar3D.indo=true;import("./3d/ps3d.js").then(function(mod){PS3D=mod;if(!mod.suporta()){ESTADO3D=false;render()}else ligar3D()}).catch(function(){ESTADO3D=false;ligar3D.indo=false;render()})}
+    [es,ec].forEach(function(e){if(e&&!e.querySelector(".carrega3d"))e.insertAdjacentHTML("beforeend",'<span class="carrega3d">Carregando o 3D…</span>')});return}
+  try{
+    if(es&&CENA3D){PS3D.sala(es,cfgSala(CENA3D.a,CENA3D.s,CENA3D.fx))}
+    if(ec&&CORPO3D){var c=CORPO3D;PS3D.corpo(ec,{chave:c.p.n+"|"+c.p.i,aparencia:aparencia(c.p),regs:REGS,feitos:c.seen.slice(),vivo:!!c.live,
+      aoEscolher:function(k){var b=document.querySelector('.regs [data-ex="'+k+'"]');if(b&&!b.disabled)b.click()}})}
+    document.querySelectorAll(".carrega3d").forEach(function(x){x.remove()})
+  }catch(e){ESTADO3D=false;render()}}
 function render(){var r=route(),h;
   if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else if(r.v==="esp")h=vEsp(r.e);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro"}
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro";ligar3D()}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
-document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk]");if(!el)return;
+document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk],[data-3d]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;
   if(d.close!==undefined){if(ev.target===el||el.tagName==="BUTTON")sheetEl.innerHTML="";return}
   if(d.go){ui.q="";go(d.go);window.scrollTo(0,0);return}
   if(d.filter){ui.filter=d.filter;render();return}
   if(d.som){SOM.on=!SOM.on;try{localStorage.setItem("mpa1:som",SOM.on?"1":"0")}catch(e){}sfx("certo");render();return}
   if(d.pl){actPlantao(d);if(d.pl!=="go")render();return}
+  if(d["3d"]!==undefined){try{localStorage.setItem("mpa1:3d",d["3d"]==="1"?"1":"0")}catch(e){}var y3=window.scrollY;render();window.scrollTo(0,y3);return}
   if(d.rk){var k=d.rk;
     if(k==="salvar"){var inp=document.getElementById("apelido"),v=inp?inp.value.trim():"";RK.rascunho=v;if(v.length<3){RK.erro="O apelido precisa ter de 3 a 20 letras.";render();return}rkPedir({acao:"apelido",apelido:v});render();return}
     if(k==="trocar"){RK.editar=true;RK.erro="";RK.rascunho="";render();return}
@@ -1163,7 +1230,10 @@ window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
 function start(snap){loadLocal();if(snap&&snap.P)merge(snap.P);
   /* data.json é o conteúdo original. casos-novos.json traz as aulas novas, num arquivo separado. */
   var novos=fetch("casos-novos.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
-  fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){return novos.then(function(n){return d.concat(n)})}).then(function(d){
+  /* casos-extras.json: pacientes a mais, só com o atendimento, ligados a uma aula (de) */
+  var extras=fetch("casos-extras.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
+  fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){return Promise.all([novos,extras]).then(function(v){
+      return d.concat(v[0],v[1].map(function(x){return{id:x.id,area:x.area,esp:x.esp,sem:0,t:x.t,mp:[0,"",""],ideia:"",cards:[],quiz:[],bonus:[],jogos:[],sim:x.sim,extra:true,de:x.de}}))})}).then(function(d){
     DATA=d;d.forEach(function(a){if(PUB)a.mp=[0,"",""];BY[a.id]=a});Object.keys(P).forEach(function(id){if(!BY[id])delete P[id];else pr(id)});
     render();initCloud()}).catch(function(){app.innerHTML='<div class="wrap"><section class="card"><h2>Não foi possível carregar as aulas</h2><p class="muted" style="margin-top:8px">O arquivo de conteúdo não abriu. Recarregue a página.'+(PUB?'':' Se continuar, avise o Claude nesta conversa.')+'</p></section></div>'})}
 var hot=window.claude&&window.claude.hot;
