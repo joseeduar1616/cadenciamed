@@ -2158,7 +2158,7 @@ A aba se chama **Pronto-socorro** no menu (o id continua `ativo`, e o endereço
   cita o ranking.
 
 O `data.json` continua como chegou: os 90 casos são os de origem. Caso novo
-é conteúdo médico e só entra depois de revisado por médico.
+é conteúdo médico e mora fora dele (aulas novas e casos extras, abaixo).
 
 Para atualizar as aulas: trocar `fonte/ativo/data.json` e montar de novo.
 
@@ -2187,8 +2187,67 @@ fim.
 **Publicação.** O `publicar.py` copia o que está na lista `ATIVO`, que já
 inclui o `casos-novos.json`: as 200 aulas foram publicadas com a aprovação do
 dono do site. Aula nova que vier depois segue a mesma regra: só entra depois
-de revisada por médico. Para quem usa o site, o texto do assistente
-(`worker/api/_site.js`) fala em "mais de 250 casos", sem o número exato.
+de revisada por médico ou com a aprovação do dono. Para quem usa o site, o
+texto do assistente (`worker/api/_site.js`) fala em 500 casos.
+
+**Nível de prova.** O `montar.py` também procura sinais de questão fácil
+(lista `NIVEL`): pergunta de anamnese sem nada de clínico ("gosta de",
+"time", "cachorro", "novela" e parecidas) e diagnóstico ou conduta em que a
+alternativa certa é bem mais longa que as erradas (mais de 1,7 vez a média
+das outras e mais de 25 letras acima da maior). Nas aulas novas isso aparece
+com `--nivel`. Nos casos extras é erro. As 200 aulas foram revistas com essa
+regra: a certa ficou do tamanho das outras e as perguntas que não ajudam no
+caso viraram perguntas clínicas plausíveis (alergia, cirurgia prévia, refluxo,
+vacina da gripe e outras), variadas de caso para caso para não virar dica.
+
+### Casos extras (`casos-extras.json`)
+
+São 210 casos só de atendimento, no nível das provas de residência, que
+completam 500 casos no jogo (90 do `data.json`, 200 aulas novas e 210
+extras). Moram em `fonte/casos-extras/`:
+
+- `temario.txt`: uma linha por caso
+  (`id|aula de origem|área|especialidade|tema|diagnóstico`). Os ids vão de
+  `x001` a `x210` e a aula de origem é o `id` de uma aula que já existe.
+- `lote-NN.json`: dez casos por arquivo, cada um
+  `{"id","de","area","esp","t","sim"}`, com o `sim` no mesmo formato do caso
+  clínico das aulas.
+- `gerar_revisao.py`: grava `revisao.md` (os extras) e
+  `casos-novos/revisao.md` (as aulas novas), para o médico revisar.
+
+O `montar.py` confere os extras junto (formato, temário, nível de prova,
+travessão), troca a posição da alternativa certa do mesmo jeito fixo e grava
+`fonte/ativo/casos-extras.json`. No jogo, cada extra vira um item da lista da
+especialidade com só a aba Atendimento. Depois de atendido, aparece o botão
+"Estudar o tema", que leva à aula de origem. O `testar-casos-novos.mjs`
+também atende os extras.
+
+Os 210 extras foram publicados porque o dono do site pediu 500 casos no ar.
+A revisão por médico pode ser feita depois pelo `revisao.md`.
+
+### O 3D do Pronto-socorro
+
+A cena do atendimento e o corpo do exame físico têm uma versão em 3D, feita
+com three.js (r169, licença MIT) guardado no próprio site em
+`fonte/ativo/3d/` (`three.module.min.js`, `OrbitControls.js` e
+`LICENSE-three.txt`). O código da cena é o `3d/ps3d.js`, que o jogo só busca
+quando o 3D está ligado. Pessoas, sala, maca, monitor e soro são montados com
+formas simples, sem arquivo de modelo.
+
+- Dá para girar, aproximar e tocar nas coisas. Tocar no monitor, no paciente
+  ou no acompanhante mostra o que eles dizem ou marcam.
+- No exame físico, o corpo em 3D tem marcadores por região. Tocar numa
+  região é o mesmo que tocar no botão dela.
+- O botão "3D" e "2D" troca a vista e fica guardado no navegador
+  (`mpa1:3d`). Começa em 3D só quando o aparelho tem placa de vídeo de
+  verdade. Em computador sem aceleração começa em 2D.
+- Para não gastar bateria, a cena roda a no máximo 30 quadros por segundo e
+  para quando sai da tela ou a aba fica escondida.
+- Se o 3D falhar, o jogo volta para o 2D sozinho.
+
+O `publicar.py` copia a pasta `3d/`. O teste é o `testar-3d-tela.mjs`
+(canvas desenhado, troca 2D e 3D, toque no tórax marca a região, cabe em
+360 px).
 
 ## Painel de desempenho
 
