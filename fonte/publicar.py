@@ -118,6 +118,11 @@ os.makedirs(os.path.join(DESTINO, 'ativo'))
 for f in ATIVO:
     shutil.copy(os.path.join('ativo', f), os.path.join(DESTINO, 'ativo', f))
     total += os.path.getsize(os.path.join('ativo', f))
+# O modo 3D: o three.js e o módulo da sala, baixados só quando o 3D liga.
+os.makedirs(os.path.join(DESTINO, 'ativo', '3d'))
+for f in ['three.module.min.js', 'OrbitControls.js', 'ps3d.js', 'LICENSE-three.txt']:
+    shutil.copy(os.path.join('ativo', '3d', f), os.path.join(DESTINO, 'ativo', '3d', f))
+    total += os.path.getsize(os.path.join('ativo', '3d', f))
 
 # ── o aplicativo na Play Store, quando ele existir ────────────────────────
 #

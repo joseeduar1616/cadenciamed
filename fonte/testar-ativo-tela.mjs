@@ -82,6 +82,11 @@ const servidor = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(fs.readFileSync(path.join(AQUI, 'ativo', 'data.json')));
   }
+  /* o módulo 3D (ativo/3d/), servido como no site */
+  if (/^\/ativo\/3d\/[\w.-]+\.js$/.test(u) && fs.existsSync(path.join(AQUI, u.slice(1)))) {
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(AQUI, u.slice(1))));
+  }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   return res.end(fs.readFileSync(alvo));
 });

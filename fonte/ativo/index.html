@@ -286,6 +286,21 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.mon .ecg,.mon .v.al b,.hs.live,.mon .alarme i{animation:none}}
 /* ---------- cenário animado ---------- */
 .stage{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#DDE6EA;line-height:0}
+.stagewrap{position:relative}
+.b3d{position:absolute;top:8px;right:8px;z-index:3;min-width:44px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.92);color:#1F2A30;font-weight:800;font-size:14px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+.palco3d{position:relative;width:100%;aspect-ratio:360/240;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#DDE7EC;touch-action:none}
+.palco3d canvas.gl3d,.corpo3d canvas.gl3d{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.palco3d canvas.gl3d:active,.corpo3d canvas.gl3d:active{cursor:grabbing}
+.et3d{position:absolute;top:8px;left:8px;z-index:2;background:rgba(255,255,255,.92);color:#1F2A30;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+.ajuda3d{position:absolute;left:0;right:0;bottom:8px;z-index:2;text-align:center;font-size:12px;font-weight:600;color:#3A4750;opacity:.85;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.carrega3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3A4750;z-index:1}
+.dica3d{position:absolute;left:10px;right:10px;top:48px;z-index:3;background:rgba(20,28,34,.88);color:#fff;border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.dica3d.on{opacity:1;transform:none}
+.exam.e3d{grid-template-columns:1fr}
+.corpo3d{position:relative;width:100%;height:380px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#FFFFFF,#EEE7F1 70%);overflow:hidden;touch-action:none}
+.exam.e3d .regs{grid-template-columns:1fr 1fr}
+[data-theme="dark"] .corpo3d{background:radial-gradient(circle at 50% 35%,#2A2533,#17141D 70%)}
+[data-theme="dark"] .corpo3d .ajuda3d{color:#D9D4E2;text-shadow:none}
 .stage svg{display:block;width:100%;height:auto}
 .wall{fill:color-mix(in srgb,var(--a) 24%,#F7F2E8)} .w-ps,.w-leito{fill:color-mix(in srgb,var(--a) 13%,#EAF2F4)}
 .sala .wall{fill:#E6EEF0}
@@ -725,7 +740,7 @@ function prof(mood,size){return boneco({n:"Professor",i:"",s:"m",t:"pro"},{prof:
 /* boneco de corpo inteiro para o exame físico */
 var REGS=[["geral","Aspecto geral e pele"],["cabeca","Cabeça e pescoço"],["torax","Tórax: coração e pulmões"],["abdome","Abdome"],["pelve","Pelve e genital"],["membros","Membros e pulsos"],["neuro","Neurológico"]];
 function regNome(k,p){if(k==="pelve"&&p.t==="ges")return "Exame obstétrico";for(var i=0;i<REGS.length;i++)if(REGS[i][0]===k)return REGS[i][1];return k}
-function corpo(p,seen,live){var baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",hr=baby?30:kid?26:22,hy=baby?40:kid?38:34,leg=baby?232:kid?262:284,
+function corpo2d(p,seen,live){var baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",hr=baby?30:kid?26:22,hy=baby?40:kid?38:34,leg=baby?232:kid?262:284,
   hs=function(k,x,y){var d=seen.indexOf(k)>=0;return '<circle class="hs'+(d?" done":live?" live":" off")+'" data-ex="'+k+'" cx="'+x+'" cy="'+y+'" r="13"><title>'+esc(regNome(k,p))+'</title></circle>'+(d?'<path d="M'+(x-5)+' '+y+' l4 4 l7 -8" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>':'')};
   var s='<svg viewBox="0 0 160 300" role="img" aria-label="Boneco para escolher a região do exame">';
   s+='<path class="body-s" stroke-width="18" d="M42 86 L22 168"/><path class="body-s" stroke-width="18" d="M118 86 L138 168"/><path class="body-s" stroke-width="24" d="M64 176 L60 '+leg+'"/><path class="body-s" stroke-width="24" d="M96 176 L100 '+leg+'"/>';
@@ -806,7 +821,7 @@ function pSim(a){var m=a.sim;if(!m)return '<p class="muted">Esta aula ainda não
     else h+='<button class="btn pri block" data-sim="next">'+(m.ex?"Examinar o paciente":"Seguir")+'</button>';
   }else if(s.st===2){var lf=3-s.ex.length;
     h+=palco(a,s,fx)+simHead(a,s)+'<div><h2 style="font-size:22px;font-weight:800">Exame físico</h2><p class="muted" style="margin-top:4px">'+(lf?"Toque no boneco ou na lista. Escolha as 3 regiões que você examina primeiro. Faltam "+lf+".":"Exame feito.")+'</p></div>'+resumo(a,s,false);
-    h+='<div class="exam">'+corpo(m.p,s.ex,lf>0)+'<div class="regs">'+REGS.map(function(r){var d=s.ex.indexOf(r[0])>=0;return '<button class="opt'+(d?" sel":"")+'" data-ex="'+r[0]+'"'+(d||!lf?" disabled":"")+'>'+esc(regNome(r[0],m.p))+'</button>'}).join("")+'</div></div>';
+    h+='<div class="exam'+(usar3D()?' e3d':'')+'">'+corpo(m.p,s.ex,lf>0)+'<div class="regs">'+REGS.map(function(r){var d=s.ex.indexOf(r[0])>=0;return '<button class="opt'+(d?" sel":"")+'" data-ex="'+r[0]+'"'+(d||!lf?" disabled":"")+'>'+esc(regNome(r[0],m.p))+'</button>'}).join("")+'</div></div>';
     s.ex.forEach(function(k){h+='<div class="qa"><span class="q">'+esc(regNome(k,m.p))+'</span><span>'+esc(m.ex[k]?m.ex[k][0]:"Sem alterações.")+'</span></div>'});
     if(!lf)h+='<button class="btn pri block" data-sim="next">Seguir para os exames</button>';
   }else if(s.st===3){
@@ -1051,7 +1066,7 @@ function coracoes(x,y){var s="";[0,1,2,3,4].forEach(function(i){s+='<g transform
 function toque(x,y){return '<circle class="ping" cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#39424A" stroke="#FFFFFF" stroke-width="1.5"/>'}
 
 /* a cena de cada etapa. fx diz o que acabou de acontecer, para animar só uma vez */
-function palco(a,s,fx){var m=a.sim,p=m.p,tp=tipoCena(m),st=s.st,C=acomp(m),baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",
+function palco2d(a,s,fx){var m=a.sim,p=m.p,tp=tipoCena(m),st=s.st,C=acomp(m),baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",
     lie=!baby&&(tp==="leito"||p.a==="inconsciente"||/trauma/i.test(m.local)||(tp==="ps"&&!!C&&!kid)),
     fim=st===6,ok=fim&&s.cd===m.cd[2],mood=ok?"feliz":null,ent=fx==="enter",step=fx==="step",talk=fx==="talk"?" nod":"",
     quick=p.a==="dispneico"||p.a==="febril"?" fast":"",g="",fr="",hx,hy;
@@ -1124,17 +1139,68 @@ function salaCena(pick){var g='<rect class="wall w-consulta" width="360" height=
   return '<div class="stage sala"><svg viewBox="0 0 360 176" aria-hidden="true">'+g+'</svg></div>'}
 
 /* ---------- render e eventos ---------- */
+/* ================= 3D =================
+   Liga com o botão 3D da cena (guardado em mpa1:3d). O módulo (3d/ps3d.js,
+   com o three.js ao lado) só é baixado quando o 3D está ligado. Sem WebGL,
+   ou se o módulo falhar, o jogo segue no desenho 2D. */
+var PS3D=null,ESTADO3D=null,CENA3D=null,CORPO3D=null;
+var SOFT3D=false;
+function webgl(){if(ESTADO3D===null){try{var c=document.createElement("canvas"),g=window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl"));ESTADO3D=!!g;
+  /* sem placa de vídeo (desenho feito só pelo processador) o 3D fica pesado: começa no 2D, e quem quiser liga */
+  if(g){var ex=g.getExtension("WEBGL_debug_renderer_info"),r=ex?String(g.getParameter(ex.UNMASKED_RENDERER_WEBGL)):"";SOFT3D=/swiftshader|llvmpipe|software|basic render/i.test(r)}}catch(e){ESTADO3D=false}}return ESTADO3D}
+function pref3D(){var v=null;try{v=localStorage.getItem("mpa1:3d")}catch(e){}if(v==="1")return true;if(v==="0")return false;webgl();return !SOFT3D}
+function usar3D(){return webgl()&&pref3D()}
+function aparencia(p,o){o=o||{};var h=hash(p.n+"|"+p.i),t=p.t,a=o.mood||p.a||"normal",fem=p.s==="f",baby=t==="rn"||t==="lac",old=t==="ido",
+  skin=SKIN[h%5],hair=HAIR[(h>>>3)%5],cloth=CLOTH[(h>>>6)%6];
+  if(o.prof){skin=SKIN[2];hair=o.velho?"#C7CCD1":"#3B4046";cloth="#2F9C8F";fem=false}
+  if(old)hair=(h>>>9)%2?"#C7CCD1":"#E3E6E8";
+  if(a==="palido")skin=mix(skin,"#F4F1E8",.58);else if(a==="icterico")skin=mix(skin,"#E6BE2A",.5);else if(a==="cianotico")skin=mix(skin,"#8EA2CC",.42);else if(a==="febril")skin=mix(skin,"#E9896B",.3);
+  var style=baby?(t==="rn"?"cap":"tuft"):old?(fem?((h>>>11)%2?"bun":"curly"):((h>>>11)%2?"sides":"short")):fem?["long","bun","longcurly"][(h>>>11)%3]:["short","curly","short"][(h>>>11)%3];
+  if(o.prof)style="short";
+  return{pele:skin,cabelo:hair,roupa:cloth,estilo:style,fem:fem,idade:baby?"bebe":t==="cri"?"cri":"adu",ges:t==="ges",humor:a,jaleco:!!o.prof,oculos:!!o.velho}}
+function palco(a,s,fx){if(!usar3D())return '<div class="stagewrap">'+palco2d(a,s,fx)+(webgl()?'<button class="b3d" data-3d="1" aria-label="Ver a sala em 3D">3D</button>':'')+'</div>';
+  CENA3D={a:a,s:s,fx:fx};
+  var et=["Chegada","Anamnese","Exame físico","Exames","Diagnóstico","Conduta","Desfecho"][s.st]||"";
+  return '<div class="palco3d" aria-label="Sala do atendimento em 3D. Arraste para girar."><div class="dica3d" aria-live="polite"></div><span class="et3d">'+esc(et)+'</span><button class="b3d" data-3d="0" aria-label="Voltar para o desenho 2D">2D</button><span class="ajuda3d">Arraste para girar · toque no monitor ou no paciente</span></div>'}
+function corpo(p,seen,live){if(!usar3D())return corpo2d(p,seen,live);CORPO3D={p:p,seen:seen,live:live};return '<div class="corpo3d" aria-label="Corpo em 3D. Toque numa região para examinar."><span class="ajuda3d">Gire o corpo e toque na região</span></div>'}
+function cfgSala(a,s,fx){var m=a.sim,p=m.p,tp=tipoCena(m),st=s.st,C=acomp(m),baby=p.t==="rn"||p.t==="lac",kid=p.t==="cri",
+    lie=!baby&&(tp==="leito"||p.a==="inconsciente"||/trauma/i.test(m.local)||(tp==="ps"&&!!C&&!kid)),fim=st===6,ok=fim&&s.cd===m.cd[2];
+  var pose=tp==="reuniao"?(st===0?"pe":"sentado"):baby?(st===2?"deitado":"colo"):lie?(ok?"sentado":"deitado"):st===0?"pe":st===2?"deitado":"sentado";
+  var holder=baby?(C&&C.t!=="pro"?C:{n:"Mãe de "+p.n,i:"acompanhante",s:"f",t:"adu",a:"ansioso"}):C;
+  return{chave:a.id,tipo:tp,local:m.local,monitor:m.sv?{sv:m.sv,al:m.al||[]}:null,paciente:aparencia(p,{mood:ok?"feliz":null}),posePaciente:pose,
+    acomp:holder&&holder.t!=="pro"?aparencia(holder,{mood:ok?"feliz":null}):null,medico:tp==="reuniao"&&st===0?null:aparencia(EU,{prof:1}),medicoPose:st===2?"ausculta":"pe",
+    prof:fim?aparencia(PROF,{prof:1,velho:1}):null,festa:ok,fala:fx==="talk"?(C?"aco":"pac"):null,rapido:p.a==="dispneico"||p.a==="febril",
+    aoTocar:function(alvo){dica3d(a,s,alvo)}}}
+function dica3d(a,s,alvo){var el=document.querySelector(".palco3d .dica3d");if(!el)return;var m=a.sim,t="";
+  if(alvo==="monitor"&&m.sv){var lab={fc:"FC",pa:"PA",fr:"FR",sat:"SpO2",t:"Temp"};t=Object.keys(lab).filter(function(k){return m.sv[k]!==undefined}).map(function(k){return lab[k]+" "+String(m.sv[k]).replace(" x ","/")+((m.al||[]).indexOf(k)>=0?" ⚠":"")}).join(" · ")}
+  else if(alvo==="paciente")t=(m.quem?m.p.n+": ":"")+(s.st===0||!s.h.length?m.fala:m.h[s.h[s.h.length-1]][1]);
+  else if(alvo==="acomp")t=(m.quem||"Acompanhante")+": "+m.fala;
+  else if(alvo==="medico")t="Você. Siga as etapas abaixo.";
+  else if(alvo==="prof")t="O professor avaliou o seu atendimento.";
+  else if(alvo==="soro")t="Soro e acesso venoso prontos.";
+  else if(alvo==="maca")t="Maca do "+m.local.toLowerCase()+".";
+  if(!t)return;el.textContent=t;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},5200);sfx("passo")}
+function ligar3D(){var es=document.querySelector(".palco3d"),ec=document.querySelector(".corpo3d");if(!es&&!ec)return;
+  if(!PS3D){if(!ligar3D.indo){ligar3D.indo=true;import("./3d/ps3d.js").then(function(mod){PS3D=mod;if(!mod.suporta()){ESTADO3D=false;render()}else ligar3D()}).catch(function(){ESTADO3D=false;ligar3D.indo=false;render()})}
+    [es,ec].forEach(function(e){if(e&&!e.querySelector(".carrega3d"))e.insertAdjacentHTML("beforeend",'<span class="carrega3d">Carregando o 3D…</span>')});return}
+  try{
+    if(es&&CENA3D){PS3D.sala(es,cfgSala(CENA3D.a,CENA3D.s,CENA3D.fx))}
+    if(ec&&CORPO3D){var c=CORPO3D;PS3D.corpo(ec,{chave:c.p.n+"|"+c.p.i,aparencia:aparencia(c.p),regs:REGS,feitos:c.seen.slice(),vivo:!!c.live,
+      aoEscolher:function(k){var b=document.querySelector('.regs [data-ex="'+k+'"]');if(b&&!b.disabled)b.click()}})}
+    document.querySelectorAll(".carrega3d").forEach(function(x){x.remove()})
+  }catch(e){ESTADO3D=false;render()}}
 function render(){var r=route(),h;
   if(r.v==="aula"){h=vAula(r.id);if(ui.last!==r.id){ui.last=r.id;persist()}}else if(r.v==="area")h=vArea(r.k);else if(r.v==="esp")h=vEsp(r.e);else h=vInicio();
-  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro"}
+  app.innerHTML=h;var tbs=document.querySelector(".tabs"),sel=tbs&&tbs.querySelector('[aria-selected="true"]');if(sel)tbs.scrollLeft=Math.max(0,sel.offsetLeft-80);document.title=r.v==="aula"?rotulo(BY[r.id])+" · Pronto-socorro":"Pronto-socorro";ligar3D()}
 function repane(a){var el=document.getElementById("pane"),y=window.scrollY;render();window.scrollTo(0,y)}
-document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk]");if(!el)return;
+document.addEventListener("click",function(ev){var el=ev.target.closest("[data-go],[data-tab],[data-filter],[data-cards],[data-gi],[data-g],[data-zone],[data-unplace],[data-pick],[data-seq],[data-unseq],[data-step],[data-quiz],[data-quiz-reset],[data-ask],[data-close],[data-sim],[data-hq],[data-ex],[data-tt],[data-sq],[data-sala],[data-chat],[data-pl],[data-som],[data-rk],[data-3d]");if(!el)return;
   var d=el.dataset,r=route(),a=r.v==="aula"?BY[r.id]:null;
   if(d.close!==undefined){if(ev.target===el||el.tagName==="BUTTON")sheetEl.innerHTML="";return}
   if(d.go){ui.q="";go(d.go);window.scrollTo(0,0);return}
   if(d.filter){ui.filter=d.filter;render();return}
   if(d.som){SOM.on=!SOM.on;try{localStorage.setItem("mpa1:som",SOM.on?"1":"0")}catch(e){}sfx("certo");render();return}
   if(d.pl){actPlantao(d);if(d.pl!=="go")render();return}
+  if(d["3d"]!==undefined){try{localStorage.setItem("mpa1:3d",d["3d"]==="1"?"1":"0")}catch(e){}var y3=window.scrollY;render();window.scrollTo(0,y3);return}
   if(d.rk){var k=d.rk;
     if(k==="salvar"){var inp=document.getElementById("apelido"),v=inp?inp.value.trim():"";RK.rascunho=v;if(v.length<3){RK.erro="O apelido precisa ter de 3 a 20 letras.";render();return}rkPedir({acao:"apelido",apelido:v});render();return}
     if(k==="trocar"){RK.editar=true;RK.erro="";RK.rascunho="";render();return}
